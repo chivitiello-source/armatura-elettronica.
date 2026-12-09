@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calcolatori</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Calcolatori</h1><div class="sub">Cambia i numeri e leggi il risultato</div></header><main>
+<div class="card"><h2>Resistenza per un LED</h2>
+<label>Tensione di alimentazione (V)</label><input id="v" type="number" step="any" value="5" oninput="led()">
+<label>Tensione del LED (V)</label><input id="f" type="number" step="any" value="2" oninput="led()">
+<label>Corrente (mA)</label><input id="i" type="number" step="any" value="15" oninput="led()">
+<div class="res" id="o1"></div></div>
+<div class="card"><h2>Durata della batteria</h2>
+<label>Capacità (mAh)</label><input id="c" type="number" step="any" value="2000" oninput="bat()">
+<label>Consumo (mA)</label><input id="m" type="number" step="any" value="500" oninput="bat()">
+<label>Capacità utilizzabile</label><select id="e" onchange="bat()"><option value="100">100% (teorico)</option><option value="75" selected>75% (realistico)</option></select>
+<div class="res" id="o2"></div></div>
+<div class="card"><h2>Peso della lamiera</h2>
+<label>Materiale</label><select id="d" onchange="peso()"><option value="2.7">Alluminio (2,7)</option><option value="7.8">Acciaio (7,8)</option></select>
+<label>Spessore (mm)</label><input id="s" type="number" step="any" value="1" oninput="peso()">
+<label>Area (m²)</label><input id="a" type="number" step="any" value="0.9" oninput="peso()">
+<div class="res" id="o3"></div></div>
+<div class="card"><h2>Coppia del servo</h2>
+<label>Peso della visiera (g)</label><input id="g" type="number" step="any" value="150" oninput="coppia()">
+<label>Lunghezza leva (cm)</label><input id="l" type="number" step="any" value="6" oninput="coppia()">
+<div class="res" id="o4"></div></div>
+<div class="nav"><a href="percorso.html">← Indietro</a><a href="index.html">Home</a></div>
+<script>
+function g(i){return document.getElementById(i)}
+function r1(x){return Math.round(x*10)/10}
+function led(){
+ var v=+g('v').value,f=+g('f').value,i=+g('i').value/1000,o=g('o1');
+ if(!(v>f)||!(i>0)){o.textContent='Inserisci V alimentazione maggiore di V LED e una corrente maggiore di 0';return}
+ var r=(v-f)/i,e=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2,10];
+ var d=Math.pow(10,Math.floor(Math.log10(r))),m=r/d,k=0;
+ while(e[k]<m-1e-9)k++;
+ var s=e[k]*d,ir=(v-f)/s*1000,p=(v-f)*(v-f)/s*1000;
+ o.textContent='R calcolata '+r1(r)+' Ω, usa '+r1(s)+' Ω (corrente reale '+r1(ir)+' mA, la resistenza scalda '+r1(p)+' mW)';
+}
+function bat(){
+ var c=+g('c').value,m=+g('m').value,e=+g('e').value/100,o=g('o2');
+ if(!(c>0)||!(m>0)){o.textContent='Inserisci valori maggiori di 0';return}
+ var h=c*e/m,hh=Math.floor(h),mm=Math.round((h-hh)*60);
+ o.textContent='Durata: '+hh+' h '+mm+' min';
+}
+function peso(){
+ var d=+g('d').value,s=+g('s').value,a=+g('a').value,o=g('o3');
+ var k=d*s*a;
+ o.textContent='Peso: '+r1(k)+' kg (con 30% di sfridi compra '+r1(a*1.3)+' m², circa '+r1(k*1.3)+' kg)';
+}
+function coppia(){
+ var w=+g('g').value/1000,l=+g('l').value,o=g('o4'),t=w*l;
+ o.textContent='Coppia necessaria: '+Math.round(t*100)/100+' kg·cm. Servo consigliato: almeno '+Math.round(t*3*100)/100+' kg·cm (margine x3)';
+}
+window.onload=function(){led();bat();peso();coppia()};
+</script>
+</main></body></html>
