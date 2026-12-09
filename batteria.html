@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Batteria</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Alimentazione: la batteria</h1><div class="sub">Capitolo 4 · parte 3</div></header><main>
+<div class="card"><h2>Quale batteria</h2><ul>
+<li>Per iniziare: pacco di 4 pile AA (6 V) o batteria 5 V USB (power bank): semplice e sicura.</li>
+<li>Per LED + servo + scheda: batteria LiPo 7,4 V (2S) con convertitore step-down a 5 V di buona qualità.</li>
+<li>Una LiPo 2S va da 6,0 V (scarica) a 8,4 V (carica): il servo MG996R regge circa 7,2 V al massimo, quindi non va collegato direttamente.</li>
+<li>La BMS (protezione) evita sovraccarica e scarica eccessiva.</li></ul></div>
+<div class="card"><h2>Schema di distribuzione</h2>
+<svg viewBox="0 0 340 230"><rect class="b" x="8" y="90" width="72" height="40" rx="6"/><text class="t" x="20" y="108">LiPo 2S</text><text class="ts" x="22" y="122">7,4 V</text><path class="l" d="M80 110H95"/><rect class="b" x="95" y="100" width="46" height="20" rx="3"/><text class="ts" x="103" y="114">SWITCH</text><path class="l" d="M141 110H152"/><rect class="b" x="152" y="100" width="50" height="20" rx="3"/><text class="ts" x="158" y="114">FUSE 5A</text><path class="l" d="M202 110H220V43H228M220 110V172H228"/><rect class="b" x="228" y="25" width="104" height="36" rx="6"/><text class="t" x="240" y="48">Step-down 5 V</text><text class="ts" x="228" y="77">→ ESP32, LED, audio</text><rect class="b" x="228" y="155" width="104" height="36" rx="6"/><text class="t" x="236" y="178">Step-down 5-6 V</text><text class="ts" x="228" y="207">→ servo visiera</text><path class="o" stroke-dasharray="5 4" d="M8 222H332"/><text class="ts" x="8" y="216">GND comune</text></svg>
+<p>Aggiungi un fusibile da 3-5 A sul filo positivo e un interruttore generale facile da raggiungere. Il servo ha un'alimentazione separata ma la massa è in comune.</p></div>
+<div class="card"><h2>Quanto consuma tutto</h2><div class="sc"><table>
+<tr><th>Parte</th><th>Consumo tipico</th></tr>
+<tr><td>ESP32</td><td>80-240 mA (picchi con Wi-Fi)</td></tr>
+<tr><td>20 LED WS2812B</td><td>circa 400 mA a luminosità media</td></tr>
+<tr><td>Servo a riposo</td><td>circa 10 mA</td></tr>
+<tr><td>Servo che muove la visiera</td><td>500-900 mA</td></tr>
+<tr><td>Servo bloccato</td><td>fino a circa 2,5 A</td></tr>
+<tr><td>Amplificatore e altoparlante</td><td>qualche centinaio di mA</td></tr></table></div>
+<p>Totale tipico circa 1 A, con picchi fino a 3 A: usa uno step-down da almeno 3 A, meglio 5 A.</p></div>
+<div class="card"><h2>Quanto dura</h2>
+<div class="fm">ore = capacità (mAh) / consumo (mA)</div>
+<ul><li>Esempio: 2000 mAh con consumo 500 mA durano circa 4 ore (2000 / 500).</li>
+<li>In pratica conta solo il 70-80% della capacità, quindi circa 3 ore.</li>
+<li>Con l'esempio a 1 A (5 W a 5 V): una 2S da 2000 mAh ha 14,8 Wh; con lo step-down al 90% restano circa 13 Wh, quindi 13 / 5 ≈ 2,6 ore.</li></ul></div>
+<div class="card"><h2>Fili e fusibili</h2><div class="sc"><table>
+<tr><th>Sezione</th><th>Uso</th><th>Corrente circa</th></tr>
+<tr><td>0,25 mm²</td><td>Segnali, dati</td><td>fino a 2-3 A</td></tr>
+<tr><td>0,75 mm²</td><td>Servo e LED potenti</td><td>fino a circa 10 A</td></tr></table></div>
+<ul><li>Il fusibile deve essere sopra la corrente normale ma sotto quello che il filo regge.</li>
+<li>Usa fili in silicone: flessibili, resistono al calore e non si spezzano quando ti muovi.</li>
+<li>Connettori con polarità obbligata (XT60, JST): mai invertire + e −.</li>
+<li>Metti la batteria in una tasca imbottita e isolata, lontana da bordi metallici taglienti.</li></ul></div>
+<div class="card warn"><p>Mai alimentare i servo dal pin 5 V della scheda: usa un'alimentazione separata con massa in comune.</p></div>
+<div class="nav"><a href="led.html">← Indietro</a><a href="index.html">Home</a><a href="cervello.html">Avanti →</a></div>
+</main></body></html>
