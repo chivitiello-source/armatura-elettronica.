@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elettrostatica</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Elettrostatica</h1><div class="sub">Capitolo 3 · parte 2</div></header><main>
+<div class="card"><h2>Cos'è e perché conta</h2><ul>
+<li>Elettrostatica = cariche elettriche ferme. Strofini due materiali e uno cede elettroni all'altro.</li>
+<li>Le cariche restano accumulate finché non trovano una via di scarica: la "scossetta" quando tocchi una maniglia.</li>
+<li>Per noi è innocua: la tensione è altissima ma l'energia è minuscola.</li>
+<li>Per un microcontrollore può essere fatale: bastano pochi volt invisibili.</li></ul></div>
+<div class="card"><h2>Perché distrugge i chip</h2><ul>
+<li>L'ingresso di un chip ha uno strato isolante sottilissimo: una scarica lo perfora e il pin resta rotto per sempre.</li>
+<li>Noi sentiamo la scossa solo sopra circa 3000 V, ma un chip può danneggiarsi già sotto 100-200 V. Puoi distruggerlo senza accorgertene.</li>
+<li>Il danno può essere nascosto: la scheda funziona oggi e si rompe tra una settimana.</li></ul></div>
+<div class="card"><h2>Quando succede di più</h2><ul>
+<li>Aria secca (inverno, riscaldamento acceso); l'umidità sopra il 40-50% aiuta.</li>
+<li>Tessuti sintetici come pile e nylon: sotto l'armatura il corpo può accumulare migliaia di volt.</li>
+<li>Moquette, suole di gomma, plastica e polistirolo sul tavolo.</li>
+<li>Camminare e sedersi: ogni volta che ti alzi dalla sedia ti ricarichi.</li></ul></div>
+<div class="card"><h2>Difesa: routine antistatica</h2><ol>
+<li>Tocca un oggetto metallico collegato a terra (un termosifone, una tubatura) prima di prendere una scheda; meglio un braccialetto antistatico.</li>
+<li>Tieni le schede nei sacchetti antistatici fino al momento dell'uso.</li>
+<li>Prendile dai bordi, senza toccare i piedini.</li>
+<li>Lavora su un tappetino antistatico, su legno o cartone, mai su plastica o polistirolo.</li>
+<li>Scollega la batteria prima di toccare un circuito.</li>
+<li>Evita di maneggiare i chip con addosso un maglione sintetico.</li></ol></div>
+<div class="card"><h2>Dentro l'armatura: massa comune</h2>
+<svg viewBox="0 0 340 180"><rect class="b" x="10" y="15" width="90" height="28" rx="4"/><text class="t" x="20" y="34">Piastra petto</text><rect class="b" x="10" y="60" width="90" height="28" rx="4"/><text class="t" x="20" y="79">Piastra schiena</text><rect class="b" x="10" y="105" width="90" height="28" rx="4"/><text class="t" x="20" y="124">Spalline</text><path class="l" d="M100 29H150V119H100M100 74H150"/><circle cx="150" cy="74" r="5" fill="#4fc3f7"/><path class="l" d="M150 74H190"/><rect class="b" x="190" y="62" width="50" height="24" rx="3"/><text class="t" x="196" y="78">1 MΩ</text><path class="l" d="M240 74H270"/><rect class="b" x="270" y="55" width="62" height="38" rx="6"/><text class="t" x="282" y="72">GND</text><text class="ts" x="276" y="85">circuito</text><text class="ts" x="14" y="160">Le piastre sono collegate tra loro con un filo flessibile.</text><text class="ts" x="14" y="173">Un solo filo con resistenza va alla massa del circuito.</text></svg>
+<ul><li>Collega le parti metalliche tra loro con fili flessibili: così non possono accumulare cariche diverse e scaricarsi a scintilla.</li>
+<li>Buona pratica: il telaio va alla massa del circuito attraverso una resistenza da 1 MΩ, che scarica lentamente senza creare un corto.</li>
+<li>L'alluminio conduce: nessun filo scoperto deve toccare una piastra. Passa i fili in occhielli di gomma e isola l'elettronica con EVA.</li></ul></div>
+<div class="nav"><a href="elettricita.html">← Indietro</a><a href="index.html">Home</a><a href="componenti.html">Avanti →</a></div>
+</main></body></html>
