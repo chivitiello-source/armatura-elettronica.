@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Componenti</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Componenti, LED e batteria</h1><div class="sub">Capitolo 4</div></header>
+<main>
+<div class="card"><h2>I componenti base</h2><ul>
+<li><b>Resistenza:</b> limita la corrente. Il valore si legge dalle strisce colorate.</li>
+<li><b>LED:</b> diodo che emette luce, ha verso: gamba lunga = + (anodo). Senza resistenza si brucia.</li>
+<li><b>Condensatore:</b> piccolo serbatoio di carica, stabilizza la tensione e filtra i disturbi.</li>
+<li><b>Diodo:</b> lascia passare la corrente in una sola direzione, protegge da inversioni di polarità.</li>
+<li><b>Transistor / MOSFET:</b> interruttore elettronico; un segnale piccolo comanda una corrente grande (strisce LED, motori).</li>
+<li><b>Fusibile e interruttore:</b> il primo protegge dai cortocircuiti, il secondo ti fa spegnere tutto subito.</li>
+</ul></div>
+<div class="card"><h2>LED: come calcolare la resistenza</h2><ul>
+<li><b>Formula:</b> R = (V alimentazione − V del LED) / corrente desiderata.</li>
+<li>Esempio: alimentazione 5 V, LED rosso 2 V, corrente 15 mA (0,015 A).</li>
+<li>R = (5 − 2) / 0,015 = 200 Ω. Si usa il valore standard più vicino: 220 Ω.</li>
+<li>Un LED blu o bianco cade circa 3 V: con 5 V → R = (5 − 3) / 0,015 ≈ 133 Ω, scegli 150 Ω.</li>
+<li>Per molti LED: strisce LED a 12 V già hanno le resistenze. Si pilotano con un MOSFET, non direttamente dalla scheda.</li>
+<li>Controlla sempre con il multimetro prima di chiudere tutto nell'armatura.</li>
+</ul></div>
+<div class="card tip"><p>Un LED bruciato quasi sempre significa resistenza mancante o sbagliata.</p></div>
+<div class="card"><h2>Alimentazione: la batteria</h2><ul>
+<li>Per iniziare: pacco di 4 pile AA (6 V) o batteria 5 V USB (power bank): semplice e sicura.</li>
+<li>Per LED + servo + scheda: batteria LiPo 7,4 V (2S) con convertitore step-down a 5 V di buona qualità.</li>
+<li>Capacità in mAh: 2000 mAh con consumo 500 mA durano circa 4 ore (2000 / 500).</li>
+<li>Aggiungi fusibile da 3-5 A sul filo positivo e un interruttore generale facile da raggiungere.</li>
+<li>Fili più grossi per le correnti alte: 0,75 mm² per servo e LED potenti, 0,25 mm² per i segnali.</li>
+<li>Metti la batteria in una tasca imbottita e isolata, lontana da bordi metallici taglienti.</li>
+</ul></div>
+<div class="card warn"><p>Mai alimentare i servo dal pin 5 V della scheda: usa un'alimentazione separata con massa in comune.</p></div>
+<div class="nav"><a href="elettricita.html">← Indietro</a><a href="cervello.html">Avanti →</a></div>
+</main></body></html>
