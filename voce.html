@@ -1,50 +1,26 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assistente vocale</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Assistente vocale</h1><div class="sub">Capitolo 8</div></header>
-<main>
-<div class="card"><h2>Come collegarlo</h2><ul>
+<header><h1>Assistente vocale</h1><div class="sub">Capitolo 8 · parte 1</div></header><main>
+<div class="card"><h2>Il flusso</h2>
+<svg viewBox="0 0 340 190"><g class="t"><rect class="b" x="8" y="15" width="85" height="40" rx="6"/><text x="22" y="40">Microfono</text><path class="l" d="M93 35H122"/><rect class="b" x="122" y="15" width="100" height="40" rx="6"/><text x="128" y="40">Riconoscimento</text><path class="l" d="M222 35H250"/><rect class="b" x="250" y="15" width="82" height="40" rx="6"/><text x="270" y="40">ESP32</text><path class="l" d="M291 55V90H65V110M291 90V110M291 90H170V110"/><rect class="b" x="20" y="110" width="90" height="36" rx="6"/><text x="38" y="133">Servo</text><rect class="b" x="125" y="110" width="90" height="36" rx="6"/><text x="153" y="133">LED</text><rect class="b" x="236" y="110" width="96" height="36" rx="6"/><text x="244" y="133">Altoparlante</text></g></svg>
+<p>Microfono → riconoscimento parola → ESP32 decide → servo si muove / LED cambiano / altoparlante risponde.</p></div>
+<div class="card"><h2>Le due strade</h2><ul>
 <li><b>Opzione facile:</b> ESP32 + microfono I2S INMP441 + amplificatore MAX98357A + altoparlante 3 W.</li>
-<li>Per "parole d'ordine" (es. "visiera su") usa la libreria offline Edge Impulse o ESP-SR: non serve internet.</li>
-<li>Per un vero assistente che conversa: Raspberry Pi o telefono collegato in Bluetooth con le sue API.</li>
-<li><b>Flusso:</b> microfono → riconoscimento parola → ESP32 decide → servo si muove / LED cambiano / altoparlante risponde.</li>
-<li>Microfono sul casco, lontano dal rumore del servo, con paravento in spugna per attutire il respiro.</li>
-<li>Dai un nome all'assistente e scegli 4-5 comandi chiari: apri visiera, chiudi visiera, luci on, luci off, stato batteria.</li>
-</ul></div>
-<div class="card"><h2>Tabella collegamenti consigliata</h2><ul>
-<li><b>INMP441:</b> SCK → GPIO 26, WS → GPIO 25, SD → GPIO 33, VDD → 3,3 V, GND → massa, L/R → massa.</li>
-<li><b>MAX98357A:</b> BCLK → GPIO 14, LRC → GPIO 15, DIN → GPIO 22, VIN → 5 V, GND → massa.</li>
-<li><b>Servo visiera:</b> segnale → GPIO 18; alimentazione 5-6 V separata; massa in comune con l'ESP32.</li>
-<li><b>LED WS2812B:</b> DATA → GPIO 5 (via 330 Ω); 5 V dalla batteria; massa comune.</li>
-<li><b>Interruttori finecorsa:</b> un lato → GPIO 32 e 34, l'altro → massa, con pull-up interno.</li>
-</ul></div>
-<div class="card tip"><p>Controlla i pin esatti sul datasheet della tua scheda: possono variare da modello a modello.</p></div>
-<div class="card"><h2>Programma di esempio (servo + LED)</h2><ul>
-<li>Il codice mostra la logica: dato un comando vocale, apre o chiude la visiera e accende i LED.</li>
-<li>Installa le librerie ESP32Servo e FastLED dal gestore librerie di Arduino.</li>
-<li>Non copiare alla cieca: leggi cosa fa ogni riga e fai prove a vuoto senza il casco indossato.</li>
-<li>Se qualcosa si blocca, scollega subito la batteria e controlla cablaggio e codice.</li>
-</ul>
-<pre>#include &lt;ESP32Servo.h&gt;
-#include &lt;FastLED.h&gt;
-Servo visiera;
-CRGB leds[20];
-void setup(){
-  visiera.attach(18);
-  FastLED.addLeds&lt;WS2812B,5,GRB&gt;(leds,20);
-  visiera.write(0);        // chiusa
-}
-void apri(){
-  visiera.write(90);       // aperta
-  fill_solid(leds,20,CRGB::Cyan);
-  FastLED.show();
-}
-void chiudi(){
-  visiera.write(0);
-  fill_solid(leds,20,CRGB::Black);
-  FastLED.show();
-}
-void loop(){
-  // qui: se comando=="apri" -&gt; apri();
-  // se comando=="chiudi" -&gt; chiudi();
-}</pre></div>
-<div class="nav"><a href="casco.html">← Indietro</a><a href="collaudo.html">Avanti →</a></div>
+<li>Per "parole d'ordine" (es. "visiera su") usa la libreria offline Edge Impulse o ESP-SR (pensata soprattutto per ESP32-S3): non serve internet.</li>
+<li>Per un vero assistente che conversa: Raspberry Pi o telefono collegato in Bluetooth con le sue API.</li></ul></div>
+<div class="card"><h2>Come funziona il riconoscimento</h2><ul>
+<li>Un modello impara a distinguere pochi suoni (le tue parole d'ordine) da tutto il resto. Dà un punteggio di certezza per ogni parola.</li>
+<li>Con 4-5 comandi chiari funziona bene anche su un piccolo chip, e il suono non esce dal casco.</li>
+<li>Per allenarlo registri decine di campioni di ogni parola, in ambienti rumorosi e silenziosi, con voci diverse.</li></ul></div>
+<div class="card"><h2>Comandi e nome</h2><ul>
+<li>Dai un nome all'assistente (la parola di attivazione) e scegli 4-5 comandi chiari: apri visiera, chiudi visiera, luci on, luci off, stato batteria.</li>
+<li>Evita parole che si somigliano: "apri" e "aria" si confondono.</li>
+<li>Alla visiera che si chiude aggiungi sempre una risposta vocale ("chiudo") per sapere che ha sentito.</li></ul></div>
+<div class="card warn"><h2>Sicurezza</h2><ul>
+<li>Il comando vocale non deve mai essere l'unico modo: ci vuole sempre un pulsante e lo sgancio manuale.</li>
+<li>Prevedi una parola di stop ("ferma") che blocca subito il servo.</li>
+<li>Una parola riconosciuta male non deve poter schiacciare o chiudere nulla: movimenti lenti e finecorsa.</li></ul></div>
+<div class="card"><h2>Microfono</h2><ul>
+<li>Sul casco, lontano dal rumore del servo, con paravento in spugna per attutire il respiro.</li>
+<li>L'INMP441 è un microfono digitale (I2S) a tre fili di dati: pochi disturbi rispetto ai microfoni analogici.</li></ul></div>
+<div class="nav"><a href="casco.html">← Indietro</a><a href="index.html">Home</a><a href="collegamenti.html">Avanti →</a></div>
 </main></body></html>
