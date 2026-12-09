@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LED armatura</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>LED sull'armatura</h1><div class="sub">Capitolo 7 · parte 1</div></header><main>
+<div class="card"><h2>Schema pratico</h2>
+<svg viewBox="0 0 340 240"><text class="t y" x="6" y="22">+ batteria</text><path class="l" d="M6 30H40"/><rect class="b" x="40" y="20" width="40" height="20" rx="3"/><text class="ts" x="45" y="34">SWITCH</text><path class="l" d="M80 30H92"/><rect class="b" x="92" y="20" width="48" height="20" rx="3"/><text class="ts" x="96" y="34">FUSE gen.</text><path class="l" d="M140 30H160V70M160 30V110M160 30V150"/><path class="l" d="M160 70H175M160 110H175M160 150H175"/><rect class="b" x="175" y="60" width="40" height="20" rx="3"/><text class="ts" x="180" y="74">FUSE</text><rect class="b" x="175" y="100" width="40" height="20" rx="3"/><text class="ts" x="180" y="114">FUSE</text><rect class="b" x="175" y="140" width="40" height="20" rx="3"/><text class="ts" x="180" y="154">FUSE</text><path class="l" d="M215 70H235M215 110H235M215 150H235"/><rect class="b" x="235" y="58" width="95" height="24" rx="4"/><text class="t" x="245" y="74">LED petto</text><rect class="b" x="235" y="98" width="95" height="24" rx="4"/><text class="t" x="245" y="114">LED occhi</text><rect class="b" x="235" y="138" width="95" height="24" rx="4"/><text class="t" x="245" y="154">LED spalle</text><rect class="b" x="40" y="180" width="90" height="36" rx="6"/><text class="t" x="62" y="203">ESP32</text><path class="o" d="M130 198H225V162"/><text class="ts" x="140" y="192">dati</text><path class="o" stroke-dasharray="5 4" d="M6 230H334"/><text class="ts" x="6" y="224">GND comune</text></svg>
+<ul><li><b>Collegamento:</b> + batteria → interruttore → fusibile → alimentazione LED; − batteria → massa comune con la scheda.</li>
+<li>Dividi i LED in gruppi (petto, occhi del casco, spalle) con un fusibile per gruppo, poco sopra la corrente massima del gruppo.</li>
+<li>Filo dati del WS2812B → pin dell'ESP32 (con resistenza 330 Ω). Colori e animazioni con libreria FastLED.</li>
+<li>Per grandi correnti (oltre 1 A) la scheda non basta: l'alimentazione dei LED arriva diretta dal pacco batterie.</li></ul></div>
+<div class="card"><h2>Scegliere i LED</h2><ul>
+<li>Striscia LED WS2812B (5 V) o LED singoli con resistenze: i singoli sono più semplici per iniziare.</li>
+<li>Il bianco pieno consuma il triplo di un solo colore: usa colori come ciano, blu o ambra e luminosità moderata.</li></ul></div>
+<div class="card"><h2>Diffusori</h2><ul>
+<li>Posiziona i LED dietro plexiglass opaco o policarbonato satinato: la luce si diffonde e non abbaglia.</li>
+<li>Più la striscia è lontana dal diffusore, più la luce è uniforme: prova qualche millimetro o un paio di centimetri.</li>
+<li>Fissa le strisce con biadesivo e fascette; nei punti che si piegano usa strisce flessibili.</li></ul></div>
+<div class="card"><h2>Effetto "respiro" con FastLED</h2>
+<pre>#include &lt;FastLED.h&gt;
+#define N 20
+CRGB leds[N];
+void setup(){
+  FastLED.addLeds&lt;WS2812B,5,GRB&gt;(leds,N);
+  FastLED.setMaxPowerInVoltsAndMilliamps(5,1500);
+}
+void loop(){
+  uint8_t b = beatsin8(12,40,160);
+  FastLED.setBrightness(b);
+  fill_solid(leds,N,CRGB::Cyan);
+  FastLED.show();
+}</pre>
+<p>La luminosità sale e scende 12 volte al minuto. La riga con setMaxPower impedisce di superare 1,5 A.</p></div>
+<div class="card warn"><p>Mai guardare LED potenti da vicino: la luce forte stanca gli occhi.</p></div>
+<div class="nav"><a href="esoscheletro.html">← Indietro</a><a href="index.html">Home</a><a href="casco.html">Avanti →</a></div>
+</main></body></html>
