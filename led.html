@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LED</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>LED: calcolo della resistenza</h1><div class="sub">Capitolo 4 · parte 2</div></header><main>
+<div class="card"><h2>La formula</h2>
+<div class="fm">R = (V alimentazione − V del LED) / corrente</div>
+<ul><li>Esempio: alimentazione 5 V, LED rosso 2 V, corrente 15 mA (0,015 A).</li>
+<li>R = (5 − 2) / 0,015 = 200 Ω. Si usa il valore standard più vicino senza scendere sotto: 220 Ω.</li>
+<li>Un LED blu o bianco cade circa 3 V: con 5 V → R = (5 − 3) / 0,015 ≈ 133 Ω, scegli 150 Ω.</li></ul>
+<svg viewBox="0 0 340 110"><path class="l" d="M20 55H70M130 55H190M250 55H320"/><rect class="b" x="70" y="43" width="60" height="24" rx="3"/><text class="t" x="88" y="59">220 Ω</text><path class="b" d="M190 38V72L220 55Z"/><line class="l" x1="220" y1="38" x2="220" y2="72"/><path class="l" d="M220 55H250"/><text class="t y" x="22" y="42">+5 V</text><text class="t y" x="290" y="42">GND</text><text class="ts" x="174" y="92">anodo (+) a sinistra</text></svg></div>
+<div class="card"><h2>Tabella tipica</h2><div class="sc"><table>
+<tr><th>Colore</th><th>V LED</th><th>R a 5 V, 15 mA</th></tr>
+<tr><td>Rosso</td><td>circa 2,0 V</td><td>200 → 220 Ω</td></tr>
+<tr><td>Verde</td><td>circa 2,2 V</td><td>187 → 220 Ω</td></tr>
+<tr><td>Blu / bianco</td><td>circa 3,0 V</td><td>133 → 150 Ω</td></tr></table></div>
+<p>I valori variano da LED a LED: guarda il datasheet. Con 3,3 V dei pin dell'ESP32 un LED rosso va bene (R = 100 Ω), un blu è al limite: meglio alimentarlo a 5 V.</p></div>
+<div class="card"><h2>Più LED insieme</h2><ul>
+<li><b>In serie:</b> le tensioni si sommano. Due LED rossi in serie a 5 V: R = (5 − 4) / 0,015 ≈ 67 → 68 Ω.</li>
+<li><b>In parallelo:</b> ogni LED ha la sua resistenza, mai una sola per tutti, altrimenti uno si prende più corrente degli altri e si brucia.</li>
+<li>Un pin dell'ESP32 regge circa 20 mA: per più LED usa un transistor.</li></ul></div>
+<div class="card"><h2>Strisce LED a 12 V con MOSFET</h2>
+<p>Le strisce a 12 V hanno già le resistenze, ma non si pilotano dal pin della scheda: serve un MOSFET.</p>
+<svg viewBox="0 0 340 200"><text class="t y" x="12" y="22">+12 V</text><path class="l" d="M12 30H120"/><rect class="b" x="120" y="18" width="80" height="24" rx="3"/><text class="t" x="128" y="34">Striscia LED</text><path class="l" d="M200 30H260V70"/><text class="t" x="268" y="75">Drain</text><path class="l" d="M200 120H260V170"/><text class="t" x="268" y="175">Source</text><path class="l" d="M200 70V120M190 70V120"/><path class="l" d="M12 95H60"/><text class="t" x="12" y="88">GPIO</text><rect class="b" x="60" y="83" width="50" height="24" rx="3"/><text class="t" x="68" y="99">220 Ω</text><path class="l" d="M110 95H190"/><text class="t" x="150" y="88">Gate</text><path class="l" d="M150 95V140"/><rect class="b" x="132" y="140" width="36" height="22" rx="3"/><text class="ts" x="136" y="155">10 kΩ</text><path class="l" d="M150 162V185H260V170"/><text class="t y" x="12" y="195">GND comune</text></svg>
+<ul><li>Il GND della batteria a 12 V e quello della scheda devono essere collegati insieme.</li></ul></div>
+<div class="card"><h2>LED indirizzabili WS2812B</h2><ul>
+<li>Ogni LED ha dentro il suo chip: serve un solo filo dati per comandare colori e luminosità di tutta la striscia.</li>
+<li>Consumo: circa 60 mA per LED al massimo (bianco pieno). 20 LED = 1,2 A. In pratica, con colori e luminosità moderati, molto meno.</li>
+<li>Condensatore da 1000 µF tra + e − dell'alimentazione della striscia e resistenza da 330 Ω sul filo dati.</li>
+<li>Collega sempre il GND prima del +. Una luminosità al 20-30% basta e fa durare la batteria.</li></ul></div>
+<div class="card tip"><p>Un LED bruciato quasi sempre significa resistenza mancante o sbagliata. Controlla sempre con il multimetro prima di chiudere tutto nell'armatura.</p></div>
+<div class="nav"><a href="componenti.html">← Indietro</a><a href="index.html">Home</a><a href="batteria.html">Avanti →</a></div>
+</main></body></html>
