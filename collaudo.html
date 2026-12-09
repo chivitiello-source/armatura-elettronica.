@@ -1,23 +1,27 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collaudo e percorso</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Collaudo e percorso</h1><div class="sub">Capitolo 9</div></header>
-<main>
-<div class="card"><h2>Test e checklist finale</h2><ul>
-<li><b>Prima dell'accensione:</b> controlla con il multimetro che + e − non siano in corto (resistenza sopra 0 Ω).</li>
-<li><b>Prima accensione:</b> fuori dall'armatura, su un tavolo, con batteria carica e fusibile montato.</li>
-<li><b>Dopo 5 minuti:</b> tocca batteria, regolatore e saldature. Se scottano, spegni e cerca il problema.</li>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collaudo</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Test e checklist finale</h1><div class="sub">Capitolo 9 · parte 1</div></header><main>
+<div class="card"><h2>Prima dell'accensione</h2><ul>
+<li>Con il multimetro in continuità, controlla che tra + e − NON suoni: se suona, c'è un corto.</li>
+<li>Misura la resistenza tra + e −: deve essere molto sopra 0 Ω.</li>
+<li>Controlla la polarità di LED, condensatori e connettori.</li>
+<li>Verifica che il fusibile sia montato.</li></ul></div>
+<div class="card"><h2>Prima accensione</h2><ul>
+<li>Fuori dall'armatura, su un tavolo, con batteria carica.</li>
+<li>Misura la tensione dopo lo step-down: circa 5 V (da 4,75 a 5,25 V).</li>
+<li><b>Dopo 5 minuti:</b> tocca batteria, regolatore e saldature. Se scottano, spegni e cerca il problema.</li></ul></div>
+<div class="card"><h2>Test progressivi</h2><ul>
 <li><b>Test del casco:</b> apri e chiudi 20 volte senza indossarlo, poi con una persona che ti aiuta.</li>
 <li><b>Test di comfort:</b> indossa tutto per 15 minuti, poi sempre di più; fai pause e bevi acqua.</li>
-<li>Non usare l'armatura vicino a scale, acqua o folla: ti limita vista e movimenti.</li>
-</ul></div>
+<li>Non usare l'armatura vicino a scale, acqua o folla: ti limita vista e movimenti.</li></ul></div>
+<div class="card"><h2>Se qualcosa non va</h2><div class="sc"><table>
+<tr><th>Sintomo</th><th>Causa probabile</th></tr>
+<tr><td>LED non si accende</td><td>Polarità, resistenza, massa non collegata</td></tr>
+<tr><td>ESP32 si riavvia</td><td>Calo di tensione: servo alimentato dalla scheda</td></tr>
+<tr><td>Servo trema</td><td>Alimentazione debole o massa non in comune</td></tr>
+<tr><td>Servo non si muove</td><td>Pin sbagliato, massa, alimentazione</td></tr>
+<tr><td>LED con colori strani</td><td>Ordine colori (GRB), dati, massa</td></tr>
+<tr><td>Microfono muto</td><td>Cablaggio I2S, L/R, 3,3 V</td></tr>
+<tr><td>Batteria o regolatore caldi</td><td>Corto, troppo carico: spegni</td></tr></table></div></div>
 <div class="card warn"><p>Se qualcosa si scalda, puzza o scintilla: scollega la batteria e non riprovare finché non sai perché.</p></div>
-<div class="card"><h2>Percorso consigliato: da zero all'armatura</h2><ul>
-<li><b>Settimana 1:</b> multimetro, breadboard, un LED con resistenza, legge di Ohm.</li>
-<li><b>Settimana 2:</b> ESP32, lampeggio LED, servo che si muove, prime saldature su una basetta di prova.</li>
-<li><b>Settimana 3:</b> modello in cartone ed EVA, misure, scelta dei pezzi in alluminio.</li>
-<li><b>Settimana 4-5:</b> taglio, piegatura e rivettatura; montaggio imbottiture e cinghie.</li>
-<li><b>Settimana 6:</b> LED, alimentazione e casco con servo; test lenti e con aiuto.</li>
-<li><b>Settimana 7:</b> assistente vocale e rifiniture.</li>
-</ul></div>
-<div class="card tip"><p>Ogni passo si collauda prima di passare al successivo.</p></div>
-<div class="nav"><a href="voce.html">← Indietro</a><a href="index.html">Home</a></div>
+<div class="nav"><a href="codice.html">← Indietro</a><a href="index.html">Home</a><a href="percorso.html">Avanti →</a></div>
 </main></body></html>
