@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collegamenti</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Tabella collegamenti</h1><div class="sub">Capitolo 8 · parte 2</div></header><main>
+<div class="card"><h2>Schema</h2>
+<svg viewBox="0 0 340 240"><rect class="b" x="120" y="10" width="100" height="200" rx="8"/><text class="t y" x="152" y="30">ESP32</text><g class="ts"><text x="124" y="52">26</text><text x="124" y="72">25</text><text x="124" y="92">33</text><text x="124" y="147">32</text><text x="124" y="177">27</text><text x="202" y="52">14</text><text x="202" y="72">15</text><text x="202" y="92">22</text><text x="202" y="137">18</text><text x="208" y="177">5</text></g><g class="l"><path d="M75 48H120M75 68H120M75 88H120M75 143H120M75 173H120M220 48H265M220 68H265M220 88H265M220 133H265M220 173H265"/></g><rect class="b" x="4" y="30" width="70" height="72" rx="6"/><text class="t" x="10" y="48">INMP441</text><text class="ts" x="10" y="66">SCK  WS  SD</text><rect class="b" x="4" y="124" width="70" height="62" rx="6"/><text class="t" x="8" y="142">Finecorsa</text><text class="ts" x="8" y="157">aperta / chiusa</text><rect class="b" x="266" y="30" width="70" height="72" rx="6"/><text class="t" x="268" y="48">MAX98357A</text><text class="ts" x="270" y="66">BCLK LRC DIN</text><rect class="b" x="266" y="118" width="70" height="30" rx="6"/><text class="t" x="276" y="137">Servo</text><rect class="b" x="266" y="158" width="70" height="30" rx="6"/><text class="t" x="276" y="177">LED data</text><text class="ts" x="8" y="230">Tutte le masse (GND) collegate insieme</text></svg></div>
+<div class="card"><h2>Pin per pin</h2><div class="sc"><table>
+<tr><th>Modulo</th><th>Pin modulo</th><th>Collega a</th></tr>
+<tr><td>INMP441</td><td>SCK</td><td>GPIO 26</td></tr>
+<tr><td></td><td>WS</td><td>GPIO 25</td></tr>
+<tr><td></td><td>SD</td><td>GPIO 33</td></tr>
+<tr><td></td><td>VDD, GND, L/R</td><td>3,3 V, massa, massa</td></tr>
+<tr><td>MAX98357A</td><td>BCLK</td><td>GPIO 14</td></tr>
+<tr><td></td><td>LRC</td><td>GPIO 15</td></tr>
+<tr><td></td><td>DIN</td><td>GPIO 22</td></tr>
+<tr><td></td><td>VIN, GND</td><td>5 V, massa</td></tr>
+<tr><td>Servo</td><td>Segnale</td><td>GPIO 18</td></tr>
+<tr><td></td><td>+ e massa</td><td>5-6 V separati, massa in comune</td></tr>
+<tr><td>WS2812B</td><td>DATA</td><td>GPIO 5 (via 330 Ω)</td></tr>
+<tr><td></td><td>5 V, GND</td><td>batteria, massa comune</td></tr>
+<tr><td>Finecorsa aperta</td><td>un lato</td><td>GPIO 32 (altro lato a massa)</td></tr>
+<tr><td>Finecorsa chiusa</td><td>un lato</td><td>GPIO 27 (altro lato a massa)</td></tr></table></div>
+<div class="card tip"><p>Il PowerPoint indicava il GPIO 34 per un finecorsa: quel pin è solo ingresso e non ha il pull-up interno, quindi qui è sostituito dal GPIO 27. Controlla sempre i pin esatti sul datasheet della tua scheda: possono variare da modello a modello.</p></div></div>
+<div class="card"><h2>Come procedere</h2><ul>
+<li>Collega e prova un modulo alla volta: prima il servo, poi i LED, poi il microfono, poi l'altoparlante.</li>
+<li>Usa cavetti Dupont durante le prove e saldali solo a prova finita.</li>
+<li>Etichetta ogni cavo con il numero del pin.</li></ul></div>
+<div class="nav"><a href="voce.html">← Indietro</a><a href="index.html">Home</a><a href="codice.html">Avanti →</a></div>
+</main></body></html>
