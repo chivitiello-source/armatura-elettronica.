@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LED e casco</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>LED e casco apribile</h1><div class="sub">Capitolo 7</div></header>
+<main>
+<div class="card"><h2>LED sull'armatura: schema pratico</h2><ul>
+<li>Scegli striscia LED WS2812B (5 V) o LED singoli con resistenze: i singoli sono più semplici per iniziare.</li>
+<li>Dividi i LED in gruppi (petto, occhi del casco, spalle) con un fusibile per gruppo.</li>
+<li><b>Collegamento:</b> + batteria → interruttore → fusibile → alimentazione LED; − batteria → massa comune con la scheda.</li>
+<li>Filo dati del WS2812B → pin dell'ESP32 (con resistenza 330 Ω). Colori e animazioni con libreria FastLED.</li>
+<li>Per grandi correnti (oltre 1 A) la scheda non basta: l'alimentazione dei LED arriva diretta dal pacco batterie.</li>
+<li>Posiziona i LED dietro plexiglass opaco o policarbonato satinato: la luce si diffonde e non abbaglia.</li>
+</ul></div>
+<div class="card warn"><p>Mai guardare LED potenti da vicino: la luce forte stanca gli occhi.</p></div>
+<div class="card"><h2>Casco con visiera che si apre a comando</h2><ul>
+<li><b>Meccanismo:</b> la visiera ruota su due perni; un servo MG996R (o simile) la apre tramite una leva o un'asta.</li>
+<li><b>Teoria:</b> coppia = peso × distanza. Visiera di 150 g con leva di 6 cm: 0,15 kg × 6 cm = 0,9 kg·cm.</li>
+<li>Il servo da 10 kg·cm regge con enorme margine: regola del pollice, scegli servo almeno 3 volte più forte.</li>
+<li><b>Collegamento:</b> filo arancio = segnale (pin ESP32), rosso = 5-6 V dalla batteria, marrone/nero = massa.</li>
+<li>Aggiungi finecorsa: due piccoli interruttori che fermano il servo a visiera aperta e chiusa.</li>
+<li><b>Sgancio manuale:</b> una linguetta o un perno che apri con la mano, anche con la batteria scollegata.</li>
+</ul></div>
+<div class="card warn"><p>Nessuna parte del casco deve schiacciare viso o dita: testa il movimento lento prima di indossarlo.</p></div>
+<div class="nav"><a href="struttura.html">← Indietro</a><a href="voce.html">Avanti →</a></div>
+</main></body></html>
