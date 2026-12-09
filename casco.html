@@ -1,23 +1,27 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LED e casco</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>LED e casco apribile</h1><div class="sub">Capitolo 7</div></header>
-<main>
-<div class="card"><h2>LED sull'armatura: schema pratico</h2><ul>
-<li>Scegli striscia LED WS2812B (5 V) o LED singoli con resistenze: i singoli sono più semplici per iniziare.</li>
-<li>Dividi i LED in gruppi (petto, occhi del casco, spalle) con un fusibile per gruppo.</li>
-<li><b>Collegamento:</b> + batteria → interruttore → fusibile → alimentazione LED; − batteria → massa comune con la scheda.</li>
-<li>Filo dati del WS2812B → pin dell'ESP32 (con resistenza 330 Ω). Colori e animazioni con libreria FastLED.</li>
-<li>Per grandi correnti (oltre 1 A) la scheda non basta: l'alimentazione dei LED arriva diretta dal pacco batterie.</li>
-<li>Posiziona i LED dietro plexiglass opaco o policarbonato satinato: la luce si diffonde e non abbaglia.</li>
-</ul></div>
-<div class="card warn"><p>Mai guardare LED potenti da vicino: la luce forte stanca gli occhi.</p></div>
-<div class="card"><h2>Casco con visiera che si apre a comando</h2><ul>
-<li><b>Meccanismo:</b> la visiera ruota su due perni; un servo MG996R (o simile) la apre tramite una leva o un'asta.</li>
-<li><b>Teoria:</b> coppia = peso × distanza. Visiera di 150 g con leva di 6 cm: 0,15 kg × 6 cm = 0,9 kg·cm.</li>
-<li>Il servo da 10 kg·cm regge con enorme margine: regola del pollice, scegli servo almeno 3 volte più forte.</li>
-<li><b>Collegamento:</b> filo arancio = segnale (pin ESP32), rosso = 5-6 V dalla batteria, marrone/nero = massa.</li>
-<li>Aggiungi finecorsa: due piccoli interruttori che fermano il servo a visiera aperta e chiusa.</li>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Casco apribile</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Casco con visiera apribile</h1><div class="sub">Capitolo 7 · parte 2</div></header><main>
+<div class="card"><h2>Il meccanismo</h2>
+<svg viewBox="0 0 340 170"><path class="b" d="M50 120L70 95L90 120Z"/><line class="l" x1="70" y1="100" x2="260" y2="100"/><text class="t y" x="30" y="145">perno</text><rect class="b" x="215" y="30" width="70" height="30" rx="4"/><text class="t" x="228" y="50">Servo</text><line class="l" x1="250" y1="60" x2="250" y2="100"/><path class="o" d="M260 100V145"/><text class="ts" x="212" y="160">peso visiera 150 g</text><path class="l" d="M70 85H250M70 80V90M250 80V90"/><text class="t" x="125" y="78">6 cm</text></svg>
+<ul><li>La visiera ruota su due perni; un servo MG996R (o simile) la apre tramite una leva o un'asta.</li>
+<li>Un'asta con asola (una fessura) permette di sollevare la visiera a mano senza forzare gli ingranaggi del servo.</li></ul></div>
+<div class="card"><h2>Calcolo della coppia</h2>
+<div class="fm">coppia = peso × distanza</div>
+<ul><li>Visiera di 150 g con leva di 6 cm: 0,15 kg × 6 cm = 0,9 kg·cm.</li>
+<li>Il servo da circa 10 kg·cm regge con enorme margine. Regola del pollice: scegli un servo almeno 3 volte più forte del necessario.</li>
+<li>Con una leva di 12 cm la coppia raddoppia: più la leva è lunga, più il servo fatica.</li></ul></div>
+<div class="card"><h2>Collegamento del servo</h2><ul>
+<li>Filo arancio (o giallo) = segnale (pin ESP32), rosso = 5-6 V dalla batteria (step-down), marrone/nero = massa.</li>
+<li>Il servo bloccato può assorbire fino a circa 2,5 A: alimentazione da almeno 3 A, con un condensatore da 470-1000 µF vicino al servo per attutire i cali di tensione.</li>
+<li>Muovi la visiera lentamente: pochi gradi alla volta evitano colpi e rumori.</li></ul></div>
+<div class="card"><h2>Finecorsa</h2><ul>
+<li>Due piccoli interruttori che fermano il servo a visiera aperta e chiusa.</li>
+<li>Un lato dell'interruttore al pin, l'altro a massa, con INPUT_PULLUP (pin 32 e 27 dell'ESP32). Premuto = LOW.</li>
+<li>Il programma deve fermarsi quando scatta il finecorsa, qualunque sia l'angolo.</li></ul></div>
+<div class="card warn"><h2>Sicurezza del casco</h2><ul>
 <li><b>Sgancio manuale:</b> una linguetta o un perno che apri con la mano, anche con la batteria scollegata.</li>
-</ul></div>
-<div class="card warn"><p>Nessuna parte del casco deve schiacciare viso o dita: testa il movimento lento prima di indossarlo.</p></div>
-<div class="nav"><a href="struttura.html">← Indietro</a><a href="voce.html">Avanti →</a></div>
+<li>Nessuna parte deve schiacciare viso o dita: evita fessure mobili tra circa 4 e 25 mm e coprile con gomma o EVA.</li>
+<li>Testa il movimento lento prima di indossarlo, poi con una persona che ti aiuta.</li>
+<li>Prevedi ventilazione per evitare caldo e appannamento, e una visiera che non limiti la vista.</li>
+<li>La circonferenza interna deve avere 2 cm di gioco più imbottitura.</li></ul></div>
+<div class="nav"><a href="ledarmatura.html">← Indietro</a><a href="index.html">Home</a><a href="voce.html">Avanti →</a></div>
 </main></body></html>
