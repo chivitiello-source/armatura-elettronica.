@@ -1,31 +1,40 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Componenti</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Componenti, LED e batteria</h1><div class="sub">Capitolo 4</div></header>
-<main>
-<div class="card"><h2>I componenti base</h2><ul>
-<li><b>Resistenza:</b> limita la corrente. Il valore si legge dalle strisce colorate.</li>
-<li><b>LED:</b> diodo che emette luce, ha verso: gamba lunga = + (anodo). Senza resistenza si brucia.</li>
-<li><b>Condensatore:</b> piccolo serbatoio di carica, stabilizza la tensione e filtra i disturbi.</li>
-<li><b>Diodo:</b> lascia passare la corrente in una sola direzione, protegge da inversioni di polarità.</li>
-<li><b>Transistor / MOSFET:</b> interruttore elettronico; un segnale piccolo comanda una corrente grande (strisce LED, motori).</li>
-<li><b>Fusibile e interruttore:</b> il primo protegge dai cortocircuiti, il secondo ti fa spegnere tutto subito.</li>
-</ul></div>
-<div class="card"><h2>LED: come calcolare la resistenza</h2><ul>
-<li><b>Formula:</b> R = (V alimentazione − V del LED) / corrente desiderata.</li>
-<li>Esempio: alimentazione 5 V, LED rosso 2 V, corrente 15 mA (0,015 A).</li>
-<li>R = (5 − 2) / 0,015 = 200 Ω. Si usa il valore standard più vicino: 220 Ω.</li>
-<li>Un LED blu o bianco cade circa 3 V: con 5 V → R = (5 − 3) / 0,015 ≈ 133 Ω, scegli 150 Ω.</li>
-<li>Per molti LED: strisce LED a 12 V già hanno le resistenze. Si pilotano con un MOSFET, non direttamente dalla scheda.</li>
-<li>Controlla sempre con il multimetro prima di chiudere tutto nell'armatura.</li>
-</ul></div>
-<div class="card tip"><p>Un LED bruciato quasi sempre significa resistenza mancante o sbagliata.</p></div>
-<div class="card"><h2>Alimentazione: la batteria</h2><ul>
-<li>Per iniziare: pacco di 4 pile AA (6 V) o batteria 5 V USB (power bank): semplice e sicura.</li>
-<li>Per LED + servo + scheda: batteria LiPo 7,4 V (2S) con convertitore step-down a 5 V di buona qualità.</li>
-<li>Capacità in mAh: 2000 mAh con consumo 500 mA durano circa 4 ore (2000 / 500).</li>
-<li>Aggiungi fusibile da 3-5 A sul filo positivo e un interruttore generale facile da raggiungere.</li>
-<li>Fili più grossi per le correnti alte: 0,75 mm² per servo e LED potenti, 0,25 mm² per i segnali.</li>
-<li>Metti la batteria in una tasca imbottita e isolata, lontana da bordi metallici taglienti.</li>
-</ul></div>
-<div class="card warn"><p>Mai alimentare i servo dal pin 5 V della scheda: usa un'alimentazione separata con massa in comune.</p></div>
-<div class="nav"><a href="elettricita.html">← Indietro</a><a href="cervello.html">Avanti →</a></div>
+<header><h1>I componenti base</h1><div class="sub">Capitolo 4 · parte 1</div></header><main>
+<div class="card"><h2>Simboli negli schemi</h2>
+<svg viewBox="0 0 340 190">
+<g transform="translate(10,10)"><path class="l" d="M0 25H20L26 10 38 40 50 10 62 40 68 25H90"/><text class="t" x="20" y="65">Resistenza</text></g>
+<g transform="translate(120,10)"><path class="l" d="M0 25H25M65 25H90"/><path class="b" d="M25 10V40L55 25Z"/><line class="l" x1="55" y1="10" x2="55" y2="40"/><path class="o" d="M45 8l10-8m-4 0h4v4"/><text class="t" x="30" y="65">LED</text></g>
+<g transform="translate(230,10)"><path class="l" d="M0 25H35M55 25H90"/><line class="l" x1="35" y1="8" x2="35" y2="42"/><line class="l" x1="55" y1="8" x2="55" y2="42"/><text class="t" x="8" y="65">Condensatore</text></g>
+<g transform="translate(10,100)"><path class="l" d="M0 25H25M65 25H90"/><path class="b" d="M25 10V40L55 25Z"/><line class="l" x1="55" y1="10" x2="55" y2="40"/><text class="t" x="25" y="65">Diodo</text></g>
+<g transform="translate(120,100)"><path class="l" d="M0 30H18M18 12V48M26 12V22M26 26V34M26 38V48M26 16H50V0M26 44H50V60"/><text class="ts" x="54" y="8">D</text><text class="ts" x="54" y="62">S</text><text class="ts" x="0" y="24">G</text><text class="t" x="20" y="80">MOSFET</text></g>
+<g transform="translate(230,100)"><path class="l" d="M0 25H20M70 25H90"/><rect class="b" x="20" y="14" width="50" height="22" rx="3"/><line class="l" x1="20" y1="25" x2="70" y2="25"/><text class="t" x="18" y="65">Fusibile</text></g>
+</svg></div>
+<div class="card"><h2>Resistenza</h2>
+<p>Limita la corrente. Il valore si legge dalle strisce colorate: le prime due sono cifre, la terza è il moltiplicatore, la quarta la tolleranza (oro 5%, argento 10%).</p>
+<svg viewBox="0 0 340 100"><rect x="30" y="35" width="280" height="30" rx="14" fill="#d9c08f"/><rect x="85" y="35" width="14" height="30" fill="#e53935"/><rect x="115" y="35" width="14" height="30" fill="#e53935"/><rect x="145" y="35" width="14" height="30" fill="#795548"/><rect x="225" y="35" width="14" height="30" fill="#d4af37"/><text class="ts" x="80" y="82">2</text><text class="ts" x="110" y="82">2</text><text class="ts" x="140" y="82">×10</text><text class="ts" x="220" y="82">±5%</text><text class="t y" x="100" y="20">rosso rosso marrone = 220 Ω</text></svg>
+<div class="sc"><table><tr><th>Colore</th><th>Cifra</th><th>Colore</th><th>Cifra</th></tr>
+<tr><td>Nero</td><td>0</td><td>Verde</td><td>5</td></tr>
+<tr><td>Marrone</td><td>1 (×10)</td><td>Blu</td><td>6</td></tr>
+<tr><td>Rosso</td><td>2 (×100)</td><td>Viola</td><td>7</td></tr>
+<tr><td>Arancio</td><td>3 (×1k)</td><td>Grigio</td><td>8</td></tr>
+<tr><td>Giallo</td><td>4 (×10k)</td><td>Bianco</td><td>9</td></tr></table></div>
+<p>Valori più comuni: 100, 150, 220, 330, 470 Ω, 1 kΩ, 10 kΩ. Se hai dubbi, misurala con il multimetro.</p></div>
+<div class="card"><h2>LED</h2><ul>
+<li>Diodo che emette luce, ha un verso: gamba lunga = + (anodo), gamba corta e lato piatto = − (catodo).</li>
+<li>Senza resistenza in serie si brucia in un istante: vedi la pagina LED.</li></ul></div>
+<div class="card"><h2>Condensatore</h2><ul>
+<li>Piccolo serbatoio di carica: stabilizza la tensione e filtra i disturbi.</li>
+<li>Quelli elettrolitici (cilindrici) hanno polarità: la striscia sul fianco è il −. Al contrario possono scoppiare.</li>
+<li>La tensione scritta sul corpo deve essere superiore a quella del tuo circuito (es. 10 V o 16 V per 5 V).</li></ul></div>
+<div class="card"><h2>Diodo</h2><ul>
+<li>Lascia passare la corrente in una sola direzione: la striscia sul corpo indica il catodo.</li>
+<li>Serve contro le inversioni di polarità e, in parallelo ai motori, contro i picchi.</li></ul></div>
+<div class="card"><h2>Transistor e MOSFET</h2><ul>
+<li>Interruttore elettronico: un segnale piccolo (Gate) comanda una corrente grande (tra Drain e Source), per esempio una striscia LED a 12 V.</li>
+<li>Con una scheda a 3,3 V serve un MOSFET "logic level" (che si accende con pochi volt).</li>
+<li>Metti una resistenza da circa 220 Ω sul Gate e una da 10 kΩ tra Gate e massa, così resta spento quando la scheda si riavvia.</li></ul></div>
+<div class="card"><h2>Fusibile e interruttore</h2><ul>
+<li>Il fusibile si brucia in caso di cortocircuito e protegge fili e batteria.</li>
+<li>L'interruttore generale ti fa spegnere tutto subito: mettilo dove arrivi con la mano senza guardare.</li></ul></div>
+<div class="nav"><a href="elettrostatica.html">← Indietro</a><a href="index.html">Home</a><a href="led.html">Avanti →</a></div>
 </main></body></html>
