@@ -1,14 +1,33 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Strumenti</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Gli strumenti che ti servono</h1><div class="sub">Capitolo 2</div></header>
-<main>
-<div class="card"><ul>
-<li><b>Misura:</b> multimetro (misura volt, ampere, continuità), metro a nastro, calibro, livella.</li>
-<li><b>Elettronica:</b> saldatore a stagno 60 W con punta fine, stagno 0,8 mm, spugna, "terza mano", pinza spellafili, tronchesino.</li>
-<li><b>Prototipo:</b> breadboard (basetta senza saldature), cavetti jumper, resistenze e LED di prova.</li>
-<li><b>Metallo:</b> seghetto o cesoie per lamiera, lime, trapano con punte per metallo, rivettatrice, morsa.</li>
-<li><b>Sicurezza:</b> occhiali, guanti, mascherina, tappetino antistatico, estintore a portata di mano.</li>
-<li><b>Software:</b> Arduino IDE o PlatformIO per programmare la scheda; cavo USB.</li>
-</ul></div>
+<header><h1>Gli strumenti che ti servono</h1><div class="sub">Capitolo 2</div></header><main>
 <div class="card tip"><p>Compra prima il multimetro: ti dice sempre se qualcosa è collegato bene o male.</p></div>
-<div class="nav"><a href="sicurezza.html">← Indietro</a><a href="elettricita.html">Avanti →</a></div>
+<div class="card"><h2>Elenco ragionato</h2><div class="sc"><table>
+<tr><th>Strumento</th><th>A cosa serve</th><th>Cosa guardare</th></tr>
+<tr><td>Multimetro</td><td>Volt, ampere, ohm, continuità</td><td>Modalità continuità con cicalino</td></tr>
+<tr><td>Metro a nastro</td><td>Misure del corpo</td><td>Flessibile, in cm</td></tr>
+<tr><td>Calibro</td><td>Spessori e fori</td><td>Precisione 0,1 mm</td></tr>
+<tr><td>Livella</td><td>Allineare i pezzi</td><td>Anche piccola</td></tr>
+<tr><td>Saldatore 60 W</td><td>Unire componenti</td><td>Punta fine, meglio con regolazione temperatura</td></tr>
+<tr><td>Stagno 0,8 mm</td><td>Saldature</td><td>Con flussante interno</td></tr>
+<tr><td>Spugna, terza mano</td><td>Pulire la punta, tenere i pezzi</td><td>Spugna umida o lana d'ottone</td></tr>
+<tr><td>Spellafili, tronchesino</td><td>Preparare i fili</td><td>Spella senza tagliare il rame</td></tr>
+<tr><td>Breadboard, jumper</td><td>Prove senza saldare</td><td>Almeno 400-830 punti</td></tr>
+<tr><td>Resistenze e LED</td><td>Esperimenti</td><td>Kit assortito di valori</td></tr>
+<tr><td>Cesoie o seghetto</td><td>Tagliare la lamiera</td><td>Vedi capitolo 6</td></tr>
+<tr><td>Lime, carta abrasiva</td><td>Smussare i bordi</td><td>Lima mezza tonda</td></tr>
+<tr><td>Trapano e punte</td><td>Fori per i rivetti</td><td>Punte HSS per metallo</td></tr>
+<tr><td>Rivettatrice</td><td>Unire la lamiera</td><td>Rivetti in alluminio 3,2 o 4 mm</td></tr>
+<tr><td>Morsa</td><td>Bloccare i pezzi</td><td>Con ganasce protette</td></tr>
+<tr><td>Occhiali, guanti, mascherina</td><td>Protezione</td><td>Occhiali con protezioni laterali</td></tr>
+<tr><td>Tappetino antistatico</td><td>Proteggere i chip</td><td>Con braccialetto</td></tr>
+<tr><td>Estintore</td><td>Emergenza</td><td>A portata di mano</td></tr>
+<tr><td>Cavo USB, Arduino IDE</td><td>Programmare la scheda</td><td>Cavo DATI, non solo ricarica</td></tr>
+</table></div></div>
+<div class="card"><h2>Come si usa il multimetro</h2>
+<svg viewBox="0 0 340 210"><rect class="b" x="110" y="8" width="120" height="194" rx="14"/><rect x="124" y="20" width="92" height="40" rx="4" fill="#15171a" stroke="#4fc3f7"/><text class="t y" x="138" y="47" font-size="16">5.02 V</text><circle class="l" cx="170" cy="115" r="32"/><line class="o" x1="170" y1="115" x2="170" y2="90"/><text class="t" x="8" y="85">V (tensione)</text><line class="l" x1="85" y1="82" x2="145" y2="100"/><text class="t" x="8" y="140">Ω (resistenza)</text><line class="l" x1="90" y1="137" x2="140" y2="128"/><text class="t" x="250" y="85">continuità )))</text><line class="l" x1="238" y1="82" x2="196" y2="100"/><text class="t" x="262" y="140">A (corrente)</text><line class="l" x1="258" y1="137" x2="200" y2="128"/><circle class="l" cx="140" cy="175" r="8"/><circle class="o" cx="170" cy="175" r="8"/><circle class="l" cx="200" cy="175" r="8"/><text class="ts" x="128" y="196">COM</text><text class="ts" x="158" y="196">VΩ</text><text class="ts" x="193" y="196">A</text></svg>
+<ol><li><b>Tensione continua:</b> rotella su V (continua), puntale nero su COM, rosso su VΩ. Tocca il + con il rosso e il − con il nero.</li>
+<li><b>Continuità:</b> rotella sul simbolo del cicalino. Tocca due punti: suona se sono collegati. Tra + e − NON deve suonare, altrimenti c'è un corto.</li>
+<li><b>Resistenza:</b> componente fuori dal circuito e senza tensione, altrimenti il valore è falso.</li>
+<li><b>Corrente:</b> va messo IN SERIE, tagliando il circuito. Il puntale rosso va nella presa A. Errore classico: dimenticarlo lì e poi misurare una tensione, che brucia il fusibile.</li></ol></div>
+<div class="nav"><a href="sicurezza.html">← Indietro</a><a href="index.html">Home</a><a href="elettricita.html">Avanti →</a></div>
 </main></body></html>
