@@ -1,21 +1,34 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESP32 e saldature</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>ESP32 e saldature</h1><div class="sub">Capitolo 5</div></header>
-<main>
-<div class="card"><h2>Il cervello: microcontrollore ESP32</h2><ul>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESP32</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Il cervello: ESP32</h1><div class="sub">Capitolo 5 · parte 1</div></header><main>
+<div class="card"><h2>Cos'è</h2><ul>
+<li>Un microcontrollore è un piccolo computer: esegue il programma che scrivi appena lo accendi.</li>
 <li>Scheda consigliata: ESP32 (circa 10 euro): ha Wi-Fi, Bluetooth, molti pin ed è veloce.</li>
-<li>Si programma con Arduino IDE da PC; esegue il programma che scrivi appena accesa.</li>
-<li>Pin digitali: ON/OFF (LED, relè). Pin PWM: variano la luminosità o muovono i servo.</li>
-<li>Funziona a 3,3 V: i suoi pin non reggono 5 V. Attenzione ai livelli di tensione.</li>
-<li>Per tanti LED indirizzabili (WS2812B) serve un pin dati, un condensatore da 1000 µF sull'alimentazione e una resistenza da 330 Ω sul filo dati.</li>
-</ul></div>
+<li>Si programma con Arduino IDE da PC con un cavo USB.</li></ul></div>
+<div class="card"><h2>I pin</h2><ul>
+<li><b>Digitali:</b> ON/OFF, per accendere un LED o leggere un finecorsa.</li>
+<li><b>PWM:</b> variano la luminosità o muovono i servo accendendo e spegnendo velocissimo.</li></ul>
+<svg viewBox="0 0 340 160"><path class="l" d="M20 40V20H40V40H100V20H120V40H180"/><path class="l" d="M20 90V70H60V90H100V70H140V90H180"/><path class="l" d="M20 140V120H80V140H100V120H160V140H180"/><text class="t" x="196" y="35">25%: LED fioco</text><text class="t" x="196" y="85">50%: metà luce</text><text class="t" x="196" y="135">75%: luce forte</text></svg>
+<ul><li>Funziona a 3,3 V: i suoi pin non reggono 5 V. Attenzione ai livelli di tensione.</li>
+<li>Un pin dà al massimo circa 20 mA: per carichi più grossi serve un transistor.</li>
+<li>I pin 34, 35, 36, 39 sono solo ingressi e non hanno pull-up interno. I pin 6-11 sono usati dalla memoria: non toccarli. Il GPIO 12 e il GPIO 15 influiscono sull'avvio.</li>
+<li>Per i LED WS2812B: un pin dati, un condensatore da 1000 µF sull'alimentazione e una resistenza da 330 Ω sul filo dati. Se i colori sono instabili, un level shifter (74AHCT125) porta il segnale da 3,3 a 5 V.</li></ul></div>
+<div class="card"><h2>Preparare Arduino IDE</h2><ol>
+<li>File, Impostazioni: nelle "URL aggiuntive" incolla https://espressif.github.io/arduino-esp32/package_esp32_index.json</li>
+<li>Strumenti, Scheda, Gestore schede: cerca "esp32" e installa.</li>
+<li>Seleziona la scheda "ESP32 Dev Module" e la porta USB.</li>
+<li>Carica l'esempio qui sotto: il LED integrato lampeggia.</li></ol>
+<pre>void setup(){
+  pinMode(2, OUTPUT);
+}
+void loop(){
+  digitalWrite(2, HIGH);
+  delay(500);
+  digitalWrite(2, LOW);
+  delay(500);
+}</pre></div>
+<div class="card"><h2>Breadboard</h2><ul>
+<li>I fori delle due file esterne sono collegati in orizzontale (alimentazione), quelli centrali in verticale a gruppi di cinque.</li>
+<li>Mai spingere i componenti con forza: i piedini si piegano.</li></ul></div>
 <div class="card tip"><p>Parti SEMPRE sulla breadboard: collauda tutto fuori dall'armatura, poi salda.</p></div>
-<div class="card"><h2>Saldare e cablare bene</h2><ul>
-<li>Scalda insieme piedino e pad per 2-3 secondi, poi tocca con lo stagno: deve scorrere lucido e a cono.</li>
-<li>Una saldatura opaca o a palla è "fredda": rifalla. Tempo massimo sul componente: circa 4 secondi.</li>
-<li>Usa guaina termorestringente su ogni giunzione: niente nastro isolante che si scolla col caldo.</li>
-<li>Connettori a innesto (JST, Dupont) permettono di togliere casco e braccia senza dissaldare.</li>
-<li>Fissa i fili con fascette e occhielli: dove il corpo si piega servono fili flessibili (silicone) e un po' di gioco.</li>
-<li>Etichetta ogni cavo (+, −, segnale): tra un mese non ti ricorderai quale è quale.</li>
-</ul></div>
-<div class="nav"><a href="componenti.html">← Indietro</a><a href="struttura.html">Avanti →</a></div>
+<div class="nav"><a href="batteria.html">← Indietro</a><a href="index.html">Home</a><a href="saldatura.html">Avanti →</a></div>
 </main></body></html>
