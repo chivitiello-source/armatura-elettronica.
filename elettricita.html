@@ -1,23 +1,36 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elettricità</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Elettricità ed elettrostatica</h1><div class="sub">Capitolo 3</div></header>
-<main>
-<div class="card"><h2>Tensione, corrente, resistenza</h2><ul>
+<header><h1>Elettricità: volt, ampere, ohm</h1><div class="sub">Capitolo 3 · parte 1</div></header><main>
+<div class="card"><h2>Le tre grandezze</h2><ul>
 <li><b>Tensione (Volt, V):</b> la "spinta" che muove gli elettroni, come la pressione dell'acqua in un tubo.</li>
 <li><b>Corrente (Ampere, A):</b> quanti elettroni passano ogni secondo, come la portata dell'acqua.</li>
-<li><b>Resistenza (Ohm, Ω):</b> quanto il percorso ostacola la corrente, come un tubo stretto.</li>
-<li><b>Legge di Ohm:</b> V = R × I. Esempio: 5 V su 250 Ω danno I = 5 / 250 = 0,02 A (20 mA).</li>
-<li><b>Potenza (Watt):</b> P = V × I. Un LED da 20 mA a 2 V usa 0,04 W: pochissimo.</li>
-<li>Un circuito è un anello chiuso: batteria (+) → componenti → batteria (−). Se l'anello si interrompe, non passa corrente.</li>
-</ul></div>
-<div class="card warn"><p><b>Cortocircuito</b> = percorso senza resistenza: corrente enorme, calore, rischio incendio. Sempre un fusibile.</p></div>
-<div class="card"><h2>Elettrostatica: cos'è e perché conta</h2><ul>
-<li>Elettrostatica = cariche elettriche ferme. Strofini due materiali e uno cede elettroni all'altro.</li>
-<li>Le cariche restano accumulate finché non trovano una via di scarica: la "scossetta" quando tocchi una maniglia.</li>
-<li>Per noi è innocua, ma può bruciare per sempre un microcontrollore: bastano pochi volt invisibili.</li>
-<li>Il corpo con tessuti sintetici sotto l'armatura può accumulare migliaia di volt.</li>
-<li><b>Difesa:</b> tocca una parte metallica collegata a terra prima di maneggiare le schede; usa un braccialetto antistatico.</li>
-<li>Tieni le schede in sacchetti antistatici e non appoggiarle su plastica, polistirolo o moquette.</li>
-<li>Dentro l'armatura il metallo è un conduttore: collega le parti metalliche tra loro (massa comune) per evitare scariche.</li>
-</ul></div>
-<div class="nav"><a href="strumenti.html">← Indietro</a><a href="componenti.html">Avanti →</a></div>
+<li><b>Resistenza (Ohm, Ω):</b> quanto il percorso ostacola la corrente, come un tubo stretto.</li></ul>
+<p>Prefissi: 1 A = 1000 mA; 1 V = 1000 mV; 1 kΩ = 1000 Ω; 1 MΩ = 1.000.000 Ω. Quindi 20 mA = 0,02 A.</p></div>
+<div class="card"><h2>Il circuito: un anello chiuso</h2>
+<svg viewBox="0 0 340 170"><line class="l" x1="48" y1="75" x2="72" y2="75"/><line class="l" x1="55" y1="90" x2="65" y2="90"/><path class="l" d="M60 75V35H120M200 35H280V65M280 90V135H60V90"/><rect class="b" x="120" y="25" width="80" height="20" rx="3"/><text class="t" x="152" y="40">R</text><path class="b" d="M265 65H295L280 90Z"/><line class="l" x1="265" y1="90" x2="295" y2="90"/><text class="t y" x="30" y="72">+</text><text class="t y" x="30" y="97">−</text><text class="ts" x="14" y="120">batteria</text><text class="ts" x="140" y="62">resistenza</text><text class="ts" x="300" y="80">LED</text><text class="ts" x="130" y="125">corrente: dal + al −</text></svg>
+<ul><li>La batteria spinge, il LED usa l'energia, la resistenza limita la corrente. Se l'anello si interrompe, non passa corrente: l'interruttore fa proprio questo.</li>
+<li>La tensione si misura IN PARALLELO ai capi di un componente, la corrente IN SERIE nel filo.</li></ul></div>
+<div class="card"><h2>Legge di Ohm</h2>
+<svg viewBox="0 0 340 160"><path class="l" d="M90 15L20 150H160Z"/><line class="l" x1="50" y1="95" x2="130" y2="95"/><line class="l" x1="90" y1="95" x2="90" y2="150"/><text class="t y" x="84" y="75" font-size="18">V</text><text class="t y" x="58" y="130" font-size="18">R</text><text class="t y" x="108" y="130" font-size="18">I</text><text class="t" x="190" y="60">V = R × I</text><text class="t" x="190" y="90">R = V / I</text><text class="t" x="190" y="120">I = V / R</text></svg>
+<p>Copri con il dito la lettera che cerchi: le altre due ti dicono come calcolarla.</p>
+<ul><li>5 V su 250 Ω: I = 5 / 250 = 0,02 A = 20 mA.</li>
+<li>Voglio 10 mA con 5 V: R = 5 / 0,01 = 500 Ω.</li>
+<li>100 Ω collegati a 12 V: I = 12 / 100 = 0,12 A = 120 mA.</li></ul></div>
+<div class="card"><h2>Potenza ed energia</h2>
+<div class="fm">P = V × I   (Watt)<br>P = I² × R<br>P = V² / R</div>
+<ul><li>Un LED da 20 mA a 2 V usa 0,04 W: pochissimo.</li>
+<li>Un servo a 6 V che assorbe 1 A usa 6 W.</li>
+<li>La resistenza scalda: 220 Ω con 15 mA dissipa 0,015² × 220 ≈ 0,05 W. Una resistenza da 1/4 W (0,25 W) è più che sufficiente.</li>
+<li>Energia = potenza × tempo: 5 W per 2 ore sono 10 Wh. La batteria si misura in Wh o mAh.</li></ul></div>
+<div class="card"><h2>Serie e parallelo</h2><div class="sc"><table>
+<tr><th></th><th>Serie</th><th>Parallelo</th></tr>
+<tr><td>Corrente</td><td>Uguale ovunque</td><td>Si divide</td></tr>
+<tr><td>Tensione</td><td>Si divide</td><td>Uguale ai capi</td></tr>
+<tr><td>Resistenza totale</td><td>R1 + R2</td><td>1/R = 1/R1 + 1/R2</td></tr>
+<tr><td>Batterie</td><td>Tensioni si sommano</td><td>Capacità si somma</td></tr>
+</table></div>
+<ul><li>100 Ω + 220 Ω in serie = 320 Ω. Due da 100 Ω in parallelo = 50 Ω.</li>
+<li>4 pile AA in serie: 4 × 1,5 V = 6 V. Due batterie uguali in parallelo: stessa tensione, durata doppia.</li></ul></div>
+<div class="card warn"><h2>Cortocircuito</h2>
+<p>È un percorso senza resistenza: corrente enorme, calore, rischio incendio. Esempio: una batteria da 7,4 V con 0,1 Ω nel cortocircuito fa passare 74 A, cioè oltre 500 W di calore nei fili. Per questo si mette sempre un fusibile: si brucia prima dei fili.</p></div>
+<div class="nav"><a href="strumenti.html">← Indietro</a><a href="index.html">Home</a><a href="elettrostatica.html">Avanti →</a></div>
 </main></body></html>
