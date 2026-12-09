@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Codice</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Programma di esempio</h1><div class="sub">Capitolo 8 · parte 3</div></header><main>
+<div class="card"><h2>La versione base</h2>
+<p>Mostra la logica: dato un comando vocale, apre o chiude la visiera e accende i LED. Installa le librerie ESP32Servo e FastLED dal gestore librerie di Arduino.</p>
+<pre>#include &lt;ESP32Servo.h&gt;
+#include &lt;FastLED.h&gt;
+Servo visiera;
+CRGB leds[20];
+void setup(){
+  visiera.attach(18);
+  FastLED.addLeds&lt;WS2812B,5,GRB&gt;(leds,20);
+  visiera.write(0);        // chiusa
+}
+void apri(){
+  visiera.write(90);       // aperta
+  fill_solid(leds,20,CRGB::Cyan);
+  FastLED.show();
+}
+void chiudi(){
+  visiera.write(0);
+  fill_solid(leds,20,CRGB::Black);
+  FastLED.show();
+}
+void loop(){
+  // qui: se comando=="apri" -&gt; apri();
+  // se comando=="chiudi" -&gt; chiudi();
+}</pre></div>
+<div class="card"><h2>Riga per riga</h2><ul>
+<li><b>#include:</b> carica le librerie per il servo e per i LED.</li>
+<li><b>Servo visiera;</b> crea l'oggetto che rappresenta il servo.</li>
+<li><b>CRGB leds[20];</b> un array con il colore di ognuno dei 20 LED.</li>
+<li><b>attach(18):</b> dice che il filo di segnale del servo è sul pin 18.</li>
+<li><b>addLeds:</b> dice che hai LED WS2812B sul pin 5 con ordine colori GRB.</li>
+<li><b>write(0) e write(90):</b> angolo del servo in gradi; qui il salto è immediato.</li>
+<li><b>fill_solid:</b> mette lo stesso colore su tutti i LED; <b>show()</b> li accende davvero.</li></ul></div>
+<div class="card"><h2>Versione migliorata: lenta, con finecorsa</h2>
+<p>Muove la visiera un grado alla volta, si ferma ai finecorsa e si può provare dal monitor seriale: scrivi a per aprire, c per chiudere, s per fermare.</p>
+<pre>#include &lt;ESP32Servo.h&gt;
+#include &lt;FastLED.h&gt;
+#define PIN_SERVO 18
+#define PIN_LED 5
+#define PIN_FC_APERTA 32
+#define PIN_FC_CHIUSA 27
+#define N_LED 20
+Servo visiera;
+CRGB leds[N_LED];
+int angolo = 0;
+
+void setup(){
+  Serial.begin(115200);
+  pinMode(PIN_FC_APERTA, INPUT_PULLUP);
+  pinMode(PIN_FC_CHIUSA, INPUT_PULLUP);
+  FastLED.addLeds&lt;WS2812B,PIN_LED,GRB&gt;(leds,N_LED);
+  FastLED.setBrightness(80);
+  visiera.attach(PIN_SERVO);
+  visiera.write(0);
+}
+bool aperta(){ return digitalRead(PIN_FC_APERTA)==LOW; }
+bool chiusa(){ return digitalRead(PIN_FC_CHIUSA)==LOW; }
+void luci(CRGB c){
+  fill_solid(leds,N_LED,c);
+  FastLED.show();
+}
+bool muovi(int verso){
+  while(true){
+    if(verso&gt;0 &amp;&amp; (aperta() || angolo&gt;=90)) return true;
+    if(verso&lt;0 &amp;&amp; (chiusa() || angolo&lt;=0)) return true;
+    if(Serial.available() &amp;&amp; Serial.read()=='s') return false;
+    angolo += verso;
+    visiera.write(angolo);
+    delay(15);
+  }
+}
+void loop(){
+  if(Serial.available()){
+    char c = Serial.read();
+    if(c=='a' &amp;&amp; muovi(1))  luci(CRGB::Cyan);
+    if(c=='c' &amp;&amp; muovi(-1)) luci(CRGB::Black);
+  }
+}</pre></div>
+<div class="card"><h2>Come funziona</h2><ul>
+<li>INPUT_PULLUP tiene il pin alto; quando il finecorsa scatta, collega il pin a massa e legge LOW.</li>
+<li>muovi() sposta il servo di 1 grado ogni 15 ms e si ferma quando scatta il finecorsa, quando arriva al limite o se mandi "s". Restituisce true solo se arriva in fondo.</li>
+<li>Il riconoscimento vocale sostituirà la lettura di Serial: quando senti "apri visiera", chiami lo stesso muovi(1).</li>
+<li>Se qualcosa si blocca, scollega subito la batteria e controlla cablaggio e codice.</li></ul></div>
+<div class="card warn"><p>Non copiare alla cieca: leggi cosa fa ogni riga e fai prove a vuoto, con il casco fuori dalla testa.</p></div>
+<div class="nav"><a href="collegamenti.html">← Indietro</a><a href="index.html">Home</a><a href="collaudo.html">Avanti →</a></div>
+</main></body></html>
