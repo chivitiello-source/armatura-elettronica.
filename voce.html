@@ -1,26 +1,33 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assistente vocale</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Assistente vocale</h1><div class="sub">Capitolo 8 · parte 1</div></header><main>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assistente vocale: Jarvis</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Assistente vocale: Jarvis</h1><div class="sub">Capitolo 8 · parte 1</div></header><main>
+<div class="card tip"><h2>Chi è l'assistente</h2><ul>
+<li>L'assistente dell'armatura è <b>Jarvis</b>, lo stesso della tua app: stessa voce, stessa personalità, stessi ricordi.</li>
+<li>Si attiva dicendo <b>«Hey Jarvis»</b>, poi dai il comando.</li>
+<li>Esempi: «apri la visiera», «chiudi la visiera», «accendi le luci», «spegni le luci», «luci blu», «ferma».</li></ul></div>
 <div class="card"><h2>Il flusso</h2>
-<svg viewBox="0 0 340 190"><g class="t"><rect class="b" x="8" y="15" width="85" height="40" rx="6"/><text x="22" y="40">Microfono</text><path class="l" d="M93 35H122"/><rect class="b" x="122" y="15" width="100" height="40" rx="6"/><text x="128" y="40">Riconoscimento</text><path class="l" d="M222 35H250"/><rect class="b" x="250" y="15" width="82" height="40" rx="6"/><text x="270" y="40">ESP32</text><path class="l" d="M291 55V90H65V110M291 90V110M291 90H170V110"/><rect class="b" x="20" y="110" width="90" height="36" rx="6"/><text x="38" y="133">Servo</text><rect class="b" x="125" y="110" width="90" height="36" rx="6"/><text x="153" y="133">LED</text><rect class="b" x="236" y="110" width="96" height="36" rx="6"/><text x="244" y="133">Altoparlante</text></g></svg>
-<p>Microfono → riconoscimento parola → ESP32 decide → servo si muove / LED cambiano / altoparlante risponde.</p></div>
-<div class="card"><h2>Le due strade</h2><ul>
-<li><b>Opzione facile:</b> ESP32 + microfono I2S INMP441 + amplificatore MAX98357A + altoparlante 3 W.</li>
-<li>Per "parole d'ordine" (es. "visiera su") usa la libreria offline Edge Impulse o ESP-SR (pensata soprattutto per ESP32-S3): non serve internet.</li>
-<li>Per un vero assistente che conversa: Raspberry Pi o telefono collegato in Bluetooth con le sue API.</li></ul></div>
+<svg viewBox="0 0 340 200"><g class="t"><rect class="b" x="8" y="15" width="110" height="52" rx="8"/><text x="22" y="38">Telefono</text><text class="ts" x="18" y="54">app Jarvis: ascolta,</text><text class="ts" x="18" y="64">pensa e parla</text><path class="o" d="M118 41H215"/><text class="ts" x="140" y="34">Bluetooth</text><rect class="b" x="215" y="15" width="117" height="52" rx="8"/><text x="248" y="38">ESP32</text><text class="ts" x="226" y="54">il corpo dell'armatura</text><path class="l" d="M273 67V100H65V120M273 100V120M273 100H170V120"/><rect class="b" x="20" y="120" width="90" height="36" rx="6"/><text x="40" y="143">Servo</text><rect class="b" x="125" y="120" width="90" height="36" rx="6"/><text x="153" y="143">LED</text><rect class="b" x="230" y="120" width="100" height="36" rx="6"/><text x="240" y="143">Pulsante stop</text></g></svg>
+<p>Telefono → Bluetooth → ESP32 → visiera e luci. La voce di Jarvis esce dal telefono o da un auricolare Bluetooth.</p></div>
+<div class="card"><h2>Le due strade</h2><div class="sc"><table>
+<tr><th></th><th>A: app Jarvis</th><th>B: ESP32 da solo</th></tr>
+<tr><td>Intelligenza</td><td>Conversa su tutto, come Jarvis</td><td>Solo 4-5 parole d'ordine</td></tr>
+<tr><td>Serve</td><td>Telefono, internet, auricolare</td><td>Microfono INMP441, amplificatore, altoparlante</td></tr>
+<tr><td>Parole</td><td>Libere</td><td>Offline (Edge Impulse o ESP-SR)</td></tr>
+<tr><td>Quando</td><td>Scelta consigliata</td><td>Se non c'è rete o telefono</td></tr></table></div>
+<p>La strada A si costruisce nella pagina Jarvis e Bluetooth. La B è il progetto originale: ESP32 + microfono I2S INMP441 + amplificatore MAX98357A + altoparlante 3 W, con parole d'ordine offline (ESP-SR è pensata soprattutto per ESP32-S3). Puoi tenere entrambe.</p></div>
+<div class="card"><a class="box" style="display:block;text-decoration:none;color:#4fc3f7" href="jarvis.html"><b>Vai alla pagina Jarvis e Bluetooth</b>Schema, comandi, programma dell'ESP32 e collaudo</a></div>
 <div class="card"><h2>Come funziona il riconoscimento</h2><ul>
-<li>Un modello impara a distinguere pochi suoni (le tue parole d'ordine) da tutto il resto. Dà un punteggio di certezza per ogni parola.</li>
-<li>Con 4-5 comandi chiari funziona bene anche su un piccolo chip, e il suono non esce dal casco.</li>
+<li>Nell'app, il riconoscimento è quello vocale del telefono e il ragionamento lo fa l'IA: capisce frasi libere.</li>
+<li>Nella strada B, un modello impara a distinguere pochi suoni da tutto il resto e dà un punteggio per ogni parola.</li>
 <li>Per allenarlo registri decine di campioni di ogni parola, in ambienti rumorosi e silenziosi, con voci diverse.</li></ul></div>
-<div class="card"><h2>Comandi e nome</h2><ul>
-<li>Dai un nome all'assistente (la parola di attivazione) e scegli 4-5 comandi chiari: apri visiera, chiudi visiera, luci on, luci off, stato batteria.</li>
+<div class="card"><h2>Comandi</h2><ul>
 <li>Evita parole che si somigliano: "apri" e "aria" si confondono.</li>
-<li>Alla visiera che si chiude aggiungi sempre una risposta vocale ("chiudo") per sapere che ha sentito.</li></ul></div>
+<li>Jarvis risponde a voce ("apro la visiera"): così sai che ha capito.</li></ul></div>
 <div class="card warn"><h2>Sicurezza</h2><ul>
-<li>Il comando vocale non deve mai essere l'unico modo: ci vuole sempre un pulsante e lo sgancio manuale.</li>
-<li>Prevedi una parola di stop ("ferma") che blocca subito il servo.</li>
+<li>Il comando vocale non deve mai essere l'unico modo: ci vogliono sempre il pulsante di stop e lo sgancio manuale.</li>
+<li>Con l'app c'è un ritardo di 1-3 secondi (l'IA deve ragionare): «ferma» a voce arriva tardi. Il pulsante fisico ferma subito.</li>
 <li>Una parola riconosciuta male non deve poter schiacciare o chiudere nulla: movimenti lenti e finecorsa.</li></ul></div>
 <div class="card"><h2>Microfono</h2><ul>
-<li>Sul casco, lontano dal rumore del servo, con paravento in spugna per attutire il respiro.</li>
-<li>L'INMP441 è un microfono digitale (I2S) a tre fili di dati: pochi disturbi rispetto ai microfoni analogici.</li></ul></div>
+<li>Con l'app: un auricolare Bluetooth dentro il casco, con il microfono vicino alla bocca, funziona molto meglio del telefono in tasca.</li>
+<li>Con la strada B: microfono sul casco, lontano dal rumore del servo, con paravento in spugna per attutire il respiro.</li></ul></div>
 <div class="nav"><a href="casco.html">← Indietro</a><a href="index.html">Home</a><a href="collegamenti.html">Avanti →</a></div>
 </main></body></html>
