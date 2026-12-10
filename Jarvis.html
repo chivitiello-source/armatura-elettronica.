@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jarvis e Bluetooth</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Jarvis comanda l'armatura</h1><div class="sub">Capitolo 8 · Bluetooth tra app Jarvis ed ESP32</div></header><main>
+<div class="card"><h2>Come funziona</h2><ol>
+<li>Dici «Hey Jarvis, apri la visiera». L'app capisce che è un comando per l'armatura.</li>
+<li>L'app trova l'ESP32 in Bluetooth (si chiama JARVIS-ARMATURA) e gli scrive la parola «apri».</li>
+<li>L'ESP32 muove la visiera piano, si ferma al finecorsa e accende le luci.</li>
+<li>Jarvis ti risponde a voce, come sempre.</li></ol>
+<p>L'ESP32 non ha bisogno di internet. L'app sì, perché l'IA di Jarvis ragiona online.</p></div>
+<div class="card"><h2>I comandi</h2><div class="sc"><table>
+<tr><th>Dici</th><th>L'app invia</th><th>L'ESP32 fa</th></tr>
+<tr><td>«apri la visiera»</td><td>apri</td><td>Apre piano, poi luci accese</td></tr>
+<tr><td>«chiudi la visiera»</td><td>chiudi</td><td>Chiude piano, luci spente</td></tr>
+<tr><td>«ferma»</td><td>stop</td><td>Blocca il servo</td></tr>
+<tr><td>«accendi le luci»</td><td>luci:on</td><td>Luci sul colore attuale</td></tr>
+<tr><td>«spegni le luci»</td><td>luci:off</td><td>Luci spente</td></tr>
+<tr><td>«luci blu»</td><td>colore:0000FF</td><td>Cambia il colore</td></tr></table></div></div>
+<div class="card"><h2>Pulsante di stop fisico</h2><ul>
+<li>Un pulsante tra il GPIO 4 e GND (massa). Quando è premuto, il servo si ferma subito.</li>
+<li>Mettilo dove arrivi con la mano senza guardare, sul petto o sul fianco.</li>
+<li>Non sostituisce lo sgancio manuale del casco: sono due sicurezze diverse.</li></ul></div>
+<div class="card"><h2>Programma per l'ESP32</h2>
+<p>Con Arduino IDE. Servono le librerie ESP32Servo e FastLED. Il Bluetooth (BLE) è già nel pacchetto della scheda ESP32.</p>
+<pre>#include &lt;BLEDevice.h&gt;
+#include &lt;BLEServer.h&gt;
+#include &lt;BLEUtils.h&gt;
+#include &lt;ESP32Servo.h&gt;
+#include &lt;FastLED.h&gt;
+#define SERVICE_UUID "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
+#define CHAR_UUID "beb5483e-36e1-4688-b7f5-ea07361b26a8"
+#define PIN_SERVO 18
+#define PIN_LED 5
+#define PIN_FC_APERTA 32
+#define PIN_FC_CHIUSA 27
+#define PIN_STOP 4
+#define N_LED 20
+Servo visiera;
+CRGB leds[N_LED];
+CRGB colore = CRGB::Cyan;
+int angolo = 0;
+String comando = "";
+volatile bool nuovo = false;
+
+class CB : public BLECharacteristicCallbacks {
+  void onWrite(BLECharacteristic *c) {
+    comando = String(c-&gt;getValue().c_str());
+    comando.trim();
+    nuovo = true;
+  }
+};
+class SrvCB : public BLEServerCallbacks {
+  void onDisconnect(BLEServer *s) { BLEDevice::startAdvertising(); }
+};
+
+bool aperta(){ return digitalRead(PIN_FC_APERTA)==LOW; }
+bool chiusa(){ return digitalRead(PIN_FC_CHIUSA)==LOW; }
+void luci(CRGB c){
+  fill_solid(leds,N_LED,c);
+  FastLED.show();
+}
+bool muovi(int verso){
+  unsigned long t0 = millis();
+  while (millis() - t0 &lt; 8000) {
+    if (digitalRead(PIN_STOP) == LOW) return false;
+    if (nuovo &amp;&amp; comando == "stop") { nuovo = false; return false; }
+    if (verso &gt; 0 &amp;&amp; (aperta() || angolo &gt;= 90)) return true;
+    if (verso &lt; 0 &amp;&amp; (chiusa() || angolo &lt;= 0)) return true;
+    angolo += verso;
+    visiera.write(angolo);
+    delay(15);
+  }
+  return false;
+}
+
+void setup(){
+  Serial.begin(115200);
+  pinMode(PIN_FC_APERTA, INPUT_PULLUP);
+  pinMode(PIN_FC_CHIUSA, INPUT_PULLUP);
+  pinMode(PIN_STOP, INPUT_PULLUP);
+  FastLED.addLeds&lt;WS2812B,PIN_LED,GRB&gt;(leds,N_LED);
+  FastLED.setBrightness(80);
+  visiera.attach(PIN_SERVO);
+  visiera.write(0);
+  BLEDevice::init("JARVIS-ARMATURA");
+  BLEServer *srv = BLEDevice::createServer();
+  srv-&gt;setCallbacks(new SrvCB());
+  BLEService *svc = srv-&gt;createService(SERVICE_UUID);
+  BLECharacteristic *ch = svc-&gt;createCharacteristic(CHAR_UUID,
+    BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
+  ch-&gt;setCallbacks(new CB());
+  svc-&gt;start();
+  BLEAdvertising *adv = BLEDevice::getAdvertising();
+  adv-&gt;addServiceUUID(SERVICE_UUID);
+  adv-&gt;setScanResponse(true);
+  BLEDevice::startAdvertising();
+}
+
+void loop(){
+  if (nuovo) {
+    nuovo = false;
+    String c = comando;
+    if (c == "apri") { if (muovi(1)) luci(colore); }
+    else if (c == "chiudi") { if (muovi(-1)) luci(CRGB::Black); }
+    else if (c == "luci:on") luci(colore);
+    else if (c == "luci:off") luci(CRGB::Black);
+    else if (c.startsWith("colore:")) {
+      long x = strtol(c.substring(7).c_str(), NULL, 16);
+      colore = CRGB((x &gt;&gt; 16) &amp; 255, (x &gt;&gt; 8) &amp; 255, x &amp; 255);
+      luci(colore);
+    }
+  }
+}</pre>
+<ul><li>Il servo si muove di 1 grado ogni 15 ms: la visiera non sbatte.</li>
+<li>Se per 8 secondi non arriva ai finecorsa, il movimento si interrompe da solo.</li>
+<li>Il pulsante sul GPIO 4 e il comando «stop» lo bloccano in qualsiasi momento.</li></ul></div>
+<div class="card"><h2>Prova prima senza app</h2><ol>
+<li>Carica il programma sull'ESP32.</li>
+<li>Sul telefono installa l'app gratuita "nRF Connect" e cerca JARVIS-ARMATURA.</li>
+<li>Collegati, apri il servizio e scrivi sul campo la parola <b>apri</b> come testo. La visiera si muove.</li>
+<li>Prova «chiudi», «luci:on», «luci:off» e «colore:FF0000». Solo se funzionano passa all'app Jarvis.</li></ol></div>
+<div class="card warn"><h2>Sicurezza</h2><ul>
+<li>Prima prova con la visiera fuori dalla testa e una persona accanto.</li>
+<li>Controlla che il pulsante di stop ferma davvero il servo.</li>
+<li>Non affidarti al «ferma» a voce: arriva con 1-3 secondi di ritardo.</li>
+<li>Lo sgancio manuale del casco deve funzionare anche a Bluetooth spento.</li></ul></div>
+<div class="nav"><a href="voce.html">← Indietro</a><a href="index.html">Home</a><a href="collegamenti.html">Avanti →</a></div>
+</main></body></html>
