@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jarvis: programma</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Il programma di Jarvis</h1><div class="sub">Capitolo 8 · parte 3 · strada B</div></header><main>
+<div class="card"><h2>Cosa fa</h2><ul>
+<li>Ascolta il microfono 4 volte al secondo e chiede al modello che parola ha sentito.</li>
+<li>Se sente «jarvis» fa due toni e ascolta 5 secondi.</li>
+<li>Poi esegue un comando: apri, chiudi, accendi, spegni. «ferma» funziona sempre.</li>
+<li>Servo e LED sono comandati da un secondo compito parallelo, così «ferma» o il pulsante funzionano anche mentre la visiera si muove.</li></ul></div>
+<div class="card"><h2>Il codice completo</h2>
+<pre>#include &lt;armatura_inferencing.h&gt;
+#include &lt;ESP32Servo.h&gt;
+#include &lt;FastLED.h&gt;
+#include "driver/i2s.h"
+
+#define PIN_SERVO 18
+#define PIN_LED 5
+#define PIN_FC_APERTA 32
+#define PIN_FC_CHIUSA 27
+#define PIN_STOP 4
+#define N_LED 20
+#define MIC_BCK 26
+#define MIC_WS 25
+#define MIC_SD 33
+#define SPK_BCK 14
+#define SPK_WS 15
+#define SPK_DIN 22
+#define SHIFT_MIC 14
+#define SOGLIA 0.80f
+#define VOLUME 5000
+
+Servo visiera;
+CRGB leds[N_LED];
+CRGB colore = CRGB::Cyan;
+int angolo = 0;
+volatile int richiesta = 0;   // 1 apri, -1 chiudi, 2 stop
+volatile int luciReq = 0;     // 1 accendi, 2 spegni
+static int16_t fetta[EI_CLASSIFIER_SLICE_SIZE];
+bool sveglio = false;
+unsigned long fineSveglio = 0, ultimo = 0;
+
+bool aperta(){ return digitalRead(PIN_FC_APERTA)==LOW; }
+bool chiusa(){ return digitalRead(PIN_FC_CHIUSA)==LOW; }
+void luci(CRGB c){
+  fill_solid(leds,N_LED,c);
+  FastLED.show();
+}
+
+void taskMotore(void *p){
+  int dir = 0;
+  unsigned long t0 = 0;
+  for(;;){
+    if (digitalRead(PIN_STOP)==LOW) { dir = 0; richiesta = 0; }
+    int r = richiesta;
+    if (r != 0) {
+      richiesta = 0;
+      if (r == 2) dir = 0;
+      else { dir = r; t0 = millis(); }
+    }
+    int l = luciReq;
+    if (l != 0) {
+      luciReq = 0;
+      luci(l==1 ? colore : CRGB::Black);
+    }
+    if (dir != 0) {
+      bool fine = (dir&gt;0 &amp;&amp; (aperta() || angolo&gt;=90)) || (dir&lt;0 &amp;&amp; (chiusa() || angolo&lt;=0));
+      if (fine) { luci(dir&gt;0 ? colore : CRGB::Black); dir = 0; }
+      else if (millis()-t0 &gt; 8000) { dir = 0; }
+      else { angolo += dir; visiera.write(angolo); }
+    }
+    vTaskDelay(15 / portTICK_PERIOD_MS);
+  }
+}
+
+void avviaI2S(){
+  i2s_config_t m = {};
+  m.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_RX);
+  m.sample_rate = 16000;
+  m.bits_per_sample = I2S_BITS_PER_SAMPLE_32BIT;
+  m.channel_format = I2S_CHANNEL_FMT_ONLY_LEFT;
+  m.communication_format = I2S_COMM_FORMAT_STAND_I2S;
+  m.intr_alloc_flags = ESP_INTR_FLAG_LEVEL1;
+  m.dma_buf_count = 8;
+  m.dma_buf_len = 1024;
+  i2s_pin_config_t pm = {};
+  pm.mck_io_num = I2S_PIN_NO_CHANGE;
+  pm.bck_io_num = MIC_BCK;
+  pm.ws_io_num = MIC_WS;
+  pm.data_out_num = I2S_PIN_NO_CHANGE;
+  pm.data_in_num = MIC_SD;
+  i2s_driver_install(I2S_NUM_0, &amp;m, 0, NULL);
+  i2s_set_pin(I2S_NUM_0, &amp;pm);
+
+  i2s_config_t s = {};
+  s.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_TX);
+  s.sample_rate = 16000;
+  s.bits_per_sample = I2S_BITS_PER_SAMPLE_16BIT;
+  s.channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT;
+  s.communication_format = I2S_COMM_FORMAT_STAND_I2S;
+  s.intr_alloc_flags = ESP_INTR_FLAG_LEVEL1;
+  s.dma_buf_count = 8;
+  s.dma_buf_len = 64;
+  s.tx_desc_auto_clear = true;
+  i2s_pin_config_t ps = {};
+  ps.mck_io_num = I2S_PIN_NO_CHANGE;
+  ps.bck_io_num = SPK_BCK;
+  ps.ws_io_num = SPK_WS;
+  ps.data_out_num = SPK_DIN;
+  ps.data_in_num = I2S_PIN_NO_CHANGE;
+  i2s_driver_install(I2S_NUM_1, &amp;s, 0, NULL);
+  i2s_set_pin(I2S_NUM_1, &amp;ps);
+}
+
+void tono(int freq, int ms){
+  int n = 16 * ms;
+  int16_t buf[128];
+  size_t w;
+  float fase = 0, inc = 2.0f * PI * freq / 16000.0f;
+  int fatti = 0;
+  while (fatti &lt; n) {
+    int m = min(64, n - fatti);
+    for (int i = 0; i &lt; m; i++) {
+      float env = fminf(1.0f, fminf((fatti + i) / 160.0f, (n - fatti - i) / 160.0f));
+      int16_t s = (int16_t)(sinf(fase) * VOLUME * env);
+      fase += inc;
+      buf[2*i] = s;
+      buf[2*i+1] = s;
+    }
+    i2s_write(I2S_NUM_1, buf, m * 4, &amp;w, portMAX_DELAY);
+    fatti += m;
+  }
+}
+
+void leggiFetta(){
+  int32_t tmp[256];
+  size_t got;
+  int i = 0;
+  while (i &lt; EI_CLASSIFIER_SLICE_SIZE) {
+    int resto = EI_CLASSIFIER_SLICE_SIZE - i;
+    size_t voglio = (resto &lt; 256 ? resto : 256) * 4;
+    i2s_read(I2S_NUM_0, tmp, voglio, &amp;got, portMAX_DELAY);
+    for (size_t j = 0; j &lt; got / 4; j++) {
+      int32_t v = tmp[j] &gt;&gt; SHIFT_MIC;
+      if (v &gt; 32767) v = 32767;
+      if (v &lt; -32768) v = -32768;
+      fetta[i++] = (int16_t)v;
+    }
+  }
+}
+
+void scarta(int ms){
+  int32_t tmp[256];
+  size_t got;
+  int tot = 16 * ms;
+  while (tot &gt; 0) {
+    i2s_read(I2S_NUM_0, tmp, sizeof(tmp), &amp;got, portMAX_DELAY);
+    tot -= got / 4;
+  }
+}
+
+void riparti(){
+  scarta(850);
+  run_classifier_init();
+}
+
+static int datiFetta(size_t offset, size_t length, float *out){
+  numpy::int16_to_float(&amp;fetta[offset], out, length);
+  return 0;
+}
+
+void gestisci(const char *L){
+  if (!strcmp(L,"ferma")) {
+    richiesta = 2;
+    tono(400,300);
+  } else if (!strcmp(L,"jarvis")) {
+    sveglio = true;
+    fineSveglio = millis() + 5000;
+    tono(880,100); tono(1320,100);
+  } else if (sveglio) {
+    sveglio = false;
+    if (!strcmp(L,"apri")) { richiesta = 1; tono(600,90); tono(900,90); tono(1200,120); }
+    else if (!strcmp(L,"chiudi")) { richiesta = -1; tono(1200,90); tono(900,90); tono(600,120); }
+    else if (!strcmp(L,"luci_on")) { luciReq = 1; tono(1000,100); }
+    else if (!strcmp(L,"luci_off")) { luciReq = 2; tono(700,100); }
+  }
+  riparti();
+}
+
+void setup(){
+  Serial.begin(115200);
+  pinMode(PIN_FC_APERTA, INPUT_PULLUP);
+  pinMode(PIN_FC_CHIUSA, INPUT_PULLUP);
+  pinMode(PIN_STOP, INPUT_PULLUP);
+  FastLED.addLeds&lt;WS2812B,PIN_LED,GRB&gt;(leds,N_LED);
+  FastLED.setBrightness(80);
+  visiera.attach(PIN_SERVO);
+  visiera.write(0);
+  avviaI2S();
+  run_classifier_init();
+  xTaskCreatePinnedToCore(taskMotore,"motore",4096,NULL,2,NULL,0);
+  tono(660,100); tono(880,100);
+  riparti();
+}
+
+void loop(){
+  leggiFetta();
+  signal_t sig;
+  sig.total_length = EI_CLASSIFIER_SLICE_SIZE;
+  sig.get_data = &amp;datiFetta;
+  ei_impulse_result_t ris = {0};
+  if (run_classifier_continuous(&amp;sig, &amp;ris, false) != EI_IMPULSE_OK) return;
+  if (sveglio &amp;&amp; millis() &gt; fineSveglio) {
+    sveglio = false;
+    tono(300,250);
+    riparti();
+    return;
+  }
+  int best = -1;
+  float bv = 0;
+  for (size_t i = 0; i &lt; EI_CLASSIFIER_LABEL_COUNT; i++) {
+    if (ris.classification[i].value &gt; bv) { bv = ris.classification[i].value; best = i; }
+  }
+  if (best &lt; 0 || bv &lt; SOGLIA) return;
+  if (millis() - ultimo &lt; 1200) return;
+  const char *L = ris.classification[best].label;
+  if (!strcmp(L,"noise") || !strcmp(L,"unknown")) return;
+  ultimo = millis();
+  Serial.printf("%s %.2f\n", L, bv);
+  gestisci(L);
+}</pre></div>
+<div class="card"><h2>Cosa regolare</h2><div class="sc"><table>
+<tr><th>Valore</th><th>A cosa serve</th></tr>
+<tr><td>SHIFT_MIC (14)</td><td>Guadagno del microfono. Più basso = più forte. Se senti distorsioni o il modello sbaglia, prova 15 o 16; se non sente, prova 13.</td></tr>
+<tr><td>SOGLIA (0,80)</td><td>Quanto deve essere sicuro il modello. Se scatta da solo, sali a 0,85-0,9; se non ti sente, scendi a 0,7.</td></tr>
+<tr><td>VOLUME (5000)</td><td>Volume dei toni, fino a 32767. Tienilo basso: l'altoparlante è vicino alle orecchie.</td></tr></table></div></div>
+<div class="card"><h2>Come provarlo</h2><ol>
+<li>Prima senza servo e LED attaccati: carica il programma, apri il monitor seriale a 115200.</li>
+<li>Deve suonare due toni all'avvio. Di' «jarvis»: due toni che salgono e la riga "jarvis 0.9x" nel monitor.</li>
+<li>Di' «apri»: tre toni che salgono. Prova «chiudi», «accendi», «spegni», «ferma».</li>
+<li>Poi collega servo, LED e finecorsa e prova con la visiera fuori dalla testa e una persona accanto.</li>
+<li>Controlla che il pulsante di stop ferma davvero il servo, anche mentre si muove.</li>
+<li>Se compila con errori su "driver/i2s.h" con un core ESP32 più nuovo, torna alla versione 2.0.17.</li></ol></div>
+<div class="card warn"><h2>Limiti da sapere</h2><ul>
+<li>Il riconoscimento sbaglia ogni tanto: per questo la visiera si muove piano, si ferma ai finecorsa e dopo 8 secondi.</li>
+<li>Il rumore del servo o il vento possono confondere il microfono: se capita, aggiungi campioni di quei rumori all'etichetta "noise" e riaddestra.</li>
+<li>La parola «jarvis» pronunciata dagli altri potrebbe non attivarlo: il modello conosce la tua voce.</li></ul></div>
+<div class="nav"><a href="vocale.html">← Indietro</a><a href="index.html">Home</a><a href="collegamenti.html">Avanti →</a></div>
+</main></body></html>
