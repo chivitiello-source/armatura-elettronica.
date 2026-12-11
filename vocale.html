@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jarvis: collegamenti e addestramento</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Collegamenti e addestramento</h1><div class="sub">Capitolo 8 · parte 2 · strada B</div></header><main>
+<div class="card"><h2>Collegamenti</h2>
+<svg viewBox="0 0 340 250"><rect class="b" x="120" y="10" width="100" height="195" rx="8"/><text class="t y" x="152" y="30">ESP32</text><g class="ts"><text x="124" y="55">26</text><text x="124" y="80">25</text><text x="124" y="105">33</text><text x="124" y="175">4</text><text x="202" y="55">14</text><text x="202" y="80">15</text><text x="202" y="105">22</text></g><path class="l" d="M70 51H120M70 76H120M70 101H120M84 171H120M220 51H270M220 76H270M220 101H270"/><rect class="b" x="4" y="30" width="66" height="95" rx="6"/><text class="t" x="8" y="48">INMP441</text><text class="ts" x="8" y="64">SCK</text><text class="ts" x="8" y="89">WS</text><text class="ts" x="8" y="114">SD</text><rect class="b" x="4" y="150" width="80" height="44" rx="6"/><text class="t" x="10" y="170">Pulsante</text><text class="ts" x="10" y="184">stop → massa</text><rect class="b" x="270" y="30" width="66" height="95" rx="6"/><text class="t" x="272" y="48">MAX98357</text><text class="ts" x="274" y="64">BCLK</text><text class="ts" x="274" y="89">LRC</text><text class="ts" x="274" y="114">DIN</text><path class="l" d="M303 125V150"/><rect class="b" x="270" y="150" width="66" height="44" rx="6"/><text class="t" x="274" y="176">Altoparl.</text><text class="ts" x="8" y="235">Tutte le masse (GND) collegate insieme.</text></svg>
+<div class="sc"><table><tr><th>Modulo</th><th>Pin</th><th>Collega a</th></tr>
+<tr><td>INMP441</td><td>SCK, WS, SD</td><td>GPIO 26, 25, 33</td></tr>
+<tr><td></td><td>VDD, GND, L/R</td><td>3,3 V, massa, massa</td></tr>
+<tr><td>MAX98357A</td><td>BCLK, LRC, DIN</td><td>GPIO 14, 15, 22</td></tr>
+<tr><td></td><td>VIN, GND</td><td>5 V, massa</td></tr>
+<tr><td>Altoparlante</td><td>+ e −</td><td>Uscite OUT+ e OUT− dell'amplificatore</td></tr>
+<tr><td>Pulsante stop</td><td>un lato, l'altro</td><td>GPIO 4, massa</td></tr></table></div>
+<ul><li>Il polo negativo dell'altoparlante NON va a massa: è un amplificatore digitale, i due fili vanno solo ai suoi due terminali.</li>
+<li>Un condensatore da 470-1000 µF vicino ai pin 5 V dell'amplificatore evita i cali di tensione.</li>
+<li>Il servo, i LED e finecorsa restano come nel capitolo Collegamenti (GPIO 18, 5, 32, 27).</li></ul></div>
+<div class="card"><h2>Addestrare Jarvis (Edge Impulse)</h2>
+<p>Si fa dal browser del telefono su edgeimpulse.com. Crea un account gratuito e un nuovo progetto: chiamalo <b>armatura</b>.</p><ol>
+<li><b>Etichette</b> (scrivile esattamente così): jarvis, apri, chiudi, luci_on, luci_off, ferma, noise, unknown.</li>
+<li><b>Parole:</b> «jarvis», «apri», «chiudi», «accendi» (etichetta luci_on), «spegni» (etichetta luci_off), «ferma».</li>
+<li><b>Dati:</b> in "Data acquisition" scegli "Use your mobile phone" (codice QR) e registra con il microfono del telefono.</li>
+<li>Per ogni parola almeno 50-100 campioni da 1 secondo, detti piano, forte, in fretta, vicino e lontano dal telefono, anche con il casco in testa.</li>
+<li><b>noise:</b> circa 10 minuti di rumori (stanza, passi, ventola, servo che si muove, respiro nel casco).</li>
+<li><b>unknown:</b> circa 10 minuti di parole a caso, TV e conversazioni, che NON devono scatenare comandi.</li>
+<li><b>Impulse:</b> finestra 1000 ms, passo 250 ms, blocco "Audio (MFCC)" e classificatore. Premi Generate features e poi Train.</li>
+<li>Guarda la precisione in "Model testing": punta a oltre il 90%. Se si confonde, aggiungi altri campioni di quella parola.</li>
+<li><b>Deployment:</b> scegli "Arduino library" e scarica il file .zip.</li></ol></div>
+<div class="card"><h2>Installare la libreria (serve il PC)</h2><ol>
+<li>Arduino IDE: Sketch → Includi libreria → Aggiungi libreria .ZIP e scegli il file scaricato.</li>
+<li>Usa il pacchetto scheda "esp32 by Espressif" versione 2.0.17: è quella con cui questo programma è pensato.</li>
+<li>Il file di intestazione si chiamerà <b>armatura_inferencing.h</b> (dal nome del progetto): se hai scelto un altro nome, cambia la riga #include.</li></ol></div>
+<div class="card warn"><p>Registra i campioni con la tua voce vera e nello stesso modo in cui userai l'armatura: i modelli addestrati in silenzio spesso non funzionano nel casco.</p></div>
+<div class="nav"><a href="voce.html">← Indietro</a><a href="index.html">Home</a><a href="jarvisb.html">Avanti →</a></div>
+</main></body></html>
