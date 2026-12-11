@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Componenti in casa</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Componenti e batteria: versione casalinga</h1><div class="sub">Capitolo 4 · semplice, sicuro e con pochi pezzi</div></header><main>
+<div class="card"><h2>Il circuito più semplice</h2>
+<svg viewBox="0 0 340 140"><rect class="b" x="8" y="45" width="70" height="40" rx="6"/><text class="t" x="16" y="62">4 × AA</text><text class="ts" x="14" y="76">porta-pile 6 V</text><path class="l" d="M78 65H95"/><rect class="b" x="95" y="55" width="46" height="20" rx="3"/><text class="ts" x="102" y="69">SWITCH</text><path class="l" d="M141 65H152"/><rect class="b" x="152" y="55" width="46" height="20" rx="3"/><text class="ts" x="159" y="69">FUSE 1A</text><path class="l" d="M198 65H215"/><rect class="b" x="215" y="55" width="40" height="20" rx="3"/><text class="ts" x="221" y="69">270 Ω</text><path class="l" d="M255 65H268"/><path class="b" d="M268 50V80L293 65Z"/><line class="l" x1="293" y1="50" x2="293" y2="80"/><path class="l" d="M293 65H322V120H43V85"/><text class="ts" x="120" y="135">ritorno al − della batteria</text></svg>
+<ul><li>Con 6 V, LED rosso (2 V) e 15 mA: R = (6 − 2) / 0,015 ≈ 267 Ω, quindi si usa 270 Ω.</li>
+<li>È la versione che puoi costruire senza ESP32: luci con interruttore, fusibile e pile.</li></ul></div>
+<div class="card"><h2>Batterie sicure in casa</h2><ul>
+<li><b>Pacco 4 × AA</b> (6 V) in un porta-pile: la scelta più sicura per cominciare, si compra o si recupera.</li>
+<li><b>Power bank USB</b> a 5 V (almeno 2 A): sicuro, ha le sue protezioni. Alcuni si spengono se il consumo è molto basso: se succede, il carico dell'ESP32 e dei LED in genere basta a tenerlo acceso.</li>
+<li><b>NON</b> recuperare batterie al litio da vecchi telefoni, portatili o sigarette elettroniche.</li>
+<li>Per la LiPo 2S (7,4 V) servono batteria nuova, caricabatterie bilanciato e borsa ignifuga: vedi la versione completa.</li></ul></div>
+<div class="card warn"><h2>Fusibili e interruttori: veri, non improvvisati</h2><ul>
+<li>Fusibili a lama e portafusibili si trovano nei negozi di ricambi auto, costano pochi euro.</li>
+<li>Interruttore a levetta con la corrente scritta sopra (almeno 3 A) dal ferramenta o dai ricambi auto.</li>
+<li>NON usare graffette, fili di stagnola o pezzi di filo come fusibile.</li></ul></div>
+<div class="card"><h2>Diffusori per i LED con oggetti di casa</h2><ul>
+<li>Palline da ping-pong (tagliate a metà) davanti ai LED: effetto "occhi".</li>
+<li>Carta da forno o plastica opaca bianca di vecchie bottiglie del latte o cartelline di plastica.</li>
+<li>Contenitori da freezer in plastica bianca satinata.</li>
+<li>Tieni la luce a qualche millimetro dal diffusore e prova con la luce accesa.</li></ul></div>
+<div class="card warn"><h2>Luci a pile sì, luci a spina no</h2><ul>
+<li>Candele LED a pile, lucine a pile e fari da bicicletta si possono riusare: hanno già la resistenza e funzionano a 3 V.</li>
+<li>Le catene di luci natalizie "a spina" funzionano a 230 V: NON si usano mai nel progetto.</li></ul></div>
+<div class="card"><h2>Cavi di recupero</h2><ul>
+<li>I fili sottili di un vecchio cavo USB vanno bene per i segnali (finecorsa, pulsanti), non per la corrente del servo.</li>
+<li>Per batteria, servo e LED usa fili più grossi (0,75 mm²) comprati: scaldano meno.</li>
+<li>In prova puoi usare nastro isolante; nella versione finale usa la guaina termorestringente.</li></ul></div>
+<div class="nav"><a href="componenti.html">← Capitolo</a><a href="index.html">Home</a><a href="casa-cervello.html">Avanti →</a></div>
+</main></body></html>
