@@ -1,33 +1,33 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assistente vocale: Jarvis</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Assistente vocale: Jarvis</h1><div class="sub">Capitolo 8 · parte 1</div></header><main>
+<header><h1>Assistente vocale: Jarvis</h1><div class="sub">Capitolo 8 · parte 1 · funziona da solo, offline</div></header><main>
 <div class="card tip"><h2>Chi è l'assistente</h2><ul>
-<li>L'assistente dell'armatura è <b>Jarvis</b>, lo stesso della tua app: stessa voce, stessa personalità, stessi ricordi.</li>
-<li>Si attiva dicendo <b>«Hey Jarvis»</b>, poi dai il comando.</li>
-<li>Esempi: «apri la visiera», «chiudi la visiera», «accendi le luci», «spegni le luci», «luci blu», «ferma».</li></ul></div>
+<li>L'assistente dell'armatura è <b>Jarvis</b>, dentro il casco, con microfono e altoparlante collegati all'ESP32.</li>
+<li>Non serve né internet né il telefono: il riconoscimento delle parole gira dentro l'ESP32.</li>
+<li>Si attiva dicendo <b>«Jarvis»</b>, poi hai 5 secondi per dire un comando.</li></ul></div>
 <div class="card"><h2>Il flusso</h2>
-<svg viewBox="0 0 340 200"><g class="t"><rect class="b" x="8" y="15" width="110" height="52" rx="8"/><text x="22" y="38">Telefono</text><text class="ts" x="18" y="54">app Jarvis: ascolta,</text><text class="ts" x="18" y="64">pensa e parla</text><path class="o" d="M118 41H215"/><text class="ts" x="140" y="34">Bluetooth</text><rect class="b" x="215" y="15" width="117" height="52" rx="8"/><text x="248" y="38">ESP32</text><text class="ts" x="226" y="54">il corpo dell'armatura</text><path class="l" d="M273 67V100H65V120M273 100V120M273 100H170V120"/><rect class="b" x="20" y="120" width="90" height="36" rx="6"/><text x="40" y="143">Servo</text><rect class="b" x="125" y="120" width="90" height="36" rx="6"/><text x="153" y="143">LED</text><rect class="b" x="230" y="120" width="100" height="36" rx="6"/><text x="240" y="143">Pulsante stop</text></g></svg>
-<p>Telefono → Bluetooth → ESP32 → visiera e luci. La voce di Jarvis esce dal telefono o da un auricolare Bluetooth.</p></div>
-<div class="card"><h2>Le due strade</h2><div class="sc"><table>
-<tr><th></th><th>A: app Jarvis</th><th>B: ESP32 da solo</th></tr>
-<tr><td>Intelligenza</td><td>Conversa su tutto, come Jarvis</td><td>Solo 4-5 parole d'ordine</td></tr>
-<tr><td>Serve</td><td>Telefono, internet, auricolare</td><td>Microfono INMP441, amplificatore, altoparlante</td></tr>
-<tr><td>Parole</td><td>Libere</td><td>Offline (Edge Impulse o ESP-SR)</td></tr>
-<tr><td>Quando</td><td>Scelta consigliata</td><td>Se non c'è rete o telefono</td></tr></table></div>
-<p>La strada A si costruisce nella pagina Jarvis e Bluetooth. La B è il progetto originale: ESP32 + microfono I2S INMP441 + amplificatore MAX98357A + altoparlante 3 W, con parole d'ordine offline (ESP-SR è pensata soprattutto per ESP32-S3). Puoi tenere entrambe.</p></div>
-<div class="card"><a class="box" style="display:block;text-decoration:none;color:#4fc3f7" href="jarvis.html"><b>Vai alla pagina Jarvis e Bluetooth</b>Schema, comandi, programma dell'ESP32 e collaudo</a></div>
+<svg viewBox="0 0 340 200"><g class="t"><rect class="b" x="8" y="15" width="85" height="40" rx="6"/><text x="22" y="40">Microfono</text><path class="l" d="M93 35H122"/><rect class="b" x="122" y="15" width="100" height="40" rx="6"/><text x="128" y="40">Riconoscimento</text><path class="l" d="M222 35H250"/><rect class="b" x="250" y="15" width="82" height="40" rx="6"/><text x="270" y="40">ESP32</text><path class="l" d="M291 55V90H65V110M291 90V110M291 90H170V110"/><rect class="b" x="20" y="110" width="90" height="36" rx="6"/><text x="38" y="133">Servo</text><rect class="b" x="125" y="110" width="90" height="36" rx="6"/><text x="153" y="133">LED</text><rect class="b" x="236" y="110" width="96" height="36" rx="6"/><text x="244" y="133">Altoparlante</text></g></svg>
+<p>Microfono → riconoscimento parola → ESP32 decide → servo si muove / LED cambiano / altoparlante risponde.</p></div>
+<div class="card"><h2>Comandi e risposte</h2><div class="sc"><table>
+<tr><th>Dici</th><th>Cosa succede</th><th>Suono</th></tr>
+<tr><td>«Jarvis»</td><td>Si sveglia e ascolta 5 secondi</td><td>2 toni che salgono</td></tr>
+<tr><td>«apri»</td><td>Apre la visiera, luci accese</td><td>3 toni che salgono</td></tr>
+<tr><td>«chiudi»</td><td>Chiude la visiera, luci spente</td><td>3 toni che scendono</td></tr>
+<tr><td>«accendi»</td><td>Accende le luci</td><td>1 tono</td></tr>
+<tr><td>«spegni»</td><td>Spegne le luci</td><td>1 tono più basso</td></tr>
+<tr><td>«ferma»</td><td>Ferma subito la visiera, anche senza dire Jarvis</td><td>tono grave lungo</td></tr>
+<tr><td>(silenzio per 5 s)</td><td>Torna a dormire</td><td>tono grave breve</td></tr></table></div>
+<ul><li>Evita parole che si somigliano: "apri" e "aria" si confondono. Le parole scelte sono corte e diverse tra loro.</li></ul></div>
 <div class="card"><h2>Come funziona il riconoscimento</h2><ul>
-<li>Nell'app, il riconoscimento è quello vocale del telefono e il ragionamento lo fa l'IA: capisce frasi libere.</li>
-<li>Nella strada B, un modello impara a distinguere pochi suoni da tutto il resto e dà un punteggio per ogni parola.</li>
-<li>Per allenarlo registri decine di campioni di ogni parola, in ambienti rumorosi e silenziosi, con voci diverse.</li></ul></div>
-<div class="card"><h2>Comandi</h2><ul>
-<li>Evita parole che si somigliano: "apri" e "aria" si confondono.</li>
-<li>Jarvis risponde a voce ("apro la visiera"): così sai che ha capito.</li></ul></div>
+<li>Un piccolo modello impara a distinguere pochi suoni da tutto il resto e dà un punteggio per ogni parola.</li>
+<li>Lo alleni tu, con la tua voce, su Edge Impulse; per l'italiano è la strada più semplice (ESP-SR è pensata soprattutto per ESP32-S3 e non per comandi in italiano).</li>
+<li>Sente solo le parole su cui è stato allenato: se dici altro, non fa niente.</li></ul></div>
 <div class="card warn"><h2>Sicurezza</h2><ul>
-<li>Il comando vocale non deve mai essere l'unico modo: ci vogliono sempre il pulsante di stop e lo sgancio manuale.</li>
-<li>Con l'app c'è un ritardo di 1-3 secondi (l'IA deve ragionare): «ferma» a voce arriva tardi. Il pulsante fisico ferma subito.</li>
-<li>Una parola riconosciuta male non deve poter schiacciare o chiudere nulla: movimenti lenti e finecorsa.</li></ul></div>
-<div class="card"><h2>Microfono</h2><ul>
-<li>Con l'app: un auricolare Bluetooth dentro il casco, con il microfono vicino alla bocca, funziona molto meglio del telefono in tasca.</li>
-<li>Con la strada B: microfono sul casco, lontano dal rumore del servo, con paravento in spugna per attutire il respiro.</li></ul></div>
-<div class="nav"><a href="casco.html">← Indietro</a><a href="index.html">Home</a><a href="collegamenti.html">Avanti →</a></div>
+<li>Il comando vocale non deve mai essere l'unico modo: ci vogliono sempre il pulsante di stop fisico e lo sgancio manuale.</li>
+<li>Una parola riconosciuta male non deve poter schiacciare o chiudere nulla: movimenti lenti, finecorsa e arresto automatico dopo 8 secondi.</li>
+<li>Altoparlante vicino alle orecchie: tieni il volume basso, non fa mai male alla fine.</li></ul></div>
+<div class="card"><h2>Microfono e altoparlante nel casco</h2><ul>
+<li>Microfono sul casco, vicino alla bocca ma lontano dal rumore del servo, con paravento in spugna per attutire il respiro.</li>
+<li>Altoparlante da 3 W fissato lontano dal microfono: se è vicino, la voce di Jarvis rientra e lo disturba.</li></ul></div>
+<div class="card"><a href="vocale.html" style="color:#4fc3f7;text-decoration:none"><b>Avanti: collegamenti e addestramento →</b></a><p>Se un giorno vuoi comandare anche dal telefono, resta la pagina <a href="jarvis.html" style="color:#4fc3f7">Jarvis e Bluetooth</a>.</p></div>
+<div class="nav"><a href="casco.html">← Indietro</a><a href="index.html">Home</a><a href="vocale.html">Avanti →</a></div>
 </main></body></html>
