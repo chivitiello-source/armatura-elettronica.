@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Il mondo digitale</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Il mondo digitale</h1><div class="sub">Teoria 13 · zero, uno, bit e PWM</div></header><main>
+<div class="card"><h2>Analogico e digitale</h2><ul>
+<li><b>Analogico:</b> una grandezza che cambia in modo continuo, come la luce di un dimmer o la voce.</li>
+<li><b>Digitale:</b> solo due livelli: acceso (1) o spento (0). Un computer tratta tutto come tanti 0 e 1.</li>
+<li>Per l'ESP32: 0 V (o poco più) è "0" (LOW), 3,3 V è "1" (HIGH). Sotto circa 0,8 V è sicuramente 0; sopra circa 2,5 V è sicuramente 1; in mezzo è incerto.</li></ul></div>
+<div class="card"><h2>Bit, byte e numeri</h2><ul>
+<li>Un <b>bit</b> è un 0 o un 1. Otto bit sono un <b>byte</b>: possono dire 256 valori (da 0 a 255).</li>
+<li>Contare in binario: 0, 1, 10, 11, 100, 101... ogni posto vale il doppio del precedente (1, 2, 4, 8, 16, 32, 64, 128).</li>
+<li>Esempio: 00000101 = 4 + 1 = 5.</li>
+<li><b>Esadecimale:</b> una scrittura più corta con 16 simboli (0-9 e A-F). FF = 255. I colori si scrivono così: #RRGGBB, cioè due cifre ciascuno per rosso, verde e blu. 0000FF = nessun rosso, nessun verde, blu al massimo = blu puro.</li></ul></div>
+<div class="card"><h2>Porte logiche</h2><div class="sc"><table>
+<tr><th>Porta</th><th>Esce 1 quando...</th></tr>
+<tr><td>AND</td><td>Entrambi gli ingressi sono 1</td></tr>
+<tr><td>OR</td><td>Almeno un ingresso è 1</td></tr>
+<tr><td>NOT</td><td>L'ingresso è 0 (inverte)</td></tr></table></div>
+<p>Combinando tante porte come queste si costruisce tutto, anche il cervello del computer.</p></div>
+<div class="card"><h2>Ingressi e uscite</h2><ul>
+<li><b>Uscita (OUTPUT):</b> il pin mette 0 o 3,3 V. Accende un LED, comanda un MOSFET. Massimo circa 20 mA.</li>
+<li><b>Ingresso (INPUT):</b> il pin legge il livello. Legge un pulsante, un finecorsa.</li>
+<li>Un pin lasciato senza collegamento si chiama "fluttuante": legge valori a caso (prende i disturbi). Va sempre tenuto a un livello certo.</li></ul></div>
+<div class="card"><h2>Pull-up e pull-down</h2><ul>
+<li><b>Pull-up:</b> una resistenza (o quella interna) che tira il pin a 3,3 V. Il pulsante collega il pin a massa: premuto = LOW, non premuto = HIGH.</li>
+<li><b>Pull-down:</b> fa il contrario: tira a massa.</li>
+<li>Nel programma: pinMode(pin, INPUT_PULLUP); poi digitalRead(pin) == LOW vuol dire "premuto". Quasi tutti i pin dell'ESP32 hanno il pull-up interno; i pin 34-39 no.</li></ul></div>
+<div class="card"><h2>PWM: il trucco della luminosità</h2><ul>
+<li>PWM = modulazione a larghezza d'impulso: il pin si accende e spegne velocissimo (migliaia di volte al secondo). Il "duty cycle" è la percentuale di tempo acceso.</li>
+<li>Al 25% il LED sembra fioco, al 50% a metà luce, al 75% forte. La tensione media è la percentuale × 3,3 V.</li>
+<li>Serve anche per i servo: la lunghezza dell'impulso (1-2 ms ogni 20 ms) dice l'angolo.</li></ul></div>
+<div class="card"><h2>ADC: leggere le tensioni</h2><ul>
+<li>L'ADC trasforma una tensione in un numero. L'ESP32 ha un ADC a 12 bit: da 0 a 4095 per circa 0-3,3 V (non è perfettamente lineare).</li>
+<li>Con un partitore di tensione puoi misurare la batteria. Per misure serie va tarato con il multimetro.</li>
+<li>Serve per sensori analogici come l'LDR o i potenziometri.</li></ul></div>
+<div class="card warn"><h2>3,3 V e 5 V non si mescolano</h2><ul>
+<li>L'ESP32 sopporta al massimo 3,3 V sui pin. Un segnale a 5 V può bruciarlo.</li>
+<li>Per portare un segnale da 5 V a 3,3 V: un partitore di tensione (es. 2 kΩ + 1 kΩ) o un level shifter.</li>
+<li>Da 3,3 V a 5 V (come per i WS2812B) spesso funziona, ma il level shifter (74AHCT125) è più sicuro.</li></ul></div>
+<div class="card"><h2>Il tempo</h2><ul>
+<li>L'ESP32 conta il tempo con un orologio velocissimo (240 MHz = 240 milioni di battiti al secondo).</li>
+<li>delay(500) aspetta mezzo secondo. millis() dice quanti millisecondi sono passati: serve per fare più cose "insieme" senza bloccare tutto.</li></ul></div>
+<div class="nav"><a href="batteria.html">← Indietro</a><a href="index.html">Home</a><a href="cervello.html">Avanti →</a></div>
+</main></body></html>
