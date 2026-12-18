@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pulsanti, servo, suoni e sensori</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Pulsanti, servo, suoni e sensori</h1><div class="sub">Teoria 11 · i pezzi che fanno qualcosa</div></header><main>
+<div class="card"><h2>Interruttori e pulsanti</h2><ul>
+<li>Chiudono o aprono il circuito. <b>NA</b> (normalmente aperto): chiude quando premi. <b>NC</b> (normalmente chiuso): apre quando premi.</li>
+<li>Quando premi, il contatto "rimbalza" per qualche millisecondo (anti-rimbalzo). Il programma può aspettare 20 ms prima di fidarsi.</li>
+<li><b>Finecorsa:</b> piccolo interruttore con una levetta, premuto dalla visiera. Ha tre terminali: COM (comune), NO e NC. Si collegano COM e NO.</li>
+<li>L'interruttore generale va dove arrivi con la mano senza guardare.</li></ul></div>
+<div class="card"><h2>Fusibile</h2><ul>
+<li>Un filo sottile che si fonde se la corrente supera il suo valore (3 A, 5 A...), e interrompe il circuito prima che i fili si scaldino.</li>
+<li>Il valore deve stare sopra la corrente normale e sotto quello che il filo regge.</li>
+<li>Si brucia una volta sola: se salta, trova prima la causa. Esistono anche fusibili che si riarmano da soli (PTC).</li>
+<li>Mai sostituirlo con un filo, una graffetta o la stagnola.</li></ul></div>
+<div class="card"><h2>Il servo</h2><ul>
+<li>Dentro ha un motorino, degli ingranaggi, un potenziometro che misura l'angolo e una piccola scheda che lo controlla.</li>
+<li>Tre fili: segnale (arancio o giallo), + 5-6 V (rosso), massa (marrone o nero).</li>
+<li>Gli dici l'angolo con un segnale PWM a 50 volte al secondo: un impulso di circa 1 ms = 0°, 1,5 ms = 90°, 2 ms = 180° (a seconda del modello). La libreria ESP32Servo lo fa per te con servo.write(angolo).</li>
+<li>Quando blocca (spinge ma non si muove) assorbe tantissima corrente (fino a circa 2,5 A) e scalda: i finecorsa servono anche a questo.</li>
+<li>La coppia si misura in kg·cm: il peso per la distanza dalla leva. Scegli un servo almeno 3 volte più forte.</li>
+<li>Se trema: alimentazione debole o massa non in comune.</li></ul></div>
+<div class="card"><h2>Altri motori</h2><ul>
+<li><b>Motore a spazzole (DC):</b> gira finché c'è corrente. Serve un transistor o un driver e un diodo di protezione.</li>
+<li><b>Motore passo-passo:</b> gira di "scatti" precisi, per posizioni esatte.</li>
+<li>Nel progetto usi solo il servo.</li></ul></div>
+<div class="card"><h2>Altoparlante e microfono</h2><ul>
+<li><b>Altoparlante:</b> una bobina dentro un magnete muove un cono di carta. L'aria che si muove è il suono. Ha una "impedenza" in ohm (4 o 8 Ω) e una potenza (es. 3 W).</li>
+<li>L'amplificatore (MAX98357A) è digitale: riceve i numeri del suono via I2S e li trasforma in una corrente per l'altoparlante.</li>
+<li><b>Microfono:</b> il suono muove una membrana minuscola e la trasforma in un segnale. L'INMP441 è un microfono digitale (MEMS): manda già i numeri via I2S, con pochi disturbi.</li>
+<li>Un "buzzer" fa solo un tono; un altoparlante fa suoni qualsiasi.</li></ul></div>
+<div class="card"><h2>Sensori utili</h2><ul>
+<li>Temperatura (NTC o sensori digitali), luce (LDR), distanza (ultrasuoni), movimento e inclinazione (accelerometro/giroscopio come l'MPU6050), tensione (partitore + ADC).</li>
+<li>Un sensore trasforma una cosa del mondo (luce, caldo, urto) in una tensione o in numeri che l'ESP32 legge.</li></ul></div>
+<div class="nav"><a href="transistor.html">← Indietro</a><a href="index.html">Home</a><a href="batteria.html">Avanti →</a></div>
+</main></body></html>
