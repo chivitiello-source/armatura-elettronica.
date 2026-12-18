@@ -1,36 +1,47 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elettricità</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Elettricità: volt, ampere, ohm</h1><div class="sub">Capitolo 3 · parte 1</div></header><main>
-<div class="card"><h2>Le tre grandezze</h2><ul>
-<li><b>Tensione (Volt, V):</b> la "spinta" che muove gli elettroni, come la pressione dell'acqua in un tubo.</li>
-<li><b>Corrente (Ampere, A):</b> quanti elettroni passano ogni secondo, come la portata dell'acqua.</li>
-<li><b>Resistenza (Ohm, Ω):</b> quanto il percorso ostacola la corrente, come un tubo stretto.</li></ul>
-<p>Prefissi: 1 A = 1000 mA; 1 V = 1000 mV; 1 kΩ = 1000 Ω; 1 MΩ = 1.000.000 Ω. Quindi 20 mA = 0,02 A.</p></div>
-<div class="card"><h2>Il circuito: un anello chiuso</h2>
-<svg viewBox="0 0 340 170"><line class="l" x1="48" y1="75" x2="72" y2="75"/><line class="l" x1="55" y1="90" x2="65" y2="90"/><path class="l" d="M60 75V35H120M200 35H280V65M280 90V135H60V90"/><rect class="b" x="120" y="25" width="80" height="20" rx="3"/><text class="t" x="152" y="40">R</text><path class="b" d="M265 65H295L280 90Z"/><line class="l" x1="265" y1="90" x2="295" y2="90"/><text class="t y" x="30" y="72">+</text><text class="t y" x="30" y="97">−</text><text class="ts" x="14" y="120">batteria</text><text class="ts" x="140" y="62">resistenza</text><text class="ts" x="300" y="80">LED</text><text class="ts" x="130" y="125">corrente: dal + al −</text></svg>
-<ul><li>La batteria spinge, il LED usa l'energia, la resistenza limita la corrente. Se l'anello si interrompe, non passa corrente: l'interruttore fa proprio questo.</li>
-<li>La tensione si misura IN PARALLELO ai capi di un componente, la corrente IN SERIE nel filo.</li></ul></div>
-<div class="card"><h2>Legge di Ohm</h2>
-<svg viewBox="0 0 340 160"><path class="l" d="M90 15L20 150H160Z"/><line class="l" x1="50" y1="95" x2="130" y2="95"/><line class="l" x1="90" y1="95" x2="90" y2="150"/><text class="t y" x="84" y="75" font-size="18">V</text><text class="t y" x="58" y="130" font-size="18">R</text><text class="t y" x="108" y="130" font-size="18">I</text><text class="t" x="190" y="60">V = R × I</text><text class="t" x="190" y="90">R = V / I</text><text class="t" x="190" y="120">I = V / R</text></svg>
-<p>Copri con il dito la lettera che cerchi: le altre due ti dicono come calcolarla.</p>
-<ul><li>5 V su 250 Ω: I = 5 / 250 = 0,02 A = 20 mA.</li>
-<li>Voglio 10 mA con 5 V: R = 5 / 0,01 = 500 Ω.</li>
-<li>100 Ω collegati a 12 V: I = 12 / 100 = 0,12 A = 120 mA.</li></ul></div>
-<div class="card"><h2>Potenza ed energia</h2>
-<div class="fm">P = V × I   (Watt)<br>P = I² × R<br>P = V² / R</div>
-<ul><li>Un LED da 20 mA a 2 V usa 0,04 W: pochissimo.</li>
-<li>Un servo a 6 V che assorbe 1 A usa 6 W.</li>
-<li>La resistenza scalda: 220 Ω con 15 mA dissipa 0,015² × 220 ≈ 0,05 W. Una resistenza da 1/4 W (0,25 W) è più che sufficiente.</li>
-<li>Energia = potenza × tempo: 5 W per 2 ore sono 10 Wh. La batteria si misura in Wh o mAh.</li></ul></div>
-<div class="card"><h2>Serie e parallelo</h2><div class="sc"><table>
-<tr><th></th><th>Serie</th><th>Parallelo</th></tr>
-<tr><td>Corrente</td><td>Uguale ovunque</td><td>Si divide</td></tr>
-<tr><td>Tensione</td><td>Si divide</td><td>Uguale ai capi</td></tr>
-<tr><td>Resistenza totale</td><td>R1 + R2</td><td>1/R = 1/R1 + 1/R2</td></tr>
-<tr><td>Batterie</td><td>Tensioni si sommano</td><td>Capacità si somma</td></tr>
-</table></div>
-<ul><li>100 Ω + 220 Ω in serie = 320 Ω. Due da 100 Ω in parallelo = 50 Ω.</li>
-<li>4 pile AA in serie: 4 × 1,5 V = 6 V. Due batterie uguali in parallelo: stessa tensione, durata doppia.</li></ul></div>
-<div class="card warn"><h2>Cortocircuito</h2>
-<p>È un percorso senza resistenza: corrente enorme, calore, rischio incendio. Esempio: una batteria da 7,4 V con 0,1 Ω nel cortocircuito fa passare 74 A, cioè oltre 500 W di calore nei fili. Per questo si mette sempre un fusibile: si brucia prima dei fili.</p></div>
-<div class="nav"><a href="strumenti.html">← Indietro</a><a href="index.html">Home</a><a href="elettrostatica.html">Avanti →</a></div>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cos'è l'elettricità</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Cos'è l'elettricità</h1><div class="sub">Teoria 1 · si parte da zero</div></header><main>
+<div class="card tip"><p>Come leggere questa guida: ogni pagina spiega una cosa sola, con parole semplici e con esempi. Se una parola nuova ti sembra difficile, cercala nel glossario. Non serve sapere niente prima.</p></div>
+<div class="card"><h2>Tutto è fatto di atomi</h2>
+<p>Ogni oggetto (il tavolo, l'aria, tu) è fatto di pezzettini piccolissimi chiamati <b>atomi</b>. Un atomo è fatto di tre cose:</p>
+<svg viewBox="0 0 340 130"><circle class="l" cx="90" cy="65" r="45"/><circle class="l" cx="90" cy="65" r="28" opacity=".5"/><circle class="b" cx="90" cy="65" r="12"/><text class="t y" x="85" y="69">+</text><circle cx="135" cy="65" r="5" fill="#4fc3f7"/><circle cx="62" cy="65" r="5" fill="#4fc3f7"/><circle cx="90" cy="20" r="5" fill="#4fc3f7"/><text class="ts" x="160" y="45">nucleo: protoni (+) e neutroni</text><text class="ts" x="160" y="70">elettroni (−) che girano intorno</text><text class="ts" x="160" y="95">in un atomo neutro + e − sono uguali</text></svg>
+<ul><li><b>Protoni:</b> stanno al centro (nel "nucleo") e hanno carica positiva (+).</li>
+<li><b>Neutroni:</b> stanno al centro e non hanno carica.</li>
+<li><b>Elettroni:</b> girano intorno al centro, sono molto più piccoli e hanno carica negativa (−).</li></ul>
+<p>Di solito in un atomo i + e i − sono pari: si bilanciano e l'atomo è "neutro", cioè non mostra nessuna carica.</p></div>
+<div class="card"><h2>La carica elettrica</h2><ul>
+<li>La carica è una proprietà delle particelle, come il peso: può essere + oppure −.</li>
+<li>Cariche uguali si respingono (+ con +, − con −). Cariche diverse si attraggono (+ con −), come i poli di due calamite.</li>
+<li>Se un oggetto ha troppi elettroni è carico negativamente; se ne ha pochi è carico positivamente.</li>
+<li>Solo gli elettroni si spostano facilmente. I protoni restano chiusi nel nucleo.</li></ul></div>
+<div class="card"><h2>Gli elettroni liberi</h2>
+<p>In certi materiali, come i metalli, alcuni elettroni non sono legati a un solo atomo: sono "liberi" e possono muoversi. Se li spingi tutti nella stessa direzione, hai la <b>corrente elettrica</b>.</p>
+<svg viewBox="0 0 340 120"><rect x="20" y="40" width="300" height="40" rx="20" fill="#b87333" opacity=".5"/><g class="t y"><text x="50" y="66">−</text><text x="110" y="66">−</text><text x="170" y="66">−</text><text x="230" y="66">−</text><text x="290" y="66">−</text></g><path class="o" d="M40 100H300M290 94l10 6-10 6"/><text class="ts" x="20" y="22">filo di rame: gli elettroni (−) si spingono insieme</text></svg>
+<ul><li>Pensa a un tubo pieno di biglie: se ne spingi una da un lato, dall'altro lato ne esce subito un'altra.</li>
+<li>Ogni elettrone avanza piano (frazioni di millimetro al secondo), ma l'effetto corre nel filo a una velocità enorme: per questo la luce si accende subito.</li></ul></div>
+<div class="card"><h2>Conduttori, isolanti, semiconduttori</h2><div class="sc"><table>
+<tr><th>Tipo</th><th>Cosa fa</th><th>Esempi</th></tr>
+<tr><td>Conduttori</td><td>Lasciano passare facilmente la corrente</td><td>Rame, alluminio, oro, acciaio, acqua con il sale, il corpo umano</td></tr>
+<tr><td>Isolanti</td><td>Non la lasciano passare</td><td>Plastica, gomma, vetro, legno asciutto, aria asciutta, EVA</td></tr>
+<tr><td>Semiconduttori</td><td>A volte conducono e a volte no, a seconda di come li tratti</td><td>Silicio e germanio: sono dentro i chip, i LED e i transistor</td></tr></table></div>
+<ul><li>L'acqua pura isola, ma l'acqua del rubinetto contiene sali e conduce: per questo le mani bagnate sono pericolose.</li>
+<li>Un filo elettrico è un conduttore (rame) dentro un isolante (plastica o silicone): la corrente passa nel rame e la plastica ti protegge.</li>
+<li>L'alluminio dell'armatura conduce: un filo scoperto che lo tocca fa un corto.</li></ul></div>
+<div class="card"><h2>Perché serve un anello chiuso</h2><ul>
+<li>Gli elettroni si muovono solo se hanno un percorso completo che torna al punto di partenza: batteria → fili → componente → fili → batteria.</li>
+<li>Se il percorso è interrotto (un filo staccato, un interruttore aperto) la corrente si ferma. L'interruttore apre e chiude l'anello.</li>
+<li>La batteria non "contiene" elettroni da consumare: li mette in movimento, e gli elettroni tornano alla batteria dopo aver dato energia ai componenti.</li></ul></div>
+<div class="card"><h2>Verso della corrente</h2><ul>
+<li>Nei disegni la corrente va dal + al − (verso convenzionale): è una scelta fatta quando non si sapeva ancora com'era fatto un atomo.</li>
+<li>In realtà gli elettroni vanno dal − al +. Non cambia nessun calcolo: nelle formule si usa sempre il verso convenzionale.</li></ul></div>
+<div class="card"><h2>Corrente continua e corrente alternata</h2><div class="sc"><table>
+<tr><th></th><th>Continua (DC)</th><th>Alternata (AC)</th></tr>
+<tr><td>Come va</td><td>Sempre nello stesso verso</td><td>Cambia verso 50 volte al secondo (in Europa)</td></tr>
+<tr><td>Dove</td><td>Pile, batterie, USB, tutta l'elettronica</td><td>La presa di casa (230 V)</td></tr>
+<tr><td>In questo progetto</td><td>Sì, bassa tensione (max 12 V)</td><td>No, mai</td></tr></table></div>
+<p>La presa di casa non si usa mai direttamente: può uccidere. L'unico contatto è un caricabatterie certificato, che trasforma la 230 V in bassa tensione continua.</p></div>
+<div class="card"><h2>Cosa devi ricordare</h2><ul>
+<li>L'elettricità è il movimento ordinato degli elettroni.</li>
+<li>Serve un anello chiuso e qualcosa che spinga (batteria).</li>
+<li>I conduttori fanno passare la corrente, gli isolanti no.</li></ul></div>
+<div class="nav"><a href="strumenti.html">← Indietro</a><a href="index.html">Home</a><a href="grandezze.html">Avanti →</a></div>
 </main></body></html>
