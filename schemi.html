@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schemi, fili e cablaggio</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Schemi, fili e cablaggio</h1><div class="sub">Teoria 16 · leggere e montare</div></header><main>
+<div class="card"><h2>Come leggere uno schema</h2><ul>
+<li>Uno schema non è una fotografia: mostra solo i collegamenti. Ogni componente è un simbolo, ogni linea è un filo.</li>
+<li>Due linee che si incrociano NON sono collegate. Lo sono se c'è un pallino nel punto di incrocio.</li>
+<li>I simboli di alimentazione: + (o VCC) è il positivo; il simbolo con tre lineette è la massa (GND). Tutti i GND sono lo stesso punto anche se disegnati separati.</li>
+<li>Per leggerlo: parti dalla batteria e segui il filo del + fino a tornare al −.</li></ul></div>
+<div class="card"><h2>Breadboard: cosa c'è dentro</h2><ul>
+<li>Le file orizzontali esterne (rosse e blu) sono le linee di alimentazione: + e −. Alcune breadboard sono interrotte a metà.</li>
+<li>I fori centrali sono collegati in verticale a gruppi di cinque. Lo spazio centrale separa i due lati: i chip si mettono a cavallo.</li>
+<li>Per convenzione: filo rosso al +, nero al −, altri colori per i segnali.</li></ul></div>
+<div class="card"><h2>Fili e connettori</h2><div class="sc"><table>
+<tr><th>Cosa</th><th>Note</th></tr>
+<tr><td>Filo rigido</td><td>Per breadboard e punti fissi. Si spezza se si piega spesso.</td></tr>
+<tr><td>Filo a trefoli</td><td>Flessibile, per tutto ciò che si muove</td></tr>
+<tr><td>Filo in silicone</td><td>Molto flessibile, resiste al calore: il migliore per l'armatura</td></tr>
+<tr><td>Dupont</td><td>Cavetti con spinotti per le prove</td></tr>
+<tr><td>JST, XT60</td><td>Connettori con verso obbligato per batteria e moduli</td></tr>
+<tr><td>Morsetti a vite o a leva (Wago)</td><td>Uniscono i fili senza saldare</td></tr></table></div>
+<ul><li>Dove il corpo si piega lascia un po' di filo in più (un "anello di servizio") e fissalo con fascette o occhielli.</li>
+<li>Etichetta ogni cavo (+, −, segnale, il numero del pin).</li>
+<li>Fai uno schema tuo e una foto prima di chiudere tutto.</li></ul></div>
+<div class="card"><h2>Se qualcosa non funziona: il metodo</h2><ol>
+<li><b>Fermati e scollega la batteria.</b> Guarda, annusa: segni di bruciato, fili sciolti.</li>
+<li>Controlla l'alimentazione con il multimetro: c'è la tensione giusta in ogni punto (5 V, 3,3 V)?</li>
+<li>Controlla la massa: tutti i GND sono collegati insieme?</li>
+<li>Controlla i collegamenti uno alla volta con la continuità, con tutto spento.</li>
+<li>Riduci: scollega i moduli e prova uno alla volta.</li>
+<li>Cambia una sola cosa per volta, e scrivi cosa hai cambiato.</li></ol></div>
+<div class="card"><h2>Sintomi e cause</h2><div class="sc"><table>
+<tr><th>Sintomo</th><th>Causa probabile</th></tr>
+<tr><td>LED non si accende</td><td>Polarità, resistenza, massa non collegata</td></tr>
+<tr><td>ESP32 si riavvia</td><td>Calo di tensione: servo alimentato dalla scheda</td></tr>
+<tr><td>Servo trema</td><td>Alimentazione debole o massa non in comune</td></tr>
+<tr><td>Colori LED strani</td><td>Ordine GRB, dati, massa</td></tr>
+<tr><td>Microfono muto</td><td>Cablaggio I2S, pin L/R, 3,3 V</td></tr>
+<tr><td>Qualcosa scotta o puzza</td><td>Corto o troppa corrente: scollega subito</td></tr></table></div></div>
+<div class="nav"><a href="protocolli.html">← Indietro</a><a href="index.html">Home</a><a href="saldatura.html">Avanti →</a></div>
+</main></body></html>
