@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transistor e MOSFET</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Transistor, MOSFET e relè</h1><div class="sub">Teoria 10 · interruttori comandati da un segnale</div></header><main>
+<div class="card"><h2>L'idea</h2><ul>
+<li>Il pin di una scheda dà pochi milliampere. Ma LED, motori e strisce lunghe hanno bisogno di molta più corrente.</li>
+<li>Un transistor è un interruttore che si comanda con un segnale piccolo e lascia passare una corrente grande. È come il rubinetto principale comandato da un piccolo pulsante.</li></ul></div>
+<div class="card"><h2>Transistor bipolare (BJT)</h2><ul>
+<li>Tre terminali: <b>Base</b> (comando), <b>Collettore</b> e <b>Emettitore</b> (il percorso per la corrente grande).</li>
+<li>Una piccola corrente nella base comanda una corrente circa 100 volte più grande tra collettore ed emettitore (guadagno).</li>
+<li>Esempio: carico da 50 mA, pin a 3,3 V. Scegli una corrente di base di 5 mA (un decimo). Resistenza di base = (3,3 − 0,7) / 0,005 = 520 Ω → 470 Ω. Il 0,7 V è la caduta tra base ed emettitore.</li></ul></div>
+<div class="card"><h2>MOSFET</h2>
+<svg viewBox="0 0 340 200"><text class="t y" x="12" y="22">+12 V</text><path class="l" d="M12 30H120"/><rect class="b" x="120" y="18" width="80" height="24" rx="3"/><text class="t" x="128" y="34">Striscia LED</text><path class="l" d="M200 30H260V70"/><text class="t" x="268" y="75">Drain</text><path class="l" d="M200 120H260V170"/><text class="t" x="268" y="175">Source</text><path class="l" d="M200 70V120M190 70V120"/><path class="l" d="M12 95H60"/><text class="t" x="12" y="88">GPIO</text><rect class="b" x="60" y="83" width="50" height="24" rx="3"/><text class="t" x="68" y="99">220 Ω</text><path class="l" d="M110 95H190"/><text class="t" x="150" y="88">Gate</text><path class="l" d="M150 95V140"/><rect class="b" x="132" y="140" width="36" height="22" rx="3"/><text class="ts" x="136" y="155">10 kΩ</text><path class="l" d="M150 162V185H260V170"/><text class="t y" x="12" y="195">GND comune</text></svg>
+<ul><li>Terminali: <b>Gate</b> (comando), <b>Drain</b> e <b>Source</b> (il percorso per la corrente grande). Il comando è la tensione sul gate, quasi senza corrente.</li>
+<li>Con una scheda a 3,3 V serve un MOSFET "logic level" (che si accende con pochi volt, per esempio IRLZ44N).</li>
+<li>Una resistenza da circa 220 Ω sul gate protegge il pin. Una da 10 kΩ tra gate e massa lo tiene spento quando la scheda si riavvia.</li>
+<li>Acceso, un MOSFET ha pochissima resistenza: scalda poco (P = I² × R).</li>
+<li>Il GND della batteria e quello della scheda devono essere collegati insieme.</li></ul></div>
+<div class="card"><h2>Relè</h2><ul>
+<li>Un relè è un interruttore meccanico comandato da una bobina (elettromagnete). Si sente il "clic".</li>
+<li>La bobina assorbe decine di mA: la comandi con un transistor e metti in parallelo un diodo (di ricircolo), che protegge dal picco quando si spegne.</li>
+<li>Nel progetto non serve: servono MOSFET e servo.</li></ul></div>
+<div class="card"><h2>Circuiti integrati</h2><ul>
+<li>Un "chip" contiene migliaia o miliardi di transistor in un piccolo blocco nero con le zampette.</li>
+<li>Le zampette (pin) si contano da una tacca o da un puntino, in senso antiorario.</li>
+<li>Esempi: regolatori di tensione, amplificatori audio, il microcontrollore ESP32.</li></ul></div>
+<div class="nav"><a href="condensatori.html">← Indietro</a><a href="index.html">Home</a><a href="attuatori.html">Avanti →</a></div>
+</main></body></html>
