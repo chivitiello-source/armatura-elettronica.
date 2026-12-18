@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Condensatori</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Condensatori</h1><div class="sub">Teoria 9 · il serbatoio di carica</div></header><main>
+<div class="card"><h2>Cos'è</h2><ul>
+<li>Un condensatore è fatto di due piastre di metallo separate da un isolante. Si carica quando c'è tensione e restituisce la carica quando serve.</li>
+<li>Nell'acqua è un piccolo serbatoio con una membrana: assorbe i picchi e riempie i buchi.</li>
+<li>La capacità si misura in farad (F). I valori reali sono piccoli: µF (milionesimi), nF, pF.</li>
+<li>Conta la tensione scritta sul corpo (es. 16 V): il condensatore deve avere una tensione più alta di quella del circuito.</li></ul></div>
+<div class="card"><h2>Tipi</h2><div class="sc"><table>
+<tr><th>Tipo</th><th>Com'è</th><th>Polarità</th></tr>
+<tr><td>Ceramico</td><td>Piccolo, lenticchia gialla o marrone, da pF a 1 µF</td><td>No</td></tr>
+<tr><td>Elettrolitico</td><td>Cilindro, da 1 µF a migliaia di µF</td><td><b>Sì</b>: striscia = −</td></tr>
+<tr><td>A film</td><td>Rettangolare, per audio e filtri</td><td>No</td></tr>
+<tr><td>Tantalio</td><td>Piccola goccia, di solito gialla</td><td><b>Sì</b>: attenzione, scoppia se invertito</td></tr></table></div></div>
+<div class="card warn"><ul>
+<li>Un elettrolitico montato al contrario o con troppa tensione può scoppiare, anche con rumore e fumo. Controlla sempre il verso.</li>
+<li>Dentro gli apparecchi di casa i condensatori restano carichi anche a spina staccata: non aprirli mai.</li></ul></div>
+<div class="card"><h2>Come si legge il codice</h2><ul>
+<li>I piccoli ceramici hanno tre cifre: le prime due sono il numero, la terza è quanti zeri, in picofarad.</li>
+<li>104 = 10 + 0000 pF = 100.000 pF = 100 nF = 0,1 µF. 103 = 10 nF. 473 = 47 nF. 222 = 2,2 nF.</li></ul></div>
+<div class="card"><h2>A cosa serve</h2><ul>
+<li><b>Disaccoppiamento:</b> un 100 nF vicino a ogni chip tiene la tensione stabile e toglie i disturbi.</li>
+<li><b>Serbatoio:</b> 1000 µF sulla striscia LED, 470-1000 µF vicino al servo e all'amplificatore: danno corrente nei picchi e evitano i cali che riavviano l'ESP32.</li>
+<li><b>Filtro:</b> lascia passare i segnali veloci o lenti a scelta, per togliere i disturbi.</li>
+<li><b>Tempi:</b> con una resistenza forma un timer: tempo ≈ R × C. 10 kΩ × 100 µF = 1 secondo (dopo circa 5 volte quel tempo è carico quasi del tutto).</li></ul></div>
+<div class="nav"><a href="led.html">← Indietro</a><a href="index.html">Home</a><a href="transistor.html">Avanti →</a></div>
+</main></body></html>
