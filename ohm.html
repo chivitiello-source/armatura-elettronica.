@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legge di Ohm</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Legge di Ohm</h1><div class="sub">Teoria 3 · come legano tensione, corrente e resistenza</div></header><main>
+<div class="card"><h2>La regola</h2>
+<p>La tensione, la corrente e la resistenza sono legate da una sola regola:</p>
+<div class="fm">V = R × I</div>
+<svg viewBox="0 0 340 160"><path class="l" d="M90 15L20 150H160Z"/><line class="l" x1="50" y1="95" x2="130" y2="95"/><line class="l" x1="90" y1="95" x2="90" y2="150"/><text class="t y" x="84" y="75" font-size="18">V</text><text class="t y" x="58" y="130" font-size="18">R</text><text class="t y" x="108" y="130" font-size="18">I</text><text class="t" x="190" y="60">V = R × I</text><text class="t" x="190" y="90">R = V / I</text><text class="t" x="190" y="120">I = V / R</text></svg>
+<p>Copri con il dito la lettera che cerchi: le altre due ti dicono come calcolarla. Se sono sopra e sotto si divide; se sono affiancate si moltiplica.</p></div>
+<div class="card"><h2>Cosa significa a parole</h2><div class="sc"><table>
+<tr><th>Se cambia</th><th>Allora la corrente</th></tr>
+<tr><td>Raddoppia la tensione (stessa R)</td><td>Raddoppia</td></tr>
+<tr><td>Raddoppia la resistenza (stessa V)</td><td>Si dimezza</td></tr>
+<tr><td>Resistenza molto piccola</td><td>Corrente enorme (cortocircuito)</td></tr>
+<tr><td>Resistenza infinita (filo staccato)</td><td>Corrente zero</td></tr></table></div></div>
+<div class="card"><h2>Come si fa un calcolo (5 passi)</h2><ol>
+<li>Scrivi i dati che hai (V, I, R).</li>
+<li>Trasforma tutto in volt, ampere, ohm (20 mA → 0,02 A; 2 kΩ → 2000 Ω).</li>
+<li>Scegli la formula con il triangolo.</li>
+<li>Fai il conto.</li>
+<li>Controlla: il risultato ha senso? (un LED con 5 A non ha senso).</li></ol></div>
+<div class="card"><h2>Esempi risolti</h2><ul>
+<li>5 V su 250 Ω: I = V / R = 5 / 250 = 0,02 A = 20 mA.</li>
+<li>Voglio 10 mA con 5 V: R = V / I = 5 / 0,01 = 500 Ω.</li>
+<li>100 Ω a 12 V: I = 12 / 100 = 0,12 A = 120 mA.</li>
+<li>Una corrente di 0,5 A in 12 Ω: V = R × I = 12 × 0,5 = 6 V.</li></ul></div>
+<div class="card"><h2>Prova tu (con le soluzioni)</h2><ol>
+<li>V = 9 V, R = 450 Ω. Quanto vale I? <b>20 mA</b> (9 / 450 = 0,02 A).</li>
+<li>V = 12 V, I = 2 A. Quanto vale R? <b>6 Ω</b> (12 / 2).</li>
+<li>3,3 V su 330 Ω. Quanto vale I? <b>10 mA</b> (3,3 / 330 = 0,01 A).</li>
+<li>Un LED a 5 V, con LED a 2 V e 20 mA: quale R? <b>150 Ω</b> ((5 − 2) / 0,02).</li></ol></div>
+<div class="card warn"><h2>Attenzione: non tutti rispettano Ohm</h2><ul>
+<li>Un filo o una resistenza seguono la legge di Ohm ("lineari").</li>
+<li>Il LED no: sotto una certa tensione non passa quasi niente, poi la corrente cresce rapidissima. Per questo il LED ha sempre una resistenza in serie (pagina LED).</li>
+<li>I chip e i motori si comportano in modo ancora più complicato: per loro si guardano i dati scritti nella scheda tecnica (datasheet).</li></ul></div>
+<div class="nav"><a href="grandezze.html">← Indietro</a><a href="index.html">Home</a><a href="potenza.html">Avanti →</a></div>
+</main></body></html>
