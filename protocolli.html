@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Come parlano i componenti</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Come parlano i componenti</h1><div class="sub">Teoria 15 · i protocolli di comunicazione</div></header><main>
+<div class="card"><h2>Perché servono</h2><ul>
+<li>Un sensore o un microfono non manda un segnale a caso: manda numeri secondo regole. Quelle regole si chiamano <b>protocolli</b>.</li>
+<li>Se due componenti usano regole diverse, non si capiscono.</li></ul></div>
+<div class="card"><h2>I principali</h2><div class="sc"><table>
+<tr><th>Nome</th><th>Fili</th><th>A cosa serve</th></tr>
+<tr><td>UART (seriale)</td><td>TX, RX</td><td>USB, monitor seriale, moduli semplici</td></tr>
+<tr><td>I2C</td><td>SDA, SCL</td><td>Molti sensori, tutti sugli stessi 2 fili</td></tr>
+<tr><td>SPI</td><td>MOSI, MISO, SCK, CS</td><td>Schermi, schede SD, veloce</td></tr>
+<tr><td>I2S</td><td>BCLK, LRC (WS), dati</td><td>Audio digitale: microfono e amplificatore</td></tr>
+<tr><td>Un filo (WS2812B)</td><td>DATA</td><td>LED indirizzabili</td></tr>
+<tr><td>PWM</td><td>1 filo</td><td>Servo, luminosità</td></tr></table></div></div>
+<div class="card"><h2>UART</h2><ul>
+<li>Due fili incrociati: il TX di uno va al RX dell'altro, più la massa in comune.</li>
+<li>Entrambi devono usare la stessa velocità, il "baud rate" (115200 = circa 115 mila bit al secondo).</li></ul></div>
+<div class="card"><h2>I2C</h2><ul>
+<li>Due fili: SDA (dati) e SCL (orologio). Su ogni coppia di fili ci possono stare tanti dispositivi, ognuno con un suo indirizzo.</li>
+<li>Servono due resistenze da 4,7 kΩ verso 3,3 V (pull-up). Pin standard dell'ESP32: 21 (SDA) e 22 (SCL).</li></ul></div>
+<div class="card"><h2>I2S: il protocollo dell'audio</h2><ul>
+<li><b>BCLK</b> è l'orologio dei bit; <b>LRC (WS)</b> dice se il campione è del canale sinistro o destro; <b>DATA</b> porta i numeri.</li>
+<li>Il suono viene misurato tante volte al secondo (16.000 per la voce): ogni misura è un numero a 16, 24 o 32 bit.</li>
+<li>Il microfono INMP441 ha un pin L/R che sceglie il canale: a massa = sinistro.</li>
+<li>L'amplificatore MAX98357A riceve gli stessi tipi di numeri e li fa uscire dall'altoparlante.</li></ul></div>
+<div class="card"><h2>Il filo dati dei LED (WS2812B)</h2><ul>
+<li>Un solo filo e tempi precisissimi (circa 800.000 bit al secondo): 24 bit per ogni LED.</li>
+<li>Una pausa lunga (più di circa 50 µs) dice "ora fissa i colori". La libreria FastLED fa tutto da sola.</li></ul></div>
+<div class="card"><h2>Wi-Fi e Bluetooth</h2><ul>
+<li>L'ESP32 ha l'antenna dentro. Il Wi-Fi collega a internet. Il Bluetooth a basso consumo (BLE) parla con il telefono.</li>
+<li>In BLE il dispositivo ha un "servizio" (una cartella) con delle "caratteristiche" (cassetti con un nome numerico, UUID) dove si leggono o scrivono dati. L'app Jarvis nella variante telefono scrive la parola "apri" in un cassetto.</li></ul></div>
+<div class="nav"><a href="cervello.html">← Indietro</a><a href="index.html">Home</a><a href="schemi.html">Avanti →</a></div>
+</main></body></html>
