@@ -1,22 +1,38 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESP32</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Il cervello: ESP32</h1><div class="sub">Capitolo 5 · parte 1</div></header><main>
-<div class="card"><h2>Cos'è</h2><ul>
-<li>Un microcontrollore è un piccolo computer: esegue il programma che scrivi appena lo accendi.</li>
-<li>Scheda consigliata: ESP32 (circa 10 euro): ha Wi-Fi, Bluetooth, molti pin ed è veloce.</li>
-<li>Si programma con Arduino IDE da PC con un cavo USB.</li></ul></div>
-<div class="card"><h2>I pin</h2><ul>
-<li><b>Digitali:</b> ON/OFF, per accendere un LED o leggere un finecorsa.</li>
-<li><b>PWM:</b> variano la luminosità o muovono i servo accendendo e spegnendo velocissimo.</li></ul>
-<svg viewBox="0 0 340 160"><path class="l" d="M20 40V20H40V40H100V20H120V40H180"/><path class="l" d="M20 90V70H60V90H100V70H140V90H180"/><path class="l" d="M20 140V120H80V140H100V120H160V140H180"/><text class="t" x="196" y="35">25%: LED fioco</text><text class="t" x="196" y="85">50%: metà luce</text><text class="t" x="196" y="135">75%: luce forte</text></svg>
-<ul><li>Funziona a 3,3 V: i suoi pin non reggono 5 V. Attenzione ai livelli di tensione.</li>
-<li>Un pin dà al massimo circa 20 mA: per carichi più grossi serve un transistor.</li>
-<li>I pin 34, 35, 36, 39 sono solo ingressi e non hanno pull-up interno. I pin 6-11 sono usati dalla memoria: non toccarli. Il GPIO 12 e il GPIO 15 influiscono sull'avvio.</li>
-<li>Per i LED WS2812B: un pin dati, un condensatore da 1000 µF sull'alimentazione e una resistenza da 330 Ω sul filo dati. Se i colori sono instabili, un level shifter (74AHCT125) porta il segnale da 3,3 a 5 V.</li></ul></div>
+<header><h1>Il cervello: ESP32</h1><div class="sub">Teoria 14 · il microcontrollore e come si programma</div></header><main>
+<div class="card"><h2>Cos'è un microcontrollore</h2><ul>
+<li>È un piccolo computer in un solo chip: ha un processore, memoria e tanti "pin" per collegare LED, pulsanti, motori, sensori.</li>
+<li>Esegue il programma che gli scrivi appena lo accendi e lo ripete all'infinito.</li>
+<li>Non ha schermo né tastiera: lo controlli con i suoi pin.</li>
+<li>Si programma una volta da un computer con un cavo USB; poi funziona da solo.</li></ul></div>
+<div class="card"><h2>L'ESP32</h2><ul>
+<li>Costa circa 10 euro. Ha due processori a 240 MHz, circa 520 KB di memoria di lavoro (RAM) e 4 MB di memoria per il programma (flash).</li>
+<li>Ha Wi-Fi e Bluetooth (BLE) già dentro, circa 30 pin, convertitori ADC, PWM, e i collegamenti I2C, SPI, UART e I2S.</li>
+<li>Sulla scheda (DevKit) ci sono: la porta USB, un chip che parla con il computer, un regolatore da 5 V a 3,3 V, due pulsanti (EN = reset, BOOT) e un LED (di solito sul pin 2).</li>
+<li>Funziona a 3,3 V: i pin non reggono 5 V. Alimentarlo: USB, o 5 V sul pin VIN, e massa su GND.</li></ul></div>
+<div class="card"><h2>Quali pin usare</h2><div class="sc"><table>
+<tr><th>Pin</th><th>Come sono</th></tr>
+<tr><td>13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33</td><td>Liberi, buoni per iniziare</td></tr>
+<tr><td>34, 35, 36, 39</td><td>Solo ingresso e senza pull-up interno</td></tr>
+<tr><td>6-11</td><td>Collegati alla memoria flash: non toccare</td></tr>
+<tr><td>0, 2, 5, 12, 15</td><td>Usati all'avvio (strapping): usabili con attenzione, non devono essere forzati al livello sbagliato accendendo</td></tr>
+<tr><td>1, 3</td><td>Porta seriale USB: meglio lasciarli</td></tr></table></div>
+<ul><li>I nomi dei pin possono cambiare da modello a modello: controlla sempre lo schema della tua scheda.</li>
+<li>Un pin dà al massimo circa 20 mA: per carichi più grossi serve un transistor.</li></ul></div>
 <div class="card"><h2>Preparare Arduino IDE</h2><ol>
 <li>File, Impostazioni: nelle "URL aggiuntive" incolla https://espressif.github.io/arduino-esp32/package_esp32_index.json</li>
-<li>Strumenti, Scheda, Gestore schede: cerca "esp32" e installa.</li>
+<li>Strumenti, Scheda, Gestore schede: cerca "esp32" e installa (versione 2.0.17 per i programmi di questa guida).</li>
 <li>Seleziona la scheda "ESP32 Dev Module" e la porta USB.</li>
-<li>Carica l'esempio qui sotto: il LED integrato lampeggia.</li></ol>
+<li>Collega con un cavo USB per i DATI (non solo per la ricarica).</li>
+<li>Premi Carica. Se non parte, tieni premuto BOOT mentre compare "Connecting...".</li>
+<li>Il monitor seriale (115200) mostra i messaggi del programma con Serial.println().</li></ol></div>
+<div class="card"><h2>La struttura di un programma</h2><ul>
+<li><b>setup()</b> parte una volta sola all'accensione: qui imposti i pin.</li>
+<li><b>loop()</b> si ripete all'infinito: qui metti quello che deve succedere.</li>
+<li>Una riga finisce con ; e un blocco sta tra { }. Il testo dopo // è un commento, il computer lo ignora.</li>
+<li>Le variabili sono scatole con un nome: int n = 5; (numero intero), float x = 2.5; (decimale), bool b = true; (vero/falso).</li>
+<li>if (condizione) { ... } else { ... } fa scegliere. for e while ripetono.</li></ul></div>
+<div class="card"><h2>Esempio 1: il LED lampeggia</h2>
 <pre>void setup(){
   pinMode(2, OUTPUT);
 }
@@ -25,10 +41,37 @@ void loop(){
   delay(500);
   digitalWrite(2, LOW);
   delay(500);
-}</pre></div>
+}</pre>
+<ul><li>pinMode(2, OUTPUT): il pin 2 è un'uscita.</li><li>digitalWrite(2, HIGH): mette 3,3 V. delay(500): aspetta mezzo secondo.</li></ul></div>
+<div class="card"><h2>Esempio 2: un pulsante accende il LED</h2>
+<pre>void setup(){
+  pinMode(4, INPUT_PULLUP);
+  pinMode(2, OUTPUT);
+}
+void loop(){
+  if (digitalRead(4) == LOW) digitalWrite(2, HIGH);
+  else digitalWrite(2, LOW);
+}</pre>
+<ul><li>Il pulsante è tra il pin 4 e la massa: premuto, il pin legge LOW.</li></ul></div>
+<div class="card"><h2>Esempio 3: la luce sale e scende (PWM)</h2>
+<pre>void setup(){
+  ledcSetup(0, 5000, 8);
+  ledcAttachPin(2, 0);
+}
+void loop(){
+  for (int d = 0; d &lt;= 255; d++) { ledcWrite(0, d); delay(5); }
+  for (int d = 255; d &gt;= 0; d--) { ledcWrite(0, d); delay(5); }
+}</pre>
+<ul><li>ledcSetup(0, 5000, 8): canale 0, 5000 volte al secondo, 8 bit (0-255). ledcAttachPin lo collega al pin 2. Questi comandi valgono per la versione 2.0.x del pacchetto ESP32.</li></ul></div>
+<div class="card warn"><h2>Problemi frequenti</h2><div class="sc"><table>
+<tr><th>Problema</th><th>Causa probabile</th></tr>
+<tr><td>Non trova la porta</td><td>Cavo solo di ricarica, driver mancante</td></tr>
+<tr><td>Errore al caricamento</td><td>Scheda sbagliata, serve premere BOOT</td></tr>
+<tr><td>Si riavvia da solo</td><td>Calo di tensione: servo o LED alimentati dal 5 V della scheda</td></tr>
+<tr><td>Non parte con qualcosa collegato</td><td>Un pin di avvio (0, 2, 12, 15) tenuto al livello sbagliato</td></tr></table></div></div>
 <div class="card"><h2>Breadboard</h2><ul>
-<li>I fori delle due file esterne sono collegati in orizzontale (alimentazione), quelli centrali in verticale a gruppi di cinque.</li>
+<li>I fori delle due file esterne sono collegati in orizzontale (alimentazione), quelli centrali in verticale a gruppi di cinque. Lo spazio al centro separa i due lati.</li>
 <li>Mai spingere i componenti con forza: i piedini si piegano.</li></ul></div>
 <div class="card tip"><p>Parti SEMPRE sulla breadboard: collauda tutto fuori dall'armatura, poi salda.</p></div>
-<div class="nav"><a href="batteria.html">← Indietro</a><a href="index.html">Home</a><a href="saldatura.html">Avanti →</a></div>
+<div class="nav"><a href="digitale.html">← Indietro</a><a href="index.html">Home</a><a href="protocolli.html">Avanti →</a></div>
 </main></body></html>
