@@ -1,35 +1,51 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Batteria</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Alimentazione: la batteria</h1><div class="sub">Capitolo 4 · parte 3</div></header><main>
-<div class="card"><h2>Quale batteria</h2><ul>
-<li>Per iniziare: pacco di 4 pile AA (6 V) o batteria 5 V USB (power bank): semplice e sicura.</li>
-<li>Per LED + servo + scheda: batteria LiPo 7,4 V (2S) con convertitore step-down a 5 V di buona qualità.</li>
-<li>Una LiPo 2S va da 6,0 V (scarica) a 8,4 V (carica): il servo MG996R regge circa 7,2 V al massimo, quindi non va collegato direttamente.</li>
-<li>La BMS (protezione) evita sovraccarica e scarica eccessiva.</li></ul></div>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Batterie e alimentazione</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Batterie e alimentazione</h1><div class="sub">Teoria 12 · da dove viene l'energia</div></header><main>
+<div class="card"><h2>Come funziona una batteria</h2><ul>
+<li>Una batteria trasforma energia chimica in energia elettrica. Ha due poli: + e −. Dentro, una reazione chimica spinge gli elettroni da un polo all'altro, se c'è un circuito che li fa passare fuori.</li>
+<li>Una "cella" è un elemento singolo; una "batteria" è un insieme di celle collegate.</li>
+<li>La tensione dipende dalla chimica, non dalla grandezza: una pila AA e una D danno entrambe 1,5 V, ma la D dura di più.</li></ul></div>
+<div class="card"><h2>Tipi e tensioni</h2><div class="sc"><table>
+<tr><th>Tipo</th><th>Tensione per cella</th><th>Note</th></tr>
+<tr><td>Alcalina (AA, AAA)</td><td>1,5 V</td><td>Usa e getta, sicura</td></tr>
+<tr><td>NiMH ricaricabile</td><td>1,2 V</td><td>Sicura, si ricarica</td></tr>
+<tr><td>Litio-ione / LiPo</td><td>3,7 V (4,2 carica, 3,0 scarica)</td><td>Tanta energia, serve protezione</td></tr>
+<tr><td>LiFePO4</td><td>3,2 V</td><td>Più stabile, meno energia</td></tr></table></div></div>
+<div class="card"><h2>Capacità e corrente</h2><ul>
+<li><b>Capacità (mAh):</b> quanta energia contiene. 2000 mAh = 2000 mA per un'ora, o 500 mA per 4 ore.</li>
+<li><b>Serie e parallelo:</b> "2S" = 2 celle in serie (tensione doppia: 7,4 V). "2P" = in parallelo (capacità doppia). Il nome 2S1P = 2 in serie, 1 in parallelo.</li>
+<li><b>Valore C:</b> la corrente massima che la batteria può dare. Corrente massima = C × capacità in ampere. Una batteria da 2 Ah con 20C regge fino a 40 A: per il progetto ne servono 1-3.</li>
+<li>Con la corrente alta la tensione "cala" per la resistenza interna. Gli scatti del servo possono far riavviare l'ESP32 se la batteria o i fili sono deboli.</li></ul></div>
+<div class="card"><h2>La LiPo 2S (7,4 V)</h2><ul>
+<li>Da 8,4 V (carica) a 6,0 V (scarica). Nell'uso non scendere sotto circa 6,6 V (3,3 V per cella).</li>
+<li>Il servo MG996R regge circa 7,2 V al massimo, quindi non va collegato direttamente: serve uno step-down a 5-6 V.</li>
+<li>La <b>BMS</b> è una piccola scheda di protezione: ferma tutto se c'è sovraccarica, scarica troppo profonda o corto.</li>
+<li><b>Ricarica:</b> prima a corrente costante, poi a tensione costante fino a 4,2 V per cella, con un caricabatterie bilanciato per la 2S. Mai di notte e mai senza sorveglianza.</li>
+<li>Batteria gonfia, ammaccata, calda o che puzza: non usarla, scollegala e portala a un punto di raccolta.</li>
+<li>Se non la usi per settimane, conservala a circa 3,8 V per cella.</li></ul></div>
+<div class="card"><h2>Convertire la tensione</h2><ul>
+<li><b>Lineare (es. 7805):</b> semplice, ma butta via la differenza come calore. Da 7,4 a 5 V con 1 A scalda 2,4 W.</li>
+<li><b>Step-down (a commutazione, es. LM2596):</b> rende l'85-95%, scalda poco, per questo si usa nel progetto.</li>
+<li><b>Step-up:</b> alza la tensione (da 3,7 V a 5 V).</li>
+<li>I moduli regolabili hanno un trimmer: regolalo a 5,0 V con il multimetro PRIMA di collegare ESP32, LED e servo.</li>
+<li>Una buona regola: corrente massima del modulo almeno 3 A, meglio 5 A, e tensione di ingresso adatta alla LiPo carica (8,4 V).</li></ul></div>
 <div class="card"><h2>Schema di distribuzione</h2>
 <svg viewBox="0 0 340 230"><rect class="b" x="8" y="90" width="72" height="40" rx="6"/><text class="t" x="20" y="108">LiPo 2S</text><text class="ts" x="22" y="122">7,4 V</text><path class="l" d="M80 110H95"/><rect class="b" x="95" y="100" width="46" height="20" rx="3"/><text class="ts" x="103" y="114">SWITCH</text><path class="l" d="M141 110H152"/><rect class="b" x="152" y="100" width="50" height="20" rx="3"/><text class="ts" x="158" y="114">FUSE 5A</text><path class="l" d="M202 110H220V43H228M220 110V172H228"/><rect class="b" x="228" y="25" width="104" height="36" rx="6"/><text class="t" x="240" y="48">Step-down 5 V</text><text class="ts" x="228" y="77">→ ESP32, LED, audio</text><rect class="b" x="228" y="155" width="104" height="36" rx="6"/><text class="t" x="236" y="178">Step-down 5-6 V</text><text class="ts" x="228" y="207">→ servo visiera</text><path class="o" stroke-dasharray="5 4" d="M8 222H332"/><text class="ts" x="8" y="216">GND comune</text></svg>
-<p>Aggiungi un fusibile da 3-5 A sul filo positivo e un interruttore generale facile da raggiungere. Il servo ha un'alimentazione separata ma la massa è in comune.</p></div>
-<div class="card"><h2>Quanto consuma tutto</h2><div class="sc"><table>
+<p>Il servo ha un'alimentazione separata ma la massa è in comune. Mai alimentare i servo dal pin 5 V della scheda.</p></div>
+<div class="card"><h2>Fili: sezione e caduta di tensione</h2><div class="sc"><table>
+<tr><th>Sezione</th><th>AWG circa</th><th>Corrente tipica</th><th>Uso</th></tr>
+<tr><td>0,25 mm²</td><td>24</td><td>2-3 A</td><td>Segnali, dati</td></tr>
+<tr><td>0,5 mm²</td><td>20</td><td>5-6 A</td><td>LED, audio</td></tr>
+<tr><td>0,75 mm²</td><td>18</td><td>fino a 10 A</td><td>Servo, batteria</td></tr></table></div>
+<ul><li>Un filo ha una piccola resistenza: R = 0,0175 × lunghezza (m) / sezione (mm²) ohm. Andata e ritorno di 2 m con 0,25 mm²: R ≈ 0,14 Ω. Con 2 A cadono 0,28 V.</li>
+<li>Fili corti e più grossi per le correnti alte; i fili in silicone sono flessibili e sopportano il calore.</li></ul></div>
+<div class="card"><h2>Quanto consuma e quanto dura</h2><div class="sc"><table>
 <tr><th>Parte</th><th>Consumo tipico</th></tr>
-<tr><td>ESP32</td><td>80-240 mA (picchi con Wi-Fi)</td></tr>
-<tr><td>20 LED WS2812B</td><td>circa 400 mA a luminosità media</td></tr>
-<tr><td>Servo a riposo</td><td>circa 10 mA</td></tr>
-<tr><td>Servo che muove la visiera</td><td>500-900 mA</td></tr>
-<tr><td>Servo bloccato</td><td>fino a circa 2,5 A</td></tr>
-<tr><td>Amplificatore e altoparlante</td><td>qualche centinaio di mA</td></tr></table></div>
-<p>Totale tipico circa 1 A, con picchi fino a 3 A: usa uno step-down da almeno 3 A, meglio 5 A.</p></div>
-<div class="card"><h2>Quanto dura</h2>
-<div class="fm">ore = capacità (mAh) / consumo (mA)</div>
-<ul><li>Esempio: 2000 mAh con consumo 500 mA durano circa 4 ore (2000 / 500).</li>
-<li>In pratica conta solo il 70-80% della capacità, quindi circa 3 ore.</li>
-<li>Con l'esempio a 1 A (5 W a 5 V): una 2S da 2000 mAh ha 14,8 Wh; con lo step-down al 90% restano circa 13 Wh, quindi 13 / 5 ≈ 2,6 ore.</li></ul></div>
-<div class="card"><h2>Fili e fusibili</h2><div class="sc"><table>
-<tr><th>Sezione</th><th>Uso</th><th>Corrente circa</th></tr>
-<tr><td>0,25 mm²</td><td>Segnali, dati</td><td>fino a 2-3 A</td></tr>
-<tr><td>0,75 mm²</td><td>Servo e LED potenti</td><td>fino a circa 10 A</td></tr></table></div>
-<ul><li>Il fusibile deve essere sopra la corrente normale ma sotto quello che il filo regge.</li>
-<li>Usa fili in silicone: flessibili, resistono al calore e non si spezzano quando ti muovi.</li>
-<li>Connettori con polarità obbligata (XT60, JST): mai invertire + e −.</li>
-<li>Metti la batteria in una tasca imbottita e isolata, lontana da bordi metallici taglienti.</li></ul></div>
-<div class="card warn"><p>Mai alimentare i servo dal pin 5 V della scheda: usa un'alimentazione separata con massa in comune.</p></div>
-<div class="nav"><a href="led.html">← Indietro</a><a href="index.html">Home</a><a href="cervello.html">Avanti →</a></div>
+<tr><td>ESP32</td><td>80-240 mA</td></tr>
+<tr><td>20 LED WS2812B (media luce)</td><td>circa 400 mA</td></tr>
+<tr><td>Servo fermo / in movimento / bloccato</td><td>10 mA / 500-900 mA / fino a 2,5 A</td></tr>
+<tr><td>Amplificatore audio</td><td>qualche centinaio di mA</td></tr></table></div>
+<ul><li>Totale tipico circa 1 A, con picchi fino a 3 A.</li>
+<li>Durata: ore = capacità (mAh) / consumo (mA). Con 2000 mAh e 500 mA: 4 ore. In pratica conta il 70-80% della capacità: circa 3 ore.</li></ul></div>
+<div class="card warn"><p>Connettori con verso obbligato (XT60, JST): mai invertire + e −. Batteria in una tasca imbottita e isolata, lontana da bordi taglienti.</p></div>
+<div class="nav"><a href="attuatori.html">← Indietro</a><a href="index.html">Home</a><a href="digitale.html">Avanti →</a></div>
 </main></body></html>
