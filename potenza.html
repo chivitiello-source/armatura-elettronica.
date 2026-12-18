@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potenza ed energia</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Potenza ed energia</h1><div class="sub">Teoria 4 · quanto "lavoro" fa l'elettricità</div></header><main>
+<div class="card"><h2>La potenza</h2><ul>
+<li>La potenza dice quanta energia si usa ogni secondo. Si misura in watt (W).</li>
+<li>Nell'acqua: pressione × portata. In elettricità: tensione × corrente.</li></ul>
+<div class="fm">P = V × I<br>P = I² × R<br>P = V² / R</div>
+<p>Le tre formule dicono la stessa cosa: si usano a seconda dei dati che hai. Si ottengono sostituendo V = R × I nella prima.</p></div>
+<div class="card"><h2>Esempi</h2><ul>
+<li>LED da 2 V e 20 mA: P = 2 × 0,02 = 0,04 W.</li>
+<li>Servo a 6 V che assorbe 1 A: P = 6 × 1 = 6 W.</li>
+<li>Striscia di 20 LED WS2812B a bianco pieno: circa 1,2 A a 5 V = 6 W.</li>
+<li>Un cortocircuito con 7,4 V e 0,1 Ω: I = 74 A, P = 74² × 0,1 ≈ 548 W. Per questo il fusibile.</li></ul></div>
+<div class="card"><h2>La potenza diventa calore</h2><ul>
+<li>Se un componente "usa" potenza senza muovere o illuminare, la trasforma in calore.</li>
+<li>Una resistenza da 220 Ω con 15 mA: P = 0,015² × 220 ≈ 0,05 W. Le resistenze normali reggono 1/4 W (0,25 W): c'è molto margine.</li>
+<li>Regola: scegli un componente che regga almeno il doppio della potenza che userà.</li>
+<li>Se qualcosa scotta, ha troppa corrente: spegni e controlla.</li></ul></div>
+<div class="card"><h2>Energia e batterie</h2><ul>
+<li>Energia = potenza × tempo. L'unità comoda è il wattora (Wh): 5 W per 2 ore = 10 Wh.</li>
+<li>Le batterie dicono la capacità in mAh (milliampere-ora): quanti mA possono dare per un'ora.</li>
+<li>Per passare a Wh: Wh = tensione × (mAh / 1000). Una LiPo 2S da 2000 mAh a 7,4 V ha 7,4 × 2 = 14,8 Wh.</li>
+<li>Durata: ore = Wh / watt usati. Con 5 W: 14,8 / 5 ≈ 3 ore (in pratica meno, per le perdite).</li></ul></div>
+<div class="card"><h2>Rendimento e perdite</h2><ul>
+<li>Nessun convertitore è perfetto: quello che non arriva al carico diventa calore.</li>
+<li>Un regolatore <b>lineare</b> (tipo 7805) butta via la differenza come calore: da 7,4 V a 5 V con 1 A perde (7,4 − 5) × 1 = 2,4 W, e scotta.</li>
+<li>Un convertitore <b>step-down</b> a commutazione (come i moduli LM2596) rende intorno all'85-95%: con 1 A perde circa mezzo watt.</li>
+<li>Per questo nel progetto si usano gli step-down.</li></ul></div>
+<div class="card"><h2>Consumi del progetto</h2><div class="sc"><table>
+<tr><th>Parte</th><th>Potenza circa</th></tr>
+<tr><td>ESP32</td><td>0,4-1,2 W</td></tr>
+<tr><td>20 LED, luminosità media</td><td>2 W</td></tr>
+<tr><td>Servo che muove la visiera</td><td>2,5-4,5 W</td></tr>
+<tr><td>Servo bloccato</td><td>fino a 12 W</td></tr>
+<tr><td>Amplificatore audio</td><td>0,5-1 W</td></tr></table></div></div>
+<div class="nav"><a href="ohm.html">← Indietro</a><a href="index.html">Home</a><a href="circuiti.html">Avanti →</a></div>
+</main></body></html>
