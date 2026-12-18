@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Circuiti</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>I circuiti</h1><div class="sub">Teoria 5 · serie, parallelo, massa e cortocircuiti</div></header><main>
+<div class="card"><h2>Cosa c'è in un circuito</h2>
+<svg viewBox="0 0 340 170"><line class="l" x1="48" y1="75" x2="72" y2="75"/><line class="l" x1="55" y1="90" x2="65" y2="90"/><path class="l" d="M60 75V35H120M200 35H280V65M280 90V135H60V90"/><rect class="b" x="120" y="25" width="80" height="20" rx="3"/><text class="t" x="152" y="40">R</text><path class="b" d="M265 65H295L280 90Z"/><line class="l" x1="265" y1="90" x2="295" y2="90"/><text class="t y" x="30" y="72">+</text><text class="t y" x="30" y="97">−</text><text class="ts" x="14" y="120">batteria</text><text class="ts" x="140" y="62">resistenza</text><text class="ts" x="300" y="80">LED</text></svg>
+<ul><li><b>Sorgente:</b> dà la spinta (batteria, USB).</li>
+<li><b>Carico:</b> usa l'energia (LED, servo, ESP32).</li>
+<li><b>Fili:</b> i tubi per la corrente.</li>
+<li><b>Interruttore e fusibile:</b> comandano e proteggono.</li></ul></div>
+<div class="card"><h2>La massa (GND)</h2><ul>
+<li>La massa è il punto di riferimento da cui si misurano le tensioni, chiamato 0 V. Spesso è il − della batteria.</li>
+<li>Tutti i moduli che parlano tra loro (ESP32, servo, LED, microfono) devono avere la <b>massa in comune</b>: tutti i GND collegati insieme.</li>
+<li>Senza massa comune i segnali non hanno un riferimento e i moduli si comportano in modo strano.</li>
+<li>"Terra" è un'altra cosa: è il collegamento della casa con il suolo, per la sicurezza della corrente a 230 V. Nel progetto non la usi.</li></ul></div>
+<div class="card"><h2>Serie</h2><ul>
+<li>I componenti sono uno dopo l'altro, in fila, sullo stesso filo.</li>
+<li>La corrente è la stessa in tutti. Le tensioni si sommano.</li>
+<li>Le resistenze si sommano: R totale = R1 + R2. Esempio: 100 Ω + 220 Ω = 320 Ω.</li>
+<li>Se un componente si rompe e interrompe il filo, si spegne tutto.</li>
+<li>4 pile AA in serie: 4 × 1,5 V = 6 V.</li></ul></div>
+<div class="card"><h2>Parallelo</h2><ul>
+<li>I componenti sono su fili diversi che partono e arrivano agli stessi due punti.</li>
+<li>La tensione è la stessa. Le correnti si sommano.</li>
+<li>Resistenza totale: 1/R = 1/R1 + 1/R2. Con due resistenze uguali, il risultato è la metà. Esempio: due da 100 Ω in parallelo = 50 Ω.</li>
+<li>Se un componente si rompe gli altri funzionano (le luci di casa sono in parallelo).</li>
+<li>Due batterie uguali in parallelo: stessa tensione, capacità doppia (durano il doppio).</li></ul></div>
+<div class="card"><h2>Partitore di tensione</h2><ul>
+<li>Due resistenze in serie dividono la tensione: V uscita = V ingresso × R2 / (R1 + R2).</li>
+<li>Serve per misurare tensioni troppo alte per l'ESP32 (che sopporta 3,3 V). Esempio: R1 = 10 kΩ, R2 = 4,7 kΩ. Con la LiPo a 8,4 V l'uscita è 8,4 × 4,7 / 14,7 ≈ 2,7 V: va bene.</li>
+<li>Per tornare alla tensione vera si moltiplica la lettura per (R1 + R2) / R2 ≈ 3,13.</li></ul></div>
+<div class="card warn"><h2>Cortocircuito e circuito aperto</h2><ul>
+<li><b>Aperto:</b> il percorso è interrotto, la corrente è zero. Non succede niente di male.</li>
+<li><b>Cortocircuito:</b> + e − si toccano quasi senza resistenza. La corrente diventa enorme, i fili scaldano, la batteria può incendiarsi.</li>
+<li>Come evitarlo: fili isolati, connettori con verso obbligato, fusibile subito dopo la batteria, controllo con il multimetro in continuità prima di accendere.</li></ul></div>
+<div class="nav"><a href="potenza.html">← Indietro</a><a href="index.html">Home</a><a href="elettrostatica.html">Avanti →</a></div>
+</main></body></html>
