@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tensione, corrente, resistenza</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Tensione, corrente, resistenza</h1><div class="sub">Teoria 2 · le tre grandezze base</div></header><main>
+<div class="card"><h2>L'idea dell'acqua nel tubo</h2>
+<svg viewBox="0 0 340 170"><rect class="b" x="10" y="10" width="80" height="90" rx="4"/><rect x="12" y="40" width="76" height="58" fill="#4fc3f7" opacity=".35"/><path class="l" d="M90 90H170L190 98H240L260 90H330"/><path class="l" d="M90 110H170L190 102H240L260 110H330"/><path class="o" d="M110 100H150M275 100H315M305 95l10 5-10 5"/><text class="t y" x="10" y="122">serbatoio alto</text><text class="ts" x="10" y="136">= tensione (V)</text><text class="t y" x="170" y="128">tubo stretto</text><text class="ts" x="170" y="142">= resistenza (Ω)</text><text class="t y" x="110" y="160">acqua che scorre = corrente (A)</text></svg>
+<ul><li>Più il serbatoio è alto, più l'acqua spinge: è la <b>tensione</b>.</li>
+<li>La quantità di acqua che passa ogni secondo è la <b>corrente</b>.</li>
+<li>Se il tubo è stretto passa meno acqua: è la <b>resistenza</b>.</li></ul></div>
+<div class="card"><h2>Tensione (Volt, V)</h2><ul>
+<li>È la "spinta" che muove gli elettroni. Si misura sempre <b>tra due punti</b>: per esempio tra il + e il − di una batteria.</li>
+<li>Ha un'unità di misura: il volt (V). Un voltmetro (o il multimetro in modalità V) la misura mettendo i puntali ai due punti, cioè <b>in parallelo</b>.</li>
+<li>Valori che incontri: pila AA 1,5 V; USB 5 V; batteria LiPo 2S 7,4 V (da 6 a 8,4 V); auto 12 V; presa di casa 230 V (non si usa).</li>
+<li>La tensione dice quanta energia ha ogni elettrone, non quanti elettroni passano.</li></ul></div>
+<div class="card"><h2>Corrente (Ampere, A)</h2><ul>
+<li>È quanti elettroni passano in un punto ogni secondo. Un ampere sono circa 6 miliardi di miliardi di elettroni al secondo.</li>
+<li>Si misura in ampere (A). Si misura aprendo il circuito e mettendo il multimetro <b>in serie</b>, in mezzo al filo.</li>
+<li>Valori nel progetto: un LED 0,015 A; un ESP32 da 0,08 a 0,24 A; un servo che si muove 0,5-0,9 A; un servo bloccato fino a 2,5 A.</li>
+<li>La corrente è la parte pericolosa: scalda i fili e, nel corpo, fa male. Per questo si usano i fusibili.</li></ul></div>
+<div class="card"><h2>Resistenza (Ohm, Ω)</h2><ul>
+<li>È quanto un materiale ostacola il passaggio della corrente. Si misura in ohm (Ω) con il multimetro, con il componente fuori dal circuito.</li>
+<li>Un filo lungo e sottile ha più resistenza di uno corto e grosso. Il rame ne ha poca, la plastica quasi infinita.</li>
+<li>Si usa a proposito: una <b>resistenza</b> (il componente) serve a limitare la corrente.</li>
+<li>La pelle asciutta ha molta resistenza (decine di migliaia di ohm); bagnata ne ha molto meno. Per questo bagnato è più pericoloso.</li></ul></div>
+<div class="card"><h2>Prefissi: numeri grandi e piccoli</h2><div class="sc"><table>
+<tr><th>Prefisso</th><th>Significa</th><th>Esempio</th></tr>
+<tr><td>m (milli)</td><td>un millesimo (÷ 1000)</td><td>15 mA = 0,015 A</td></tr>
+<tr><td>µ (micro)</td><td>un milionesimo</td><td>1000 µF = 0,001 F</td></tr>
+<tr><td>k (kilo)</td><td>mille volte (× 1000)</td><td>4,7 kΩ = 4700 Ω</td></tr>
+<tr><td>M (mega)</td><td>un milione di volte</td><td>1 MΩ = 1.000.000 Ω</td></tr></table></div>
+<p>Per passare da milliampere ad ampere si divide per 1000: 250 mA = 0,25 A. Da ampere a milliampere si moltiplica per 1000.</p></div>
+<div class="card"><h2>Riepilogo</h2><div class="sc"><table>
+<tr><th>Grandezza</th><th>Simbolo</th><th>Unità</th><th>Come la misuri</th></tr>
+<tr><td>Tensione</td><td>V</td><td>volt (V)</td><td>In parallelo</td></tr>
+<tr><td>Corrente</td><td>I</td><td>ampere (A)</td><td>In serie</td></tr>
+<tr><td>Resistenza</td><td>R</td><td>ohm (Ω)</td><td>Componente fuori dal circuito</td></tr></table></div></div>
+<div class="card tip"><p>Errore comune: la tensione non "scorre". Scorre la corrente. La tensione è la spinta che c'è tra due punti.</p></div>
+<div class="nav"><a href="elettricita.html">← Indietro</a><a href="index.html">Home</a><a href="ohm.html">Avanti →</a></div>
+</main></body></html>
