@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio: PWM e servo</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Laboratorio: PWM e servo</h1><div class="sub">Accendere e spegnere in fretta per dare luce e movimento</div></header><main>
+<div class="card"><h2>Luminosità con il PWM</h2>
+<canvas id="cv" width="640" height="200"></canvas>
+<label>Duty cycle (tempo acceso): <b id="dt"></b></label><input id="d" type="range" min="0" max="100" value="50" oninput="upd()">
+<svg viewBox="0 0 340 90"><defs><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs><circle id="gl" cx="170" cy="45" r="28" fill="#4fc3f7" opacity="0" filter="url(#bl)"/><circle id="lc" cx="170" cy="45" r="14" fill="#4fc3f7" fill-opacity=".1" stroke="#e8eaed" stroke-width="2"/></svg>
+<div class="res" id="o"></div></div>
+<div class="card"><h2>Angolo del servo</h2>
+<svg viewBox="0 0 340 130"><rect class="b" x="120" y="90" width="100" height="36" rx="6"/><text class="t" x="152" y="113">Servo</text><line id="ar" x1="170" y1="90" x2="240" y2="90" stroke="#ff7043" stroke-width="6" stroke-linecap="round"/><circle cx="170" cy="90" r="6" fill="#ffd54f"/></svg>
+<label>Lunghezza dell'impulso: <b id="pt"></b></label><input id="p" type="range" min="0.5" max="2.5" step="0.05" value="1.5" oninput="srv()">
+<div class="row"><div><button onclick="set(0.5)">Visiera chiusa (0°)</button></div><div><button onclick="set(1.5)">Visiera aperta (90°)</button></div></div>
+<div class="res" id="so"></div></div>
+<div class="nav"><a href="lab-circuiti.html">← Indietro</a><a href="index.html">Home</a><a href="lab-batteria.html">Avanti →</a></div>
+<script>
+function g(i){return document.getElementById(i)}
+function n(x,d){return (+x.toFixed(d)).toString().replace('.',',')}
+function draw(du){
+ var c=g('cv').getContext('2d'),W=640,hi=40,lo=160,pw=W/4,k,x;
+ c.clearRect(0,0,W,200);c.strokeStyle='#4fc3f7';c.lineWidth=4;c.beginPath();
+ for(k=0;k<4;k++){x=k*pw;c.moveTo(x,lo);c.lineTo(x,hi);c.lineTo(x+pw*du,hi);c.lineTo(x+pw*du,lo);c.lineTo(x+pw,lo)}
+ c.stroke();c.fillStyle='#9aa0a6';c.font='20px sans-serif';c.fillText('3,3 V',6,30);c.fillText('0 V',6,190);
+}
+function upd(){
+ var d=+g('d').value,du=d/100;
+ g('dt').textContent=d+'%';draw(du);
+ g('gl').setAttribute('opacity',du*0.9);g('lc').setAttribute('fill-opacity',0.1+0.9*du);
+ g('o').innerHTML='Tensione media = '+d+'% × 3,3 V = <b>'+n(du*3.3,2)+' V</b><br>Il pin si accende e si spegne migliaia di volte al secondo: l\'occhio vede una luce più o meno forte.';
+}
+function srv(){
+ var p=+g('p').value,a=90*(p-0.5),r=a*Math.PI/180;
+ g('pt').textContent=n(p,2)+' ms';
+ g('ar').setAttribute('x2',170+70*Math.cos(r));g('ar').setAttribute('y2',90-70*Math.sin(r));
+ g('so').innerHTML='Angolo = <b>'+n(a,0)+'°</b><br>Un impulso di '+n(p,2)+' ms, ripetuto ogni 20 ms (50 volte al secondo), con la libreria ESP32Servo corrisponde a servo.write('+n(a,0)+').';
+}
+function set(p){g('p').value=p;srv()}
+upd();srv();
+</script>
+</main></body></html>
