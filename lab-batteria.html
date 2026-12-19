@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio: batteria e consumi</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Batteria e consumi</h1><div class="sub">Accendi le parti e guarda quanto dura la batteria</div></header><main>
+<div class="card"><h2>1. Cosa accendi</h2>
+<label><input id="e1" type="checkbox" checked onchange="upd()">ESP32 (circa 150 mA)</label><br>
+<label>Numero di LED WS2812B: <b id="nt"></b></label><input id="n" type="range" min="0" max="60" value="20" oninput="upd()">
+<label>Luminosità: <b id="bl"></b></label><input id="b" type="range" min="0" max="100" value="40" oninput="upd()">
+<label>Colore</label><select id="k" onchange="upd()"><option value="1">Bianco (tutti e tre i colori)</option><option value="0.67" selected>Ciano o viola (due colori)</option><option value="0.33">Un solo colore</option></select>
+<label>Servo</label><select id="sv" onchange="upd()"><option value="0">Non collegato</option><option value="10" selected>Fermo (10 mA)</option><option value="700">Si muove (700 mA)</option><option value="2500">Bloccato (2,5 A)</option></select>
+<label><input id="e2" type="checkbox" onchange="upd()">Amplificatore e altoparlante</label>
+<label>Volume: <b id="vt"></b></label><input id="vo" type="range" min="0" max="100" value="30" oninput="upd()"></div>
+<div class="card"><h2>2. Consumo a 5 V</h2><div id="bars"></div><div class="res" id="tot"></div></div>
+<div class="card"><h2>3. La batteria</h2>
+<label>Quale batteria</label><select id="ba" onchange="upd()"><option value="11.1">LiPo 2S 1500 mAh (11,1 Wh)</option><option value="14.8" selected>LiPo 2S 2000 mAh (14,8 Wh)</option><option value="22.2">LiPo 2S 3000 mAh (22,2 Wh)</option><option value="37">Power bank 10000 mAh (circa 37 Wh)</option></select>
+<div class="res" id="o"></div>
+<p style="color:#9aa0a6;font-size:.85rem">Stima: si usa il 75% della capacità e lo step-down rende il 90%. Il servo bloccato è un caso estremo: i finecorsa servono a evitarlo.</p></div>
+<div class="nav"><a href="lab-pwm.html">← Indietro</a><a href="index.html">Home</a><a href="lab-binario.html">Avanti →</a></div>
+<script>
+function g(i){return document.getElementById(i)}
+function n(x,d){return (+x.toFixed(d)).toString().replace('.',',')}
+function upd(){
+ var esp=g('e1').checked?150:0,nl=+g('n').value,br=+g('b').value,k=+g('k').value;
+ var led=Math.round(nl*60*(br/100)*k),sv=+g('sv').value,au=g('e2').checked?Math.round(20+(+g('vo').value)*3):0;
+ g('nt').textContent=nl;g('bl').textContent=br+'%';g('vt').textContent=g('vo').value+'%';
+ var t=esp+led+sv+au,w=5*t/1000,rows=[['ESP32',esp],['LED',led],['Servo',sv],['Audio',au]],h='';
+ rows.forEach(function(x){h+=x[0]+': '+x[1]+' mA<div class="bar"><i style="width:'+(t>0?Math.round(x[1]/t*100):0)+'%"></i></div>'});
+ g('bars').innerHTML=h;
+ var s='Totale: <b>'+t+' mA</b> ('+n(t/1000,2)+' A) · '+n(w,1)+' W';
+ if(t>3000)s+='<br><span class="r">Sopra 3 A: servono step-down da 5 A e fili da 0,75 mm².</span>';
+ g('tot').innerHTML=s;
+ var wh=+g('ba').value,o='';
+ if(t<=0){g('o').textContent='Accendi almeno una parte.';return}
+ var ore=wh*0.75*0.9/w,hh=Math.floor(ore),mm=Math.round((ore-hh)*60);
+ o='Durata stimata: <b>'+hh+' h '+mm+' min</b><br>';
+ o+='Step-down: almeno <b>'+Math.max(3,Math.ceil(t*1.5/1000))+' A</b>.<br>';
+ var ib=w/(7.4*0.9),need=ib*1.25,fu=[1,2,3,5,7.5,10,15,20],fz=20;
+ for(var i=0;i<fu.length;i++){if(fu[i]>=need){fz=fu[i];break}}
+ o+='Fusibile generale sul + della LiPo: circa <b>'+n(fz,1)+' A</b> (corrente sulla batteria circa '+n(ib,2)+' A).';
+ g('o').innerHTML=o;
+}
+upd();
+</script>
+</main></body></html>
