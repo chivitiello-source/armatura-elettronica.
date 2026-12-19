@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guida ai guasti</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Guida ai guasti</h1><div class="sub">Scegli il problema e spunta i controlli uno alla volta</div></header><main>
+<div class="card warn"><p><b>Prima di tutto:</b> se qualcosa scotta, puzza o scintilla, scollega subito la batteria e non riprovare finché non sai perché.</p></div>
+<div class="card"><label>Che problema hai?</label><select id="s" onchange="show()"></select>
+<div id="c" class="res"></div>
+<div class="bar"><i id="pg" style="width:0%"></i></div>
+<div id="l"></div>
+<button onclick="show()">Ricomincia i controlli</button></div>
+<div class="nav"><a href="lab-binario.html">← Indietro</a><a href="index.html">Home</a><a href="quiz.html">Avanti →</a></div>
+<script>
+function g(i){return document.getElementById(i)}
+var G=[
+["Un LED non si accende","polarità invertita, resistenza mancante o massa non collegata",["Scollega la batteria.","La gamba lunga del LED (+) va verso il positivo, passando per la resistenza.","Controlla che ci sia una resistenza da 150-330 Ω.","Il GND deve essere collegato al − della batteria.","A circuito acceso misura la tensione ai capi del LED: deve essere 2-3 V.","Prova un altro LED, potrebbe essere bruciato.","Se è una striscia WS2812B: controlla 5 V, GND e che il dato entri dal lato DIN (freccia)."]],
+["L'ESP32 si riavvia da solo","calo di tensione quando parte il servo",["Il servo NON deve essere alimentato dal pin 5 V della scheda.","Deve avere uno step-down separato da 5-6 V e almeno 3 A.","La massa del servo e quella dell'ESP32 sono collegate insieme?","Metti un condensatore da 470-1000 µF vicino al servo.","Misura i 5 V mentre il servo si muove: non devono scendere sotto 4,75 V.","La batteria è carica? Fili corti e grossi per la corrente."]],
+["Il servo trema","alimentazione debole o massa non in comune",["Controlla che ci sia la massa in comune con l'ESP32.","Controlla l'alimentazione del servo: 5-6 V stabili.","Aggiungi il condensatore da 470-1000 µF.","Verifica che i fili non siano troppo lunghi o sottili.","Il segnale deve arrivare dal GPIO 18 e il filo non deve toccare altro."]],
+["Il servo non si muove","pin sbagliato, massa o alimentazione",["Il filo di segnale (arancio o giallo) va al GPIO 18.","Rosso = 5-6 V, marrone o nero = massa.","Prova con un programma semplice che fa solo servo.write(90).","Controlla che un finecorsa non sia già premuto: il movimento si fermerebbe subito.","Misura la tensione ai capi del servo."]],
+["I LED hanno colori strani","ordine dei colori, filo dati o massa",["L'ordine dei colori nel programma è GRB.","Resistenza da 330 Ω sul filo dati.","La massa dei LED e dell'ESP32 è in comune.","Condensatore da 1000 µF sull'alimentazione dei LED.","Se i colori sono instabili usa un level shifter (74AHCT125).","Abbassa la luminosità: FastLED.setBrightness(80)."]],
+["Il microfono non sente","cablaggio I2S o livelli",["SCK al GPIO 26, WS al GPIO 25, SD al GPIO 33.","Il pin L/R del microfono va a massa.","VDD a 3,3 V (non a 5 V) e GND collegato.","Apri il monitor seriale a 115200 e guarda cosa scrive.","Cambia SHIFT_MIC (prova 13, 14 o 15)."]],
+["Jarvis non riconosce 'jarvis'","modello poco allenato o microfono troppo debole",["Nel monitor seriale compare l'etichetta con un punteggio?","Se il punteggio è basso, abbassa SOGLIA (per esempio a 0,7).","Prova SHIFT_MIC diversi.","Registra più campioni, anche con il casco in testa.","Controlla che il servo non faccia rumore sul microfono.","Allontana l'altoparlante dal microfono."]],
+["Jarvis scatta da solo o esegue comandi a caso","soglia troppo bassa o pochi campioni di rumore",["Alza SOGLIA a 0,85-0,9.","Aggiungi più campioni 'noise' e 'unknown' su Edge Impulse.","Registra anche i rumori del servo e il respiro nel casco.","Allontana l'altoparlante dal microfono: la voce di Jarvis rientra.","Prova in silenzio e con la tv accesa."]],
+["La visiera non si ferma ai finecorsa","finecorsa scollegato, invertito o mal posizionato",["Scollega la batteria prima di toccare.","Un lato del finecorsa va al pin (32 o 27), l'altro a massa.","Con il multimetro in continuità, premi la levetta: deve suonare.","La levetta deve essere premuta dalla visiera al momento giusto.","Premi il pulsante di stop (GPIO 4): il servo deve fermarsi subito.","Ricorda: dopo 8 secondi il movimento si ferma comunque."]],
+["Qualcosa scotta o puzza","corto, troppa corrente o batteria danneggiata",["Scollega subito la batteria.","Non toccare la batteria se è gonfia: portala a un punto di raccolta.","Cerca fili che si toccano o un + collegato al metallo.","Controlla con il multimetro che tra + e − NON suoni.","Controlla fusibile, step-down e sezione dei fili.","Non riprovare finché non sai la causa."]]
+];
+(function(){var h='';G.forEach(function(x,i){h+='<option value="'+i+'">'+x[0]+'</option>'});g('s').innerHTML=h})();
+function show(){
+ var x=G[+g('s').value],h='';
+ g('c').innerHTML='Causa più probabile: <b>'+x[1]+'</b>';
+ x[2].forEach(function(t){h+='<label style="display:flex;align-items:flex-start;margin:10px 0;color:#e8eaed;font-size:1rem"><input type="checkbox" onchange="prog()" style="margin-top:7px"><span>'+t+'</span></label>'});
+ g('l').innerHTML=h;prog();
+}
+function prog(){
+ var c=g('l').querySelectorAll('input'),k=0,i;
+ for(i=0;i<c.length;i++)if(c[i].checked)k++;
+ g('pg').style.width=(c.length?Math.round(k/c.length*100):0)+'%';
+}
+show();
+</script>
+</main></body></html>
