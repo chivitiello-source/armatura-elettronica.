@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio: resistenza del LED</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Laboratorio: il LED</h1><div class="sub">Scegli i valori e guarda se il LED si accende o si brucia</div></header><main>
+<div class="card">
+<svg viewBox="0 0 340 120"><defs><filter id="bl"><feGaussianBlur stdDeviation="9"/></filter></defs><circle id="gl" cx="170" cy="60" r="34" fill="#ff3b30" opacity="0" filter="url(#bl)"/><path id="lt" d="M150 35V85L190 60Z" fill="#ff3b30" fill-opacity=".15" stroke="#e8eaed" stroke-width="2"/><line x1="190" y1="35" x2="190" y2="85" stroke="#e8eaed" stroke-width="2"/><path class="l" d="M110 60H150M190 60H230"/></svg>
+<label>Alimentazione</label><select id="sv" onchange="upd()"><option value="3.3">3,3 V (pin dell'ESP32)</option><option value="5" selected>5 V</option><option value="9">9 V</option><option value="12">12 V</option></select>
+<label>Colore del LED</label><select id="col" onchange="upd()"><option value="rosso">Rosso (circa 2,0 V)</option><option value="giallo">Giallo (circa 2,1 V)</option><option value="verde">Verde (circa 2,2 V)</option><option value="blu">Blu (circa 3,0 V)</option><option value="bianco">Bianco (circa 3,0 V)</option></select>
+<label>Corrente che vuoi: <b id="it"></b></label><input id="iw" type="range" min="1" max="30" value="15" oninput="upd()">
+<div class="res" id="rc"></div>
+<label>Resistenza che monti davvero</label><select id="rs" onchange="upd()"><option>22</option><option>47</option><option>68</option><option>100</option><option>150</option><option selected>220</option><option>330</option><option>470</option><option>680</option><option>1000</option><option>4700</option><option>10000</option></select>
+<div class="res" id="o"></div></div>
+<div class="card tip"><p>Prova: sceglie il LED blu a 3,3 V (non si accende bene) e poi un LED rosso con solo 22 Ω a 12 V (si brucia). Poi trova la resistenza consigliata e montala.</p></div>
+<div class="nav"><a href="lab-ohm.html">← Indietro</a><a href="index.html">Home</a><a href="lab-colori.html">Avanti →</a></div>
+<script>
+function g(i){return document.getElementById(i)}
+function n(x,d){return (+x.toFixed(d)).toString().replace('.',',')}
+var C={rosso:[2.0,'#ff3b30'],giallo:[2.1,'#ffd60a'],verde:[2.2,'#30d158'],blu:[3.0,'#0a84ff'],bianco:[3.0,'#ffffff']};
+function std(r){var e=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2,10],d=Math.pow(10,Math.floor(Math.log10(r))),m=r/d,k=0;while(e[k]<m-1e-9)k++;return e[k]*d}
+function glow(l,c,burn){
+ g('gl').setAttribute('fill',c);g('gl').setAttribute('opacity',burn?0:Math.min(l,1)*0.9);
+ g('lt').setAttribute('fill',burn?'#333':c);g('lt').setAttribute('fill-opacity',burn?1:0.15+0.85*Math.min(l,1));
+}
+function upd(){
+ var v=+g('sv').value,key=g('col').value,f=C[key][0],c=C[key][1],ic=+g('iw').value/1000,rsel=+g('rs').value;
+ g('it').textContent=n(ic*1000,0)+' mA';
+ if(v<=f){g('rc').innerHTML='Con '+n(v,1)+' V il LED '+key+' (circa '+n(f,1)+' V) non può accendersi: la tensione è troppo bassa.';g('o').innerHTML='';glow(0,c,false);return}
+ var r=(v-f)/ic,s=std(r);
+ g('rc').innerHTML='Resistenza calcolata: (' +n(v,1)+' − '+n(f,1)+') / '+n(ic,3)+' = <b>'+n(r,0)+' Ω</b> → valore standard <b>'+n(s,0)+' Ω</b>.';
+ var ir=(v-f)/rsel*1000,p=(v-f)*(v-f)/rsel*1000,t='Con '+rsel+' Ω passano <b>'+n(ir,1)+' mA</b> (la resistenza scalda '+n(p,0)+' mW).<br>';
+ var burn=false;
+ if(ir<1)t+='<span class="r">Il LED è quasi spento: la resistenza è troppo alta.</span>';
+ else if(ir<=20)t+='<span class="g">Giusto: il LED lavora bene.</span>';
+ else if(ir<=30)t+='<span class="r">Al limite: il LED scalda e dura meno.</span>';
+ else{t+='<span class="r">Il LED si brucia! Serve una resistenza più grande.</span>';burn=true}
+ g('o').innerHTML=t;glow(ir/20,c,burn);
+}
+upd();
+</script>
+</main></body></html>
