@@ -22,6 +22,7 @@ table{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
 th,td{border-bottom:1px solid #3d4248;padding:6px 5px;text-align:left;vertical-align:top}
 th{color:#4fc3f7}
 svg{display:block;width:100%;height:auto;background:#1a1d20;border-radius:12px;margin:12px 0}
+canvas{display:block;width:100%;height:auto;background:#1a1d20;border-radius:12px;margin:12px 0}
 .l{stroke:#4fc3f7;stroke-width:2;fill:none}
 .o{stroke:#ff7043;stroke-width:2;fill:none}
 .b{fill:#2c3035;stroke:#4fc3f7;stroke-width:2}
@@ -31,5 +32,19 @@ svg{display:block;width:100%;height:auto;background:#1a1d20;border-radius:12px;m
 .nav{display:flex;gap:10px;margin-top:22px}
 .nav a{flex:1;text-align:center;padding:12px;border-radius:14px;background:#2c3035;color:#4fc3f7;text-decoration:none}
 input,select{width:100%;padding:10px;border-radius:10px;border:1px solid #444;background:#15171a;color:#e8eaed;font-size:1rem;margin:4px 0 8px}
+input[type=range]{padding:0;height:28px;border:0;background:transparent}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
 label{font-size:.9rem;color:#9aa0a6}
 .res{background:#243238;border-radius:12px;padding:10px;margin-top:6px;font-weight:600}
+button{width:100%;padding:12px;border:0;border-radius:12px;background:#383d43;color:#e8eaed;font-size:1rem;margin:6px 0}
+button.p{background:#4fc3f7;color:#102027;font-weight:700}
+button.ok{background:#2e7d32}
+button.bad{background:#c62828}
+.big{font-size:1.5rem;font-weight:700;color:#ffd54f}
+.bar{height:14px;border-radius:7px;background:#15171a;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:#4fc3f7}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+.pill{display:inline-block;padding:3px 10px;border-radius:10px;background:#383d43;font-size:.85rem}
+.g{color:#81c784}
+.r{color:#ff7043}
