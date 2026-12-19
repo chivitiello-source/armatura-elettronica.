@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiz</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Quiz</h1><div class="sub">42 domande: scegli un argomento e mettiti alla prova</div></header><main>
+<div class="card"><label>Argomento</label><select id="a"><option value="tutte">Tutti gli argomenti</option><option value="sicurezza">Sicurezza</option><option value="elettricita">Elettricità</option><option value="componenti">Componenti</option><option value="digitale">Digitale ed ESP32</option><option value="costruzione">Costruzione</option><option value="voce">Voce e Jarvis</option></select>
+<button class="p" onclick="start()">Inizia (fino a 8 domande)</button><div id="be"></div></div>
+<div class="card" id="box" style="display:none"></div>
+<div class="nav"><a href="lab-guasti.html">← Indietro</a><a href="index.html">Home</a></div>
+<script>
+var D={
+sicurezza:[
+["Qual è il pericolo principale di una batteria LiPo a bassa tensione?",["Il calore di un cortocircuito","La scossa elettrica forte","Il rumore","Le onde radio"],"A bassa tensione il rischio è il calore: i fili diventano roventi e la batteria può incendiarsi."],
+["Cosa fai con una LiPo gonfia o che puzza?",["La scolleghi e la porti a un punto di raccolta","La ricarichi più piano","La metti nel casco","La buchi per sgonfiarla"],"Non va né usata né caricata. Mai forarla."],
+["Per quanto tempo si tiene una ustione sotto acqua fredda corrente?",["10-20 minuti","10 secondi","Non serve","Si usa il ghiaccio per un'ora"],"Acqua fredda corrente per 10-20 minuti; niente ghiaccio e non si bucano le vesciche."],
+["Qual è la tensione massima ammessa nel progetto?",["12 V","230 V","48 V","110 V"],"Solo bassa tensione: massimo 12 V. La presa di casa non si usa mai."],
+["Lo sgancio manuale del casco deve funzionare...",["Anche con la batteria scollegata","Solo con il Bluetooth","Solo con la voce","Solo con l'app"],"Se l'elettronica si blocca devi poterti aprire il casco da solo."],
+["Quale numero chiami in caso di emergenza?",["112","Nessuno","Il costruttore","Un amico"],"Il 112 è il numero unico di emergenza (115 per i vigili del fuoco)."]],
+elettricita:[
+["Con 5 V su 250 Ω, quanta corrente passa?",["20 mA","50 mA","1,25 A","2 mA"],"I = V / R = 5 / 250 = 0,02 A = 20 mA."],
+["1 kΩ quanti ohm sono?",["1000","100","10.000","10"],"Il prefisso k significa mille."],
+["20 mA in ampere?",["0,02 A","0,2 A","2 A","20 A"],"Si divide per 1000."],
+["In un circuito in serie la corrente è...",["La stessa in tutti i componenti","Diversa in ognuno","Zero","Si somma"],"In serie la corrente è uguale e le tensioni si sommano."],
+["Due resistenze da 100 Ω in parallelo valgono...",["50 Ω","200 Ω","100 Ω","25 Ω"],"Due resistenze uguali in parallelo danno la metà."],
+["Un servo a 6 V che assorbe 1 A usa...",["6 W","1 W","60 W","0,6 W"],"P = V × I = 6 × 1 = 6 W."],
+["Sotto quale tensione un chip si può già rovinare con una scarica statica?",["100-200 V","3000 V","30.000 V","1 V"],"Noi sentiamo la scossa solo oltre circa 3000 V, i chip si rovinano molto prima."],
+["In che verso si muovono gli elettroni in un circuito?",["Dal − al +","Dal + al −","Non si muovono","Restano fermi"],"La corrente convenzionale è disegnata dal + al −, ma gli elettroni vanno dal − al +."]],
+componenti:[
+["Qual è l'anodo (+) di un LED?",["La gamba più lunga","La gamba corta","Il lato piatto","Non esiste"],"Gamba lunga = +, gamba corta e lato piatto = −."],
+["Che resistenza serve per un LED rosso (2 V) a 5 V e 15 mA?",["220 Ω","22 Ω","2,2 kΩ","1 MΩ"],"R = (5 − 2) / 0,015 = 200 Ω, si usa 220 Ω."],
+["Rosso, rosso, marrone indicano...",["220 Ω","22 Ω","2,2 kΩ","221 Ω"],"22 × 10 = 220 Ω."],
+["In un condensatore elettrolitico la striscia sul fianco indica...",["Il polo −","Il polo +","La tensione","La capacità"],"Se lo monti al contrario può scoppiare."],
+["Con una scheda a 3,3 V che MOSFET serve?",["Logic level","Qualsiasi","Solo da 100 V","Nessuno"],"Un MOSFET logic level si accende con pochi volt di gate."],
+["Come si sostituisce un fusibile bruciato?",["Con un fusibile uguale, dopo aver trovato la causa","Con una graffetta","Con un filo di stagnola","Non si sostituisce"],"Mai graffette o stagnola: il fusibile serve a proteggere i fili."],
+["Quanta tensione regge al massimo il servo MG996R?",["Circa 7,2 V","12 V","24 V","230 V"],"Per questo la LiPo da 7,4 V non va collegata direttamente: serve uno step-down a 5-6 V."],
+["A che tensione si alimentano i LED WS2812B?",["5 V","12 V","7,4 V","24 V"],"Sopra circa 5,5 V si bruciano: alimentali dallo step-down a 5 V."]],
+digitale:[
+["A che tensione funzionano i pin dell'ESP32?",["3,3 V","5 V","12 V","230 V"],"Un segnale a 5 V può danneggiarli."],
+["Con INPUT_PULLUP un pulsante premuto verso massa legge...",["LOW","HIGH","Né l'uno né l'altro","Un valore casuale"],"Il pull-up tiene il pin a 3,3 V; premuto, lo collega a massa: LOW."],
+["Un PWM al 50% di duty cycle accende il LED...",["A metà luce","Al massimo","Non lo accende","A un decimo"],"La tensione media è metà di 3,3 V."],
+["Quale pin è solo ingresso e senza pull-up interno?",["GPIO 34","GPIO 18","GPIO 5","GPIO 27"],"I pin 34-39 sono solo ingressi, senza pull-up interno."],
+["Il colore 0000FF è...",["Blu puro","Rosso puro","Verde puro","Bianco"],"RRGGBB: nessun rosso, nessun verde, blu al massimo."],
+["Quanti valori può avere un byte (8 bit)?",["256","8","16","100"],"Da 0 a 255."],
+["A cosa serve il protocollo I2S nel progetto?",["Audio digitale: microfono e amplificatore","Alimentare i LED","Comandare il servo","Misurare la batteria"],"I2S porta il suono come numeri."],
+["Il servo si alimenta dal pin 5 V della scheda?",["No: alimentazione separata con massa in comune","Sì, sempre","Sì, ma solo a 3,3 V","Non ha bisogno di alimentazione"],"Il servo assorbe correnti alte che riavvierebbero la scheda."]],
+costruzione:[
+["Qual è il peso massimo consigliato dell'armatura per un ragazzo di 60 kg?",["Circa 6 kg","Circa 20 kg","Circa 15 kg","Nessun limite"],"Circa il 10% del peso corporeo, per molte ore."],
+["Quale alluminio si piega senza crepe?",["Dolce (1050 o 3003)","Duro (6061 T6)","Qualsiasi","Il 7075"],"Le leghe dure si spaccano in piega."],
+["Prima di forare una lamiera devi...",["Bloccarla con una morsa o dei morsetti","Tenerla in mano","Scaldarla","Bagnarla"],"Una lamiera tenuta in mano gira con la punta e taglia."],
+["Si indossano guanti vicino al trapano?",["Mai","Sempre","Solo di lana","Solo se sono stretti"],"I guanti possono essere agganciati e trascinati dalla punta."],
+["Quante volte si piega avanti e indietro l'alluminio?",["Una sola volta","Dieci volte","Finché è comodo","Cento volte"],"Avanti e indietro lo indurisce e lo rompe."],
+["Per un rivetto da 3,2 mm quale punta si usa?",["3,3 mm","6 mm","2 mm","10 mm"],"Foro uguale o poco più grande del rivetto."]],
+voce:[
+["Qual è la parola che attiva Jarvis?",["Jarvis","Computer","Apri","Ferma"],"Dici «Jarvis» e hai 5 secondi per dare un comando."],
+["Quale comando funziona sempre, anche senza dire Jarvis?",["Ferma","Apri","Chiudi","Accendi"],"Per sicurezza «ferma» è sempre attiva."],
+["Su quale pin è collegato il pulsante di stop?",["GPIO 4","GPIO 18","GPIO 5","GPIO 26"],"Un lato al GPIO 4 e l'altro a massa."],
+["Dopo quanto il movimento della visiera si interrompe da solo?",["8 secondi","1 secondo","60 secondi","Mai"],"Se non arriva ai finecorsa in 8 secondi si ferma."],
+["Perché Jarvis risponde con toni e non con frasi?",["L'ESP32 da solo non sa parlare senza audio registrato","Per risparmiare batteria","Perché è vietato","Perché l'altoparlante è muto"],"Le frasi vanno registrate e salvate come file audio."],
+["Dove si allena il modello per riconoscere le parole?",["Edge Impulse","Nel multimetro","Sulla breadboard","Su un caricabatterie"],"Dal browser del telefono su edgeimpulse.com."]]
+};
+var N={tutte:'Tutti gli argomenti',sicurezza:'Sicurezza',elettricita:'Elettricità',componenti:'Componenti',digitale:'Digitale ed ESP32',costruzione:'Costruzione',voce:'Voce e Jarvis'};
+var st=null;
+function g(i){return document.getElementById(i)}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function best(k,v){try{var o=JSON.parse(localStorage.getItem('quizbest')||'{}');if(v!==undefined&&!(o[k]>=v)){o[k]=v;localStorage.setItem('quizbest',JSON.stringify(o))}return o[k]}catch(e){return undefined}}
+function start(){
+ var a=g('a').value,p=[],k;
+ if(a==='tutte'){for(k in D)p=p.concat(D[k])}else p=D[a].slice();
+ sh(p);st={q:p.slice(0,8),i:0,ok:0,bad:[],a:a,done:false};
+ g('box').style.display='block';show();
+}
+function show(){
+ var q=st.q[st.i],o=q[1].map(function(t,k){return{t:t,c:k===0}}),box=g('box'),bs=[];
+ sh(o);st.done=false;
+ box.innerHTML='<div class="pill">Domanda '+(st.i+1)+' di '+st.q.length+'</div><h2 style="margin:10px 0;color:#e8eaed">'+q[0]+'</h2>';
+ var fb=document.createElement('div');fb.className='res';fb.style.display='none';
+ var nx=document.createElement('button');nx.className='p';nx.style.display='none';
+ nx.textContent=st.i+1<st.q.length?'Avanti':'Vedi il risultato';
+ nx.onclick=function(){st.i++;if(st.i<st.q.length)show();else end()};
+ o.forEach(function(x){
+  var b=document.createElement('button');b.textContent=x.t;b.style.textAlign='left';
+  b.onclick=function(){
+   if(st.done)return;st.done=true;
+   for(var j=0;j<o.length;j++)if(o[j].c)bs[j].className='ok';
+   if(x.c){st.ok++;fb.innerHTML='<span class="g">Giusto!</span> '+q[2]}
+   else{b.className='bad';st.bad.push(q[0]);fb.innerHTML='<span class="r">Sbagliato.</span> '+q[2]}
+   fb.style.display='block';nx.style.display='block';
+  };
+  bs.push(b);box.appendChild(b);
+ });
+ box.appendChild(fb);box.appendChild(nx);
+}
+function end(){
+ var pc=Math.round(st.ok/st.q.length*100),b=best(st.a,pc),h='<h2>Risultato</h2><div class="big">'+st.ok+' / '+st.q.length+' ('+pc+'%)</div>';
+ if(b!==undefined)h+='<p>Il tuo migliore su "'+N[st.a]+'": <b>'+b+'%</b></p>';
+ h+=pc===100?'<p class="g">Perfetto!</p>':pc>=70?'<p class="g">Bene! Ripassa le risposte sbagliate.</p>':'<p class="r">Rileggi le pagine del capitolo e riprova.</p>';
+ if(st.bad.length){h+='<p>Da ripassare:</p><ul>';st.bad.forEach(function(t){h+='<li>'+t+'</li>'});h+='</ul>'}
+ g('box').innerHTML=h+'<button class="p" onclick="start()">Rifai il quiz</button>';
+}
+(function(){var s='',k;for(k in N){var v=best(k);if(v!==undefined)s+=N[k]+': '+v+'% · '}if(s)g('be').innerHTML='<p class="pill">Migliori: '+s+'</p>'})();
+</script>
+</main></body></html>
