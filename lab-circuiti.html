@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio: serie e parallelo</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Serie, parallelo e partitore</h1><div class="sub">Cambia i valori e guarda come si dividono tensione e corrente</div></header><main>
+<div class="card"><h2>Tre resistenze</h2>
+<label>Tensione (V)</label><input id="v" type="number" step="any" value="9" oninput="calc()">
+<div class="row"><div><label>R1 (Ω)</label><input id="r1" type="number" step="any" value="100" oninput="calc()"></div><div><label>R2 (Ω)</label><input id="r2" type="number" step="any" value="220" oninput="calc()"></div><div><label>R3 (Ω)</label><input id="r3" type="number" step="any" value="330" oninput="calc()"></div></div>
+<label>Collegamento</label><select id="m" onchange="calc()"><option value="s">In serie</option><option value="p">In parallelo</option></select>
+<div class="res" id="o"></div><div id="b"></div></div>
+<div class="card"><h2>Partitore di tensione</h2>
+<p>Due resistenze in serie dividono la tensione: V uscita = V ingresso × R2 / (R1 + R2).</p>
+<label>Tensione di ingresso (V)</label><input id="pv" type="number" step="any" value="8.4" oninput="part()">
+<div class="row"><div><label>R1 (Ω)</label><input id="p1" type="number" step="any" value="10000" oninput="part()"></div><div><label>R2 (Ω)</label><input id="p2" type="number" step="any" value="4700" oninput="part()"></div></div>
+<div class="res" id="po"></div>
+<button onclick="pre()">Esempio: batteria LiPo 8,4 V letta dall'ESP32</button></div>
+<div class="nav"><a href="lab-colori.html">← Indietro</a><a href="index.html">Home</a><a href="lab-pwm.html">Avanti →</a></div>
+<script>
+function g(i){return document.getElementById(i)}
+function f(x){return (Math.round(x*100)/100).toString().replace('.',',')}
+function calc(){
+ var v=+g('v').value,r=[+g('r1').value,+g('r2').value,+g('r3').value],m=g('m').value,o=g('o'),i,rt,it,iv=[],vv=[];
+ if(!(v>0)||r.some(function(x){return !(x>0)})){o.textContent='Inserisci valori maggiori di 0';g('b').innerHTML='';return}
+ if(m==='s'){rt=r[0]+r[1]+r[2];it=v/rt;for(i=0;i<3;i++){iv[i]=it;vv[i]=it*r[i]}}
+ else{var inv=0;for(i=0;i<3;i++)inv+=1/r[i];rt=1/inv;it=v/rt;for(i=0;i<3;i++){vv[i]=v;iv[i]=v/r[i]}}
+ o.innerHTML='R totale = <b>'+f(rt)+' Ω</b><br>Corrente totale = <b>'+f(it*1000)+' mA</b><br>'+(m==='s'?'In serie: la corrente è uguale ovunque e le tensioni si sommano.':'In parallelo: la tensione è uguale ovunque e le correnti si sommano.');
+ var h='';
+ for(i=0;i<3;i++){var w=m==='s'?vv[i]/v:iv[i]/it;h+='R'+(i+1)+': '+f(vv[i])+' V · '+f(iv[i]*1000)+' mA · '+f(vv[i]*iv[i]*1000)+' mW<div class="bar"><i style="width:'+Math.round(w*100)+'%"></i></div>'}
+ g('b').innerHTML='<p class="pill">'+(m==='s'?'barra = quota di tensione':'barra = quota di corrente')+'</p><br>'+h;
+}
+function part(){
+ var v=+g('pv').value,a=+g('p1').value,b=+g('p2').value,o=g('po');
+ if(!(v>0)||!(a>0)||!(b>0)){o.textContent='Inserisci valori maggiori di 0';return}
+ var u=v*b/(a+b);
+ o.innerHTML='V uscita = '+f(v)+' × '+f(b)+' / ('+f(a)+' + '+f(b)+') = <b>'+f(u)+' V</b><br>Per tornare alla tensione vera moltiplica per '+f((a+b)/b)+'.<br>'+(u<=3.3?'<span class="g">Va bene per l\'ESP32 (massimo 3,3 V).</span>':'<span class="r">Troppo alta per l\'ESP32: può danneggiarlo!</span>');
+}
+function pre(){g('pv').value=8.4;g('p1').value=10000;g('p2').value=4700;part()}
+calc();part();
+</script>
+</main></body></html>
