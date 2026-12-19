@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio: codice colori</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Codice colori delle resistenze</h1><div class="sub">Componi una resistenza e poi allenati a leggerla</div></header><main>
+<div class="card"><h2>Componi</h2>
+<div id="s1"></div>
+<label>Prima cifra</label><select id="a" onchange="comp()"></select>
+<label>Seconda cifra</label><select id="b" onchange="comp()"></select>
+<label>Moltiplicatore</label><select id="m" onchange="comp()"></select>
+<label>Tolleranza</label><select id="t" onchange="comp()"><option value="#d4af37">Oro (5%)</option><option value="#c0c0c0">Argento (10%)</option></select>
+<div class="res" id="o"></div></div>
+<div class="card"><h2>Allenamento</h2>
+<div id="s2"></div>
+<div id="q"></div>
+<div id="fb" class="res" style="display:none"></div>
+<button class="p" onclick="nuovoEs()">Nuova resistenza</button>
+<div id="sc" class="pill">Punti: 0 / 0</div></div>
+<div class="nav"><a href="lab-led.html">← Indietro</a><a href="index.html">Home</a><a href="lab-circuiti.html">Avanti →</a></div>
+<script>
+function g(i){return document.getElementById(i)}
+var CN=['nero','marrone','rosso','arancio','giallo','verde','blu','viola','grigio','bianco'];
+var CC=['#111111','#795548','#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#9e9e9e','#fafafa'];
+function fmt(o){o=Math.round(o*100)/100;var u='Ω',x=o;if(o>=1e6){x=o/1e6;u='MΩ'}else if(o>=1e3){x=o/1e3;u='kΩ'}return (+x.toFixed(2)).toString().replace('.',',')+' '+u}
+function svg(a,b,m,t){return '<svg viewBox="0 0 340 90"><line x1="10" y1="45" x2="45" y2="45" stroke="#9aa0a6" stroke-width="4"/><line x1="295" y1="45" x2="330" y2="45" stroke="#9aa0a6" stroke-width="4"/><rect x="40" y="25" width="260" height="40" rx="18" fill="#d9c08f"/><rect x="85" y="25" width="16" height="40" fill="'+CC[a]+'"/><rect x="115" y="25" width="16" height="40" fill="'+CC[b]+'"/><rect x="145" y="25" width="16" height="40" fill="'+CC[m]+'"/><rect x="235" y="25" width="16" height="40" fill="'+t+'"/></svg>'}
+function fill(id,from,to){var s=g(id),h='';for(var i=from;i<=to;i++)h+='<option value="'+i+'">'+CN[i]+' ('+i+')</option>';s.innerHTML=h}
+fill('a',1,9);fill('b',0,9);
+(function(){var h='';for(var i=0;i<=6;i++)h+='<option value="'+i+'">'+CN[i]+' (× '+Math.pow(10,i)+')</option>';g('m').innerHTML=h;g('m').value=1})();
+g('a').value=2;g('b').value=2;
+function comp(){var a=+g('a').value,b=+g('b').value,m=+g('m').value,t=g('t').value;g('s1').innerHTML=svg(a,b,m,t);g('o').innerHTML=CN[a]+' ('+a+'), '+CN[b]+' ('+b+'), × '+Math.pow(10,m)+'<br><span class="big">'+fmt((a*10+b)*Math.pow(10,m))+'</span> (tolleranza '+(t==='#d4af37'?'5':'10')+'%)'}
+var val=0,op=[],sc=0,tot=0,done=false,info='';
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function nuovoEs(){
+ var a=1+Math.floor(Math.random()*9),b=Math.floor(Math.random()*10),m=Math.floor(Math.random()*6);
+ val=(a*10+b)*Math.pow(10,m);
+ info='<b>'+CN[a]+' ('+a+'), '+CN[b]+' ('+b+'), moltiplicatore '+CN[m]+' (× '+Math.pow(10,m)+')</b> → '+(a*10+b)+' × '+Math.pow(10,m)+' = <b>'+fmt(val)+'</b>';
+ var cand=[val*10,val/10,(b*10+a)*Math.pow(10,m),val*100,val/100,val*1000];
+ op=[val];
+ for(var i=0;i<cand.length&&op.length<4;i++){var c=Math.round(cand[i]*100)/100;if(c>=1&&op.indexOf(c)<0)op.push(c)}
+ sh(op);done=false;
+ g('s2').innerHTML=svg(a,b,m,'#d4af37');g('fb').style.display='none';
+ var h='';op.forEach(function(x,k){h+='<button id="o'+k+'" onclick="resp('+k+')">'+fmt(x)+'</button>'});
+ g('q').innerHTML=h;
+}
+function resp(k){
+ if(done)return;done=true;tot++;
+ var ok=op[k]===val;if(ok)sc++;
+ op.forEach(function(x,j){if(x===val)g('o'+j).className='ok'});
+ if(!ok)g('o'+k).className='bad';
+ g('fb').style.display='block';g('fb').innerHTML=(ok?'<span class="g">Giusto!</span> ':'<span class="r">Sbagliato.</span> ')+info;
+ g('sc').textContent='Punti: '+sc+' / '+tot;
+}
+comp();nuovoEs();
+</script>
+</main></body></html>
