@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Progresso</title><link rel="stylesheet" href="style.css">
+<style>
+summary{font-weight:900;cursor:pointer}
+summary b{float:right;color:#ffd54f}
+label.gg{display:flex;align-items:flex-start;padding:10px 0;border-top:1px solid #3d4248;color:#e8eaed;font-size:1rem}
+label.gg input{margin-top:6px}
+input:checked+span{color:#81c784}
+</style></head><body>
+<header><h1>Progresso</h1><div class="sub">7 settimane, un giorno alla volta: spunta quello che hai fatto</div></header>
+<main>
+<div class="card"><p id="tot"></p><div class="bar"><i id="pg"></i></div></div>
+<div id="w"></div>
+<div class="card warn"><p>Saldatore, trapano, cesoie e batterie LiPo: sempre con un adulto accanto se sei minorenne.</p></div>
+<div class="nav"><a href="index.html">Home</a></div>
+<script>
+var W=[
+['Basi',['Leggi le regole di sicurezza','Prepara il multimetro e prova la continuità','Misura la tensione di una pila','Leggi i colori di 5 resistenze','Accendi un LED con la resistenza','Verifica la legge di Ohm con le misure','Prova 2 LED in serie e 2 in parallelo']],
+['ESP32 e saldature',['Installa Arduino IDE (serve il PC)','Fai lampeggiare un LED','Cambia la luminosità con il PWM','Leggi un pulsante','Muovi il servo avanti e indietro','Stagna la punta e fai le prime saldature','Salda 5 giunzioni lucide']],
+['Modello e misure',['Prendi le misure del corpo','Fai le sagome di carta e nastro','Taglia il petto in cartone','Taglia le spalline e le braccia','Prova il modello sul corpo','Correggi le sagome','Calcola il peso: meno di 6 kg']],
+['Metallo: esercizio e taglio',['Allestisci il banco e le protezioni','Taglia un quadrato 10 × 10 cm','Sbava, fora e piega il quadrato','Rivetta due pezzi di prova','Traccia le sagome sulla lamiera','Taglia il petto','Taglia le altre piastre']],
+['Metallo: forma e montaggio',['Sbava tutti i bordi','Fora le piastre','Curva petto e spalline','Rivetta le piastre','Incolla le imbottiture','Monta cinghie, velcro e fibbie','Indossa per 10 minuti e prova lo sgancio']],
+['LED e casco',['Monta lo step-down e regola 5 V','Metti fusibili e interruttore','Cabla i LED a gruppi','Monta i perni della visiera','Monta servo e finecorsa','Prova lenta della visiera fuori dalla testa','Prova lo sgancio manuale a batteria scollegata']],
+['Voce e rifiniture',['Collega microfono e altoparlante','Registra i campioni della voce','Allena il modello su Edge Impulse','Carica il programma e prova i comandi','Vernicia e lascia asciugare','Ordina ed etichetta i cavi','Fai tutta la checklist del collaudo']]
+];
+var K='armaturapercorso',F={};
+try{F=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+function g(i){return document.getElementById(i)}
+function conta(){
+var tot=0,aperta=-1;
+W.forEach(function(s,a){var n=0;s[1].forEach(function(t,b){if(F[a+'.'+b])n++});tot+=n;g('n'+a).textContent=n+'/7';if(n<7&&aperta<0)aperta=a});
+g('tot').textContent=tot===49?'Armatura completata!':'Giorni completati: '+tot+' di 49';
+g('pg').style.width=(tot/49*100)+'%';
+return aperta;
+}
+function segna(id,si){F[id]=si;try{localStorage.setItem(K,JSON.stringify(F))}catch(e){}conta()}
+g('w').innerHTML=W.map(function(s,a){return '<details class="card" id="s'+a+'"><summary>Settimana '+(a+1)+': '+s[0]+' <b id="n'+a+'"></b></summary>'+s[1].map(function(t,b){return '<label class="gg"><input type="checkbox" '+(F[a+'.'+b]?'checked':'')+' onchange="segna(\''+a+'.'+b+'\',this.checked)"><span>Giorno '+(b+1)+': '+t+'</span></label>'}).join('')+'</details>'}).join('');
+var ora=conta();if(ora>=0)g('s'+ora).open=true;
+</script>
+</main></body></html>
