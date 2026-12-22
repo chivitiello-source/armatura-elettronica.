@@ -1,17 +1,114 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Armatura elettronica</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Costruire un'armatura elettronica</h1><div class="sub">Elettronica, elettrostatica, materiali, LED, casco apribile e assistente vocale Jarvis: guida da zero, passo passo e in sicurezza, anche con materiali di casa</div></header>
-<main>
-<div class="card tip"><p>Progetto per un ragazzo di 180 cm / 60 kg<br>Solo bassa tensione (max 12 V)</p></div>
-<div class="box warn"><b>1. Sicurezza</b><a href="sicurezza.html">Regole di sicurezza</a><a href="casa-sicurezza.html">Versione casalinga</a></div>
-<div class="box"><b>2. Strumenti</b><a href="strumenti.html">Strumenti e multimetro</a><a href="casa-strumenti.html">Versione casalinga</a></div>
-<div class="box"><b>3. Teoria: elettricità e circuiti</b><a href="elettricita.html">1 Elettricità</a><a href="grandezze.html">2 Volt, ampere, ohm</a><a href="ohm.html">3 Legge di Ohm</a><a href="potenza.html">4 Potenza</a><a href="circuiti.html">5 Circuiti</a><a href="elettrostatica.html">6 Elettrostatica</a><a href="casa-elettricita.html">Versione casalinga</a></div>
-<div class="box"><b>4. Teoria: componenti ed energia</b><a href="componenti.html">7 Resistenze</a><a href="led.html">8 Diodi e LED</a><a href="condensatori.html">9 Condensatori</a><a href="transistor.html">10 Transistor</a><a href="attuatori.html">11 Servo e sensori</a><a href="batteria.html">12 Batterie</a><a href="casa-componenti.html">Versione casalinga</a></div>
-<div class="box"><b>5. Teoria: digitale, ESP32 e cablaggio</b><a href="digitale.html">13 Digitale</a><a href="cervello.html">14 ESP32</a><a href="protocolli.html">15 Protocolli</a><a href="schemi.html">16 Schemi e fili</a><a href="saldatura.html">17 Saldatura</a><a href="casa-cervello.html">Versione casalinga</a></div>
-<div class="box"><b>6. Struttura in metallo</b><a href="struttura.html">Misure e peso</a><a href="materiali.html">Materiali</a><a href="lavorazione.html">Lavorare il metallo</a><a href="costruzione.html">Costruzione</a><a href="esoscheletro.html">Esoscheletro</a><a href="casa-struttura.html">Versione casalinga</a></div>
-<div class="box"><b>7. LED e casco</b><a href="ledarmatura.html">LED armatura</a><a href="casco.html">Casco apribile</a><a href="casa-casco.html">Versione casalinga</a></div>
-<div class="box"><b>8. Assistente vocale Jarvis</b><a href="voce.html">Come funziona</a><a href="vocale.html">Collegamenti e addestramento</a><a href="jarvisb.html">Programma</a><a href="collegamenti.html">Tabella pin</a><a href="codice.html">Codice base</a><a href="jarvis.html">Variante telefono</a><a href="casa-voce.html">Versione casalinga</a></div>
-<div class="box"><b>9. Collaudo</b><a href="collaudo.html">Checklist e guasti</a><a href="percorso.html">Percorso 7 settimane</a><a href="casa-collaudo.html">Versione casalinga</a></div>
-<div class="box"><b>10. Dove comprare e budget</b><a href="acquisti.html">Negozi e costi</a></div>
-<div class="box"><b>11. Glossario</b><a href="glossario.html">Le parole nuove in ordine alfabetico</a></div>
-<div class="box"><b>Strumenti interattivi</b><a href="quiz.html">Quiz</a><a href="lab-ohm.html">Legge di Ohm</a><a href="lab-led.html">Resistenza del LED</a><a href="lab-colori.html">Codice colori</a><a href="lab-circuiti.html">Serie e parallelo</a><a href="lab-pwm.html">PWM e servo</a><a href="lab-batteria.html">Batteria e consumi</a><a href="lab-binario.html">Binario e colori</a><a href="lab-guasti.html">Guida ai guasti</a><a href="calcolatori.html">Calcolatori</a></div>
-</main></body></html>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio Armatura</title><link rel="stylesheet" href="style.css">
+<style>
+#top{position:sticky;top:0;background:#202327;border-bottom:2px solid #3d4248;padding:12px 18px;display:flex;gap:22px;font-weight:900;font-size:1.1rem;z-index:2}
+main{padding-bottom:100px}
+h4{color:#4fc3f7;letter-spacing:.04em;margin:22px 0 6px}
+.it{display:flex;gap:14px;align-items:center;text-align:left;background:#2c3035;border:2px solid #3d4248;border-bottom-width:4px;padding:14px;margin:10px 0;border-radius:20px}
+.it .n{min-width:48px;height:48px;border-radius:14px;background:#243238;color:#4fc3f7;display:grid;place-items:center;font-weight:900;font-size:1.2rem}
+.it .x{flex:1}.it small{display:block;color:#9aa0a6}
+details.card summary{font-weight:900;cursor:pointer}
+details a,a.lk{display:block;color:#e8eaed;text-decoration:none;padding:9px 0;border-top:1px solid #3d4248}
+.hero{background:#4fc3f7;border-color:#2b8fbb;color:#102027;text-align:left;padding:18px}
+.hero small{display:block}
+.who{display:flex;gap:12px;align-items:center}.who .card{flex:1;margin:0}
+.who svg{width:58px;background:none;margin:0}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.st div{background:#243238;border-radius:16px;padding:10px;font-size:.85rem}.st b{display:block;font-size:1.5rem}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px;background:#2c3035;border-top:2px solid #3d4248}
+#tabs button{margin:0;background:none;border:0;color:#9aa0a6;font-size:.85rem}
+#tabs button.on{background:#243238;color:#4fc3f7}
+#v button.ans{text-align:left}
+</style></head><body>
+<div id="top"></div><main id="v"></main><nav id="tabs"></nav>
+<script>
+var C=[
+["Elettricità","elettricita",["Quali particelle si muovono in un filo?","Gli elettroni","I protoni","I neutroni","I protoni restano chiusi nel nucleo."],["Cosa serve perché passi corrente?","Un anello chiuso","Un filo solo","Un interruttore aperto","La corrente deve poter tornare alla batteria."]],
+["Volt, ampere, ohm","grandezze",["Come si misura la corrente?","In serie","In parallelo","Senza toccare il circuito","Si apre il circuito e il multimetro va in mezzo."],["Nel paragone con l'acqua, il tubo stretto è...","La resistenza","La tensione","La corrente","Un tubo stretto lascia passare meno acqua."]],
+["Legge di Ohm","ohm",["9 V su 450 Ω: quanta corrente?","20 mA","2 mA","50 mA","I = 9 / 450 = 0,02 A."],["Se raddoppi la resistenza, la corrente...","Si dimezza","Raddoppia","Non cambia","I = V / R."]],
+["Potenza","potenza",["Servo a 6 V che assorbe 1 A:","6 W","1 W","60 W","P = V × I."],["Quale convertitore scalda meno?","Step-down","Lineare 7805","Sono uguali","Lo step-down rende circa l'85-95%."]],
+["Circuiti","circuiti",["Due resistenze da 100 Ω in parallelo:","50 Ω","200 Ω","100 Ω","Uguali in parallelo: la metà."],["In serie, cosa è uguale in tutti?","La corrente","La tensione","La potenza","Le tensioni invece si sommano."]],
+["Elettrostatica","elettrostatica",["Un chip può rovinarsi già sotto...","100-200 V","3000 V","30.000 V","Molto prima che tu senta la scossa."],["Dove appoggi le schede?","Su legno o cartone","Su polistirolo","Su foglio di alluminio","Il polistirolo si carica e l'alluminio fa corto."]],
+["Resistenze","componenti",["Rosso, rosso, marrone:","220 Ω","22 Ω","2,2 kΩ","22 × 10 = 220 Ω."],["Una resistenza ha un verso?","No","Sì, + a sinistra","Solo quelle grandi","Si monta in qualsiasi senso."]],
+["Diodi e LED","led",["La gamba lunga del LED è...","L'anodo (+)","Il catodo (−)","La massa","La gamba corta è il catodo."],["5 V, LED da 2 V, 15 mA: che resistenza?","220 Ω","22 Ω","1 kΩ","(5 − 2) / 0,015 = 200, si usa 220."]],
+["Condensatori","condensatori",["Sull'elettrolitico la striscia indica...","Il polo −","Il polo +","La capacità","Al contrario può scoppiare."],["Il codice 104 vale...","100 nF","104 pF","10 µF","10 seguito da 4 zeri in pF."]],
+["Transistor","transistor",["Con una scheda a 3,3 V serve un MOSFET...","Logic level","Qualsiasi","Da 230 V","Si accende con pochi volt sul gate."],["A cosa serve la 10 kΩ tra gate e massa?","A tenerlo spento all'avvio","Ad aumentare la corrente","Ad accenderlo","Il gate non resta fluttuante."]],
+["Servo e sensori","attuatori",["Quando il servo è bloccato assorbe...","Fino a circa 2,5 A","10 mA","Niente","Per questo ci sono i finecorsa."],["Un fusibile bruciato si sostituisce con...","Uno uguale, trovata la causa","Una graffetta","Stagnola","Il fusibile protegge i fili."]],
+["Batterie","batteria",["LiPo 2S carica:","8,4 V","5 V","12 V","4,2 V per cella."],["Una LiPo gonfia...","Si porta a un punto di raccolta","Si ricarica piano","Si buca","Non usarla e non caricarla."]],
+["Digitale","digitale",["Quanti valori ha un byte?","256","8","100","Da 0 a 255."],["INPUT_PULLUP, pulsante premuto verso massa:","LOW","HIGH","A caso","Il pin viene collegato a 0 V."]],
+["ESP32","cervello",["Quanta tensione reggono i pin?","3,3 V","5 V","12 V","5 V può bruciarli."],["setup() viene eseguita...","Una volta all'accensione","All'infinito","Mai","A ripetersi è loop()."]],
+["Protocolli","protocolli",["Quale porta l'audio digitale?","I2S","I2C","UART","Microfono e amplificatore usano I2S."],["Nella UART il TX va al...","RX dell'altro","TX dell'altro","Positivo","I fili si incrociano."]],
+["Schemi e fili","schemi",["Due linee incrociate senza pallino:","Non sono collegate","Sono collegate","Sono un corto","Il pallino indica il collegamento."],["Per le parti che si muovono usi...","Filo in silicone","Filo rigido","Filo scoperto","È molto flessibile."]],
+["Saldatura","saldatura",["Lo stagno va toccato su...","Il piedino caldo","La punta","Il tavolo","Scaldi piedino e piazzola, poi aggiungi stagno."],["Una saldatura opaca a palla è...","Fredda, da rifare","Perfetta","Troppo lucida","Riscaldala con un po' di stagno fresco."]]
+];
+var G=[['Elettricità e circuiti',0,6,'casa-elettricita'],['Componenti ed energia',6,12,'casa-componenti'],['Digitale, ESP32 e cablaggio',12,17,'casa-cervello']];
+var EX=[['Sicurezza','sicurezza:Regole di sicurezza|casa-sicurezza:Versione casalinga'],['Strumenti','strumenti:Strumenti e multimetro|casa-strumenti:Versione casalinga'],['Struttura in metallo','struttura:Misure e peso|materiali:Materiali|lavorazione:Lavorare il metallo|costruzione:Costruzione|esoscheletro:Esoscheletro|casa-struttura:Versione casalinga'],['LED e casco','ledarmatura:LED armatura|casco:Casco apribile|casa-casco:Versione casalinga'],['Assistente vocale Jarvis','voce:Come funziona|vocale:Collegamenti e addestramento|jarvisb:Programma|collegamenti:Tabella pin|codice:Codice base|jarvis:Variante telefono|casa-voce:Versione casalinga'],['Collaudo','collaudo:Checklist e guasti|percorso:Percorso 7 settimane|casa-collaudo:Versione casalinga'],['Acquisti e glossario','acquisti:Negozi e costi|glossario:Glossario']];
+var LAB='lab-ohm:Legge di Ohm|lab-led:Resistenza del LED|lab-colori:Codice colori|lab-circuiti:Serie e parallelo|lab-pwm:PWM e servo|lab-batteria:Batteria e consumi|lab-binario:Binario e colori|lab-guasti:Guida ai guasti|calcolatori:Calcolatori|quiz:Quiz';
+var S={nome:'',ok:{},voti:[],giorni:0,ultimo:''},tab=0,timer;
+try{Object.assign(S,JSON.parse(localStorage.getItem('armaturaapp'))||{});tab=+localStorage.getItem('armaturatab')||0}catch(e){}
+function g(i){return document.getElementById(i)}
+function salva(){try{localStorage.setItem('armaturaapp',JSON.stringify(S));localStorage.setItem('armaturatab',tab)}catch(e){}}
+function punti(){return Object.keys(S.ok).length*10}
+function liv(){return 1+Math.floor(punti()/50)}
+function fatte(i){return (S.ok[i+'.0']?1:0)+(S.ok[i+'.1']?1:0)}
+function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function dom(da,a){var l=[];for(var i=da;i<a;i++)l.push([i,0],[i,1]);return l}
+function links(s){return s.split('|').map(function(x){x=x.split(':');return '<a class="lk" href="'+x[0]+'.html">'+x[1]+'</a>'}).join('')}
+function item(n,sopra,titolo,fn,perc){return '<button class="it" onclick="'+fn+'"><span class="n">'+n+'</span><span class="x"><small>'+sopra+'</small>'+titolo+(perc===undefined?'':'<span class="bar" style="display:block"><i style="width:'+perc+'%"></i></span>')+'</span></button>'}
+function capitoli(fn){return G.map(function(x){var h='<h4>'+x[0]+'</h4>';for(var i=x[1];i<x[2];i++)h+=item(i+1,'Capitolo '+(i+1),C[i][0],fn+'('+i+')',fatte(i)*50);return h+(fn==='leggi'?'<a class="lk" href="'+x[3]+'.html">Versione casalinga</a>':'')}).join('')}
+function leggi(i){location.href=C[i][1]+'.html'}
+function volta(){return '<div class="who"><svg viewBox="0 0 60 70"><circle cx="30" cy="24" r="17" fill="#e8b996"/><path d="M13 22Q14 4 30 6Q48 5 47 22Q38 11 13 22Z" fill="#cfd5db"/><path d="M5 70Q8 44 30 44Q52 44 55 70Z" fill="#4fc3f7"/><path d="M22 25h4M34 25h4M24 32q6 5 12 0" stroke="#202327" stroke-width="2" fill="none"/></svg><div class="card"><b class="g">Volta</b><p id="ciao"></p></div></div>'}
+function mostra(t){
+clearInterval(timer);tab=t;salva();
+g('top').innerHTML='<span>🔥 '+S.giorni+'</span><span class="pill">Livello '+liv()+'</span><span class="big" style="font-size:1.1rem">⚡ '+punti()+'</span>';
+g('tabs').innerHTML=['📖<br>Studia','✏️<br>Esercizio','📝<br>Verifica','👤<br>Profilo'].map(function(x,i){return '<button class="'+(i===t?'on':'')+'" onclick="mostra('+i+')">'+x+'</button>'}).join('');
+var h='';
+if(t===0){h='<p class="sub">Spiegazioni capitolo per capitolo. Gli esercizi sono nella scheda Esercizio.</p>'+capitoli('leggi')+'<h4>Costruire l\'armatura</h4>'+EX.map(function(x){return '<details class="card"><summary>'+x[0]+'</summary>'+links(x[1])+'</details>'}).join('')}
+if(t===1){h=volta()+'<button class="it hero" onclick="oggi()"><span class="x"><b>🔥 Allenamento di oggi</b><small>8 domande, prima quelle che ti mancano</small></span></button>'+capitoli('esercita')+'<h4>Laboratori</h4><div class="card">'+links(LAB)+'</div>'}
+if(t===2){h=G.map(function(x,i){return item(i+1,'Simulazione con voto',x[0],'verifica('+i+')')}).join('')+item('📝','10 minuti, tutti i capitoli','Ripasso generale','verifica(-1)')+'<h4>I tuoi voti</h4>'+(S.voti.length?S.voti.map(function(v){return '<div class="card">'+v.d+', '+v.n+' <b class="big" style="float:right">'+v.v+'</b></div>'}).join(''):'<p class="sub">Fai una verifica per vedere qui il voto.</p>')}
+if(t===3){
+var com=0,i;for(i=0;i<C.length;i++)if(fatte(i)===2)com++;
+var tr=[['Prima scintilla',punti()>0],['Cinque capitoli',com>=5],['Tutta la teoria',com===C.length],['Tre giorni di fila',S.giorni>=3],['Sufficienza presa',S.voti.some(function(v){return v.v>=6})]];
+h='<div class="card"><label>Il tuo nome</label><input id="nome" maxlength="20" oninput="S.nome=this.value;salva()"><div class="st"><div><b>'+liv()+'</b>livello</div><div><b>'+com+'/'+C.length+'</b>capitoli</div><div><b>'+S.giorni+'</b>giorni di fila</div></div></div><h4>Trofei</h4>'+tr.map(function(x){return '<div class="card">'+(x[1]?'🏆 ':'🔒 ')+x[0]+'</div>'}).join('')+'<button onclick="azzera(this)">Azzera i progressi</button>'}
+g('v').innerHTML=h;
+if(t===1)g('ciao').textContent='Ciao'+(S.nome?' '+S.nome:'')+'! Un po\' ogni giorno fa la differenza.';
+if(t===3)g('nome').value=S.nome;
+scrollTo(0,0);
+}
+function azzera(b){if(!b.dataset.si){b.dataset.si=1;b.textContent='Tocca di nuovo per azzerare tutto';return}S={nome:S.nome,ok:{},voti:[],giorni:0,ultimo:''};mostra(3)}
+function oggi(){var l=mix(dom(0,C.length));l.sort(function(a,b){return (S.ok[a.join('.')]?1:0)-(S.ok[b.join('.')]?1:0)});gioca(l.slice(0,8),'Allenamento')}
+function esercita(i){gioca(dom(i,i+1),C[i][0])}
+function verifica(k){var x=G[k];gioca(mix(x?dom(x[1],x[2]):dom(0,C.length)).slice(0,10),x?x[0]:'Ripasso generale',true)}
+function giorno(){var d=new Date(),o=d.toDateString();if(S.ultimo===o)return;d.setDate(d.getDate()-1);S.giorni=S.ultimo===d.toDateString()?S.giorni+1:1;S.ultimo=o}
+function gioca(l,nome,esame){
+var n=0,giuste=0,fine=Date.now()+600000;
+clearInterval(timer);
+function chiudi(){
+clearInterval(timer);
+var h='<div class="card"><h2>'+nome+'</h2><p class="big">'+giuste+' su '+l.length+'</p>';
+if(esame){var v=Math.max(3,Math.round(giuste/l.length*20)/2);S.voti.unshift({d:new Date().toLocaleDateString('it-IT'),n:nome,v:v});S.voti=S.voti.slice(0,10);h+='<p>Voto: <b class="big">'+v+'</b></p>';salva()}
+g('v').innerHTML=h+'<button class="p" onclick="mostra(tab)">Continua</button></div>';
+}
+function passo(){
+if(n>=l.length)return chiudi();
+var id=l[n],d=C[id[0]][2+id[1]],risp=mix([1,2,3]),fatto=false;
+g('v').innerHTML='<button onclick="mostra(tab)">Esci</button><div class="bar"><i style="width:'+(n/l.length*100)+'%"></i></div><p class="sub">'+nome+', domanda '+(n+1)+' di '+l.length+' <b id="tm"></b></p><h2>'+d[0]+'</h2><div id="op"></div><div id="fb" aria-live="polite"></div>';
+risp.forEach(function(k){
+var b=document.createElement('button');b.className='ans';b.textContent=d[k];
+b.onclick=function(){
+if(fatto)return;fatto=true;
+var ok=k===1;giorno();
+if(ok){giuste++;if(!esame)S.ok[id.join('.')]=1}
+salva();
+if(esame){n++;return passo()}
+b.className='ans '+(ok?'ok':'bad');
+g('fb').innerHTML='<div class="res">'+(ok?'<span class="g">Giusto!</span> ':'<span class="r">La risposta è: '+d[1]+'.</span> ')+d[4]+'</div><button class="p">Avanti</button>';
+g('fb').lastChild.onclick=function(){n++;passo()};
+};
+g('op').appendChild(b);
+});
+}
+if(esame)timer=setInterval(function(){var s=Math.round((fine-Date.now())/1000);if(s<=0)return chiudi();if(g('tm'))g('tm').textContent=' ⏱ '+Math.floor(s/60)+':'+('0'+s%60).slice(-2)},500);
+passo();
+}
+mostra(tab);
+</script></body></html>
