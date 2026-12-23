@@ -1,30 +1,40 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Progresso</title><link rel="stylesheet" href="style.css">
+<!DOCTYPE html><html lang="it"><head><script>function tema(){var c=false;try{c=localStorage.getItem('armaturatema')==='chiaro'}catch(e){}document.documentElement.classList.toggle('light',c)}tema();addEventListener('pageshow',tema)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Progresso</title><link rel="stylesheet" href="style.css">
 <style>
 summary{font-weight:900;cursor:pointer}
-summary b{float:right;color:#ffd54f}
-label.gg{display:flex;align-items:flex-start;padding:10px 0;border-top:1px solid #3d4248;color:#e8eaed;font-size:1rem}
-label.gg input{margin-top:6px}
-input:checked+span{color:#81c784}
+summary b{float:right;color:var(--gold)}
+label.gg,label.pr{display:flex;align-items:flex-start;gap:6px;padding:10px 0;border-top:1px solid var(--line);color:var(--txt);font-size:1rem}
+label input{margin-top:6px}
+label.pr span{flex:1}label.pr b{white-space:nowrap;color:var(--gold)}
+label.gg input:checked+span{color:var(--ok)}
 </style></head><body>
 <header><h1>Progresso</h1><div class="sub">7 settimane, un giorno alla volta: spunta quello che hai fatto</div></header>
 <main>
 <div class="card"><p id="tot"></p><div class="bar"><i id="pg"></i></div></div>
 <div id="w"></div>
 <div class="card warn"><p>Saldatore, trapano, cesoie e batterie LiPo: sempre con un adulto accanto se sei minorenne.</p></div>
+<h2>Prezzi</h2>
+<div id="pz"></div>
 <div class="nav"><a href="index.html">Home</a></div>
 <script>
 var W=[
 ['Basi',['Leggi le regole di sicurezza','Prepara il multimetro e prova la continuità','Misura la tensione di una pila','Leggi i colori di 5 resistenze','Accendi un LED con la resistenza','Verifica la legge di Ohm con le misure','Prova 2 LED in serie e 2 in parallelo']],
 ['ESP32 e saldature',['Installa Arduino IDE (serve il PC)','Fai lampeggiare un LED','Cambia la luminosità con il PWM','Leggi un pulsante','Muovi il servo avanti e indietro','Stagna la punta e fai le prime saldature','Salda 5 giunzioni lucide']],
-['Modello e misure',['Prendi le misure del corpo','Fai le sagome di carta e nastro','Taglia il petto in cartone','Taglia le spalline e le braccia','Prova il modello sul corpo','Correggi le sagome','Calcola il peso: meno di 6 kg']],
+['Modello e misure',['Prendi le misure del corpo','Fai le sagome di carta e nastro','Taglia il petto in cartone','Taglia le spalline e le braccia','Prova il modello sul corpo','Correggi le sagome','Calcola il peso: meno del 10% del tuo']],
 ['Metallo: esercizio e taglio',['Allestisci il banco e le protezioni','Taglia un quadrato 10 × 10 cm','Sbava, fora e piega il quadrato','Rivetta due pezzi di prova','Traccia le sagome sulla lamiera','Taglia il petto','Taglia le altre piastre']],
 ['Metallo: forma e montaggio',['Sbava tutti i bordi','Fora le piastre','Curva petto e spalline','Rivetta le piastre','Incolla le imbottiture','Monta cinghie, velcro e fibbie','Indossa per 10 minuti e prova lo sgancio']],
 ['LED e casco',['Monta lo step-down e regola 5 V','Metti fusibili e interruttore','Cabla i LED a gruppi','Monta i perni della visiera','Monta servo e finecorsa','Prova lenta della visiera fuori dalla testa','Prova lo sgancio manuale a batteria scollegata']],
 ['Voce e rifiniture',['Collega microfono e altoparlante','Registra i campioni della voce','Allena il modello su Edge Impulse','Carica il programma e prova i comandi','Vernicia e lascia asciugare','Ordina ed etichetta i cavi','Fai tutta la checklist del collaudo']]
 ];
-var K='armaturapercorso',F={};
-try{F=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+// [voce, casalinga min, max, professionale min, max]
+var P=[
+['Strumenti',[['Multimetro',10,15,30,60],['Saldatore, stagno, supporto, treccia',20,30,60,130],['Pinze, tronchesino, forbici',8,12,20,35],['Breadboard, jumper, resistenze e LED',10,15,20,30],['Metro, calibro, squadra',5,10,15,30],['Cesoie per lamiera',10,15,25,45],['Seghetto, lime, carta abrasiva',12,20,30,50],['Trapano o avvitatore e punte',35,60,80,150],['Rivettatrice e rivetti',10,15,25,40],['Morsetti o morsa, martello di gomma',12,25,40,70],['Occhiali, guanti, mascherina',10,20,25,45],['Antistatico',5,10,15,30],['Sabbia o estintore',3,5,20,35]]],
+['Materiali',[['Struttura (cartone, lamierini o alluminio)',15,40,50,90],['EVA e imbottiture',10,20,20,35],['Rivetti o bulloni, velcro, cinghie',10,20,25,45],['Diffusore LED',3,6,15,30],['Vernice e primer',8,15,25,40],['Cartone, nastro, colla per il prototipo',0,8,8,15]]],
+['Elettronica',[['ESP32 DevKit',7,12,12,25],['Servo MG996R o simile',8,12,15,25],['Striscia LED WS2812B',8,12,15,25],['Alimentazione (batteria e ricarica)',12,20,45,80],['Due step-down 5 V',4,8,10,20],['Fusibili, interruttore, connettori, fili',12,22,30,55],['Resistenze, MOSFET, finecorsa, pulsante',8,14,15,28],['Microfono, amplificatore, altoparlante',10,18,20,35]]]
+];
+var K='armaturapercorso',F={},Q={ho:{},pro:0},aperti={};
+try{F=JSON.parse(localStorage.getItem(K))||{};var s=JSON.parse(localStorage.getItem('armaturaprezzi')||localStorage.getItem('armaturaapp'))||{};Q.ho=s.ho||{};Q.pro=s.pro||0}catch(e){}
 function g(i){return document.getElementById(i)}
+function scrivi(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function conta(){
 var tot=0,aperta=-1;
 W.forEach(function(s,a){var n=0;s[1].forEach(function(t,b){if(F[a+'.'+b])n++});tot+=n;g('n'+a).textContent=n+'/7';if(n<7&&aperta<0)aperta=a});
@@ -32,8 +42,16 @@ g('tot').textContent=tot===49?'Armatura completata!':'Giorni completati: '+tot+'
 g('pg').style.width=(tot/49*100)+'%';
 return aperta;
 }
-function segna(id,si){F[id]=si;try{localStorage.setItem(K,JSON.stringify(F))}catch(e){}conta()}
+function segna(id,si){F[id]=si;scrivi(K,F);conta()}
+function prezzi(){
+var k=Q.pro?3:1,min=0,max=0;
+var h=P.map(function(r,a){return '<details class="card" ontoggle="aperti['+a+']=this.open"'+(aperti[a]?' open':'')+'><summary>'+r[0]+'</summary>'+r[1].map(function(x,b){var id=a+'.'+b;if(!Q.ho[id]){min+=x[k];max+=x[k+1]}return '<label class="pr"><input type="checkbox" '+(Q.ho[id]?'checked':'')+' onchange="ho(\''+id+'\',this.checked)"><span>'+x[0]+'</span><b>'+x[k]+'-'+x[k+1]+' €</b></label>'}).join('')+'</details>'}).join('');
+g('pz').innerHTML='<div class="row"><div><button class="'+(Q.pro?'':'p')+'" onclick="versione(0)">Casalinga</button></div><div><button class="'+(Q.pro?'p':'')+'" onclick="versione(1)">Professionale</button></div></div><div class="card"><small>Da spendere</small><div class="big">'+min+' - '+max+' €</div><small class="sub">Spunta quello che hai già. Prezzi indicativi, spedizioni escluse.</small></div>'+h+'<div class="card"><a href="acquisti.html" style="color:var(--acc)">Dove comprare e consigli</a></div>';
+}
+function ho(id,si){Q.ho[id]=si;scrivi('armaturaprezzi',Q);prezzi()}
+function versione(v){Q.pro=v;scrivi('armaturaprezzi',Q);prezzi()}
 g('w').innerHTML=W.map(function(s,a){return '<details class="card" id="s'+a+'"><summary>Settimana '+(a+1)+': '+s[0]+' <b id="n'+a+'"></b></summary>'+s[1].map(function(t,b){return '<label class="gg"><input type="checkbox" '+(F[a+'.'+b]?'checked':'')+' onchange="segna(\''+a+'.'+b+'\',this.checked)"><span>Giorno '+(b+1)+': '+t+'</span></label>'}).join('')+'</details>'}).join('');
 var ora=conta();if(ora>=0)g('s'+ora).open=true;
+prezzi();
 </script>
 </main></body></html>
