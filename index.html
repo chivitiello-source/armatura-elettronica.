@@ -1,25 +1,25 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio Armatura</title><link rel="stylesheet" href="style.css">
+<!DOCTYPE html><html lang="it"><head><script>function tema(){var c=false;try{c=localStorage.getItem('armaturatema')==='chiaro'}catch(e){}document.documentElement.classList.toggle('light',c)}tema();addEventListener('pageshow',tema)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio Armatura</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icona.svg"><meta name="theme-color" content="#202327">
+<link rel="stylesheet" href="style.css">
 <style>
-#top{position:sticky;top:0;background:#202327;border-bottom:2px solid #3d4248;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:900;font-size:.9rem;z-index:2}
-#top a{background:#2c3035;border:2px solid #3d4248;border-bottom-width:4px;border-radius:12px;padding:5px 8px;color:#4fc3f7;text-decoration:none;white-space:nowrap}
-#top span{white-space:nowrap}
+#top{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--line);padding:10px;display:flex;justify-content:space-between;font-weight:900;font-size:.9rem;z-index:2}
+#top a{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:5px 10px;color:var(--acc);text-decoration:none}
 main{padding-bottom:100px}
-h4{color:#4fc3f7;letter-spacing:.04em;margin:22px 0 6px}
-.it{display:flex;gap:14px;align-items:center;text-align:left;background:#2c3035;border:2px solid #3d4248;border-bottom-width:4px;padding:14px;margin:10px 0;border-radius:20px}
-.it .n{min-width:48px;height:48px;border-radius:14px;background:#243238;color:#4fc3f7;display:grid;place-items:center;font-weight:900;font-size:1.2rem}
-.it .x{flex:1}.it small{display:block;color:#9aa0a6}
+h4{color:var(--acc);margin:22px 0 6px}
+.it{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;padding:14px;margin:10px 0;border-radius:20px}
+.it .n{min-width:48px;height:48px;border-radius:14px;background:var(--tip);color:var(--acc);display:grid;place-items:center;font-weight:900;font-size:1.2rem}
+.it .x{flex:1}.it small{display:block;color:var(--muted)}
 details.card summary{font-weight:900;cursor:pointer}
-details a,a.lk{display:block;color:#e8eaed;text-decoration:none;padding:9px 0;border-top:1px solid #3d4248}
+details a,a.lk{display:block;color:var(--txt);text-decoration:none;padding:9px 0;border-top:1px solid var(--line)}
 .it.hero{background:#4fc3f7;border-color:#2b8fbb;color:#102027;padding:18px}
 .it.hero small{color:#102027}
-label.pr{display:flex;align-items:center;gap:6px;color:#e8eaed;padding:9px 0;border-top:1px solid #3d4248}
-label.pr span{flex:1}label.pr b{white-space:nowrap;color:#ffd54f}
-#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px 4px;background:#2c3035;border-top:2px solid #3d4248}
-#tabs button{margin:0;padding:10px 0;background:none;border:0;color:#9aa0a6;font-size:.8rem}
-#tabs button.on{background:#243238;color:#4fc3f7}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px 4px;background:var(--card);border-top:2px solid var(--line)}
+#tabs button{margin:0;padding:10px 0;background:none;border:0;color:var(--muted);font-size:.8rem}
+#tabs button.on{background:var(--tip);color:var(--acc)}
 #v button.ans{text-align:left}
+#v button.ans.ok,#v button.ans.bad{color:#fff}
 </style></head><body>
-<div id="top"></div><main id="v"></main><nav id="tabs"></nav>
+<div id="top"><a href="progresso.html">📈 Progresso</a><a href="glossario.html">📚 Glossario</a></div><main id="v"></main><nav id="tabs"></nav>
 <script>
 var C=[
 ["Elettricità","elettricita",["Quali particelle si muovono in un filo?","Gli elettroni","I protoni","I neutroni","I protoni restano chiusi nel nucleo."],["Cosa serve perché passi corrente?","Un anello chiuso","Un filo solo","Un interruttore aperto","La corrente deve poter tornare alla batteria."]],
@@ -42,75 +42,91 @@ var C=[
 ];
 var G=[['Elettricità e circuiti',0,6,'casa-elettricita'],['Componenti ed energia',6,12,'casa-componenti'],['Digitale, ESP32 e cablaggio',12,17,'casa-cervello']];
 var EX=[['Sicurezza','sicurezza:Regole di sicurezza|casa-sicurezza:Versione casalinga'],['Strumenti','strumenti:Strumenti e multimetro|casa-strumenti:Versione casalinga'],['Struttura in metallo','struttura:Misure e peso|materiali:Materiali|lavorazione:Lavorare il metallo|costruzione:Costruzione|esoscheletro:Esoscheletro|casa-struttura:Versione casalinga'],['LED e casco','ledarmatura:LED armatura|casco:Casco apribile|casa-casco:Versione casalinga'],['Assistente vocale Jarvis','voce:Come funziona|vocale:Collegamenti e addestramento|jarvisb:Programma|collegamenti:Tabella pin|codice:Codice base|jarvis:Variante telefono|casa-voce:Versione casalinga'],['Collaudo','collaudo:Checklist e guasti|percorso:Percorso 7 settimane|casa-collaudo:Versione casalinga']];
-var LAB=[['❓','quiz','Quiz'],['⚡','lab-ohm','Legge di Ohm'],['💡','lab-led','Resistenza del LED'],['🎨','lab-colori','Codice colori'],['🔗','lab-circuiti','Serie e parallelo'],['⚙️','lab-pwm','PWM e servo'],['🔋','lab-batteria','Batteria e consumi'],['🔢','lab-binario','Binario e colori'],['🔧','lab-guasti','Guida ai guasti']];
-// [voce, casalinga min, max, professionale min, max]
-var P=[
-['Strumenti',[['Multimetro',10,15,30,60],['Saldatore, stagno, supporto, treccia',20,30,60,130],['Pinze, tronchesino, forbici',8,12,20,35],['Breadboard, jumper, resistenze e LED',10,15,20,30],['Metro, calibro, squadra',5,10,15,30],['Cesoie per lamiera',10,15,25,45],['Seghetto, lime, carta abrasiva',12,20,30,50],['Trapano o avvitatore e punte',35,60,80,150],['Rivettatrice e rivetti',10,15,25,40],['Morsetti o morsa, martello di gomma',12,25,40,70],['Occhiali, guanti, mascherina',10,20,25,45],['Antistatico',5,10,15,30],['Sabbia o estintore',3,5,20,35]]],
-['Materiali',[['Struttura (cartone, lamierini o alluminio)',15,40,50,90],['EVA e imbottiture',10,20,20,35],['Rivetti o bulloni, velcro, cinghie',10,20,25,45],['Diffusore LED',3,6,15,30],['Vernice e primer',8,15,25,40],['Cartone, nastro, colla per il prototipo',0,8,8,15]]],
-['Elettronica',[['ESP32 DevKit',7,12,12,25],['Servo MG996R o simile',8,12,15,25],['Striscia LED WS2812B',8,12,15,25],['Alimentazione (batteria e ricarica)',12,20,45,80],['Due step-down 5 V',4,8,10,20],['Fusibili, interruttore, connettori, fili',12,22,30,55],['Resistenze, MOSFET, finecorsa, pulsante',8,14,15,28],['Microfono, amplificatore, altoparlante',10,18,20,35]]]
-];
-var S={ok:{},giorni:0,ultimo:'',ho:{},pro:0},tab=0;
-try{Object.assign(S,JSON.parse(localStorage.getItem('armaturaapp'))||{});tab=+localStorage.getItem('armaturatab')||0}catch(e){}
+var LAB=[['⚡','lab-ohm','Legge di Ohm'],['💡','lab-led','Resistenza del LED'],['🎨','lab-colori','Codice colori'],['🔗','lab-circuiti','Serie e parallelo'],['⚙️','lab-pwm','PWM e servo'],['🔋','lab-batteria','Batteria e consumi'],['🔢','lab-binario','Binario e colori'],['🔧','lab-guasti','Guida ai guasti']];
+var S={ok:{},giorni:0,ultimo:'',ho:{},pro:0},tab=0,P={h:'',p:''},installa=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem('armaturaapp'))||{});tab=+localStorage.getItem('armaturatab')||0;Object.assign(P,JSON.parse(localStorage.getItem('armaturaprofilo'))||{})}catch(e){}
 function g(i){return document.getElementById(i)}
-function salva(){try{localStorage.setItem('armaturaapp',JSON.stringify(S));localStorage.setItem('armaturatab',tab)}catch(e){}}
-function punti(){return Object.keys(S.ok).length*10}
-function liv(){return 1+Math.floor(punti()/50)}
+function scrivi(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function salva(){scrivi('armaturaapp',JSON.stringify(S));scrivi('armaturatab',tab)}
+function n(x,d){return (+x.toFixed(d)).toString().replace('.',',')}
 function fatte(i){return (S.ok[i+'.0']?1:0)+(S.ok[i+'.1']?1:0)}
 function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function dom(da,a){var l=[];for(var i=da;i<a;i++)l.push([i,0],[i,1]);return l}
 function links(s){return s.split('|').map(function(x){x=x.split(':');return '<a class="lk" href="'+x[0]+'.html">'+x[1]+'</a>'}).join('')}
-function item(n,sopra,titolo,fn,perc){return '<button class="it" onclick="'+fn+'"><span class="n">'+n+'</span><span class="x"><small>'+sopra+'</small>'+titolo+(perc===undefined?'':'<span class="bar" style="display:block"><i style="width:'+perc+'%"></i></span>')+'</span></button>'}
-function pagina(n,file,sopra,titolo){return item(n,sopra,titolo,"location.href='"+file+".html'")}
+function item(num,sopra,titolo,fn,perc){return '<button class="it" onclick="'+fn+'"><span class="n">'+num+'</span><span class="x"><small>'+sopra+'</small>'+titolo+(perc===undefined?'':'<span class="bar" style="display:block"><i style="width:'+perc+'%"></i></span>')+'</span></button>'}
+function pagina(num,file,sopra,titolo){return item(num,sopra,titolo,"location.href='"+file+".html'")}
 function capitoli(fn){return G.map(function(x){var h='<h4>'+x[0]+'</h4>';for(var i=x[1];i<x[2];i++)h+=item(i+1,'Capitolo '+(i+1),C[i][0],fn+'('+i+')',fatte(i)*50);return h+(fn==='leggi'?'<a class="lk" href="'+x[3]+'.html">Versione casalinga</a>':'')}).join('')}
 function leggi(i){location.href=C[i][1]+'.html'}
-function prezzi(){
-var k=S.pro?3:1;
-return '<div class="row"><div><button class="'+(S.pro?'':'p')+'" onclick="versione(0)">Casalinga</button></div><div><button class="'+(S.pro?'p':'')+'" onclick="versione(1)">Professionale</button></div></div><div class="card"><small>Da spendere</small><div class="big" id="tot"></div><small class="sub">Spunta quello che hai già. Prezzi indicativi, spedizioni escluse.</small></div>'+P.map(function(r,a){return '<div class="card"><h2>'+r[0]+'</h2>'+r[1].map(function(x,b){return '<label class="pr"><input type="checkbox" '+(S.ho[a+'.'+b]?'checked':'')+' onchange="ho(\''+a+'.'+b+'\',this.checked)"><span>'+x[0]+'</span><b>'+x[k]+'-'+x[k+1]+' €</b></label>'}).join('')+'</div>'}).join('')+'<div class="card">'+links('acquisti:Dove comprare e consigli')+'</div>';
+
+function profilo(){
+var chiaro=document.documentElement.classList.contains('light');
+return '<div class="card"><h2>Le tue misure</h2><label>Altezza (cm)</label><input id="ph" type="number" inputmode="numeric" value="'+P.h+'" oninput="misure()"><label>Peso (kg)</label><input id="pp" type="number" inputmode="decimal" value="'+P.p+'" oninput="misure()"></div><div id="mat"></div>'
++(installa?'<button class="p" onclick="installaApp()">📲 Installa l\'app</button>':'')
++'<div class="card"><h2>Aspetto</h2><div class="row"><div><button class="'+(chiaro?'':'p')+'" onclick="aspetto(\'scuro\')">🌙 Scura</button></div><div><button class="'+(chiaro?'p':'')+'" onclick="aspetto(\'chiaro\')">☀️ Chiara</button></div></div></div>';
 }
-function totale(){
-var k=S.pro?3:1,min=0,max=0;
-P.forEach(function(r,a){r[1].forEach(function(x,b){if(!S.ho[a+'.'+b]){min+=x[k];max+=x[k+1]}})});
-g('tot').textContent=min+' - '+max+' €';
+function misure(){
+P.h=g('ph').value;P.p=g('pp').value;scrivi('armaturaprofilo',JSON.stringify(P));materiali();
 }
-function ho(id,si){S.ho[id]=si;salva();totale()}
-function versione(v){S.pro=v;salva();g('v').innerHTML=prezzi();totale()}
+function materiali(){
+var h=+P.h,p=+P.p,o=g('mat');
+if(!(h>=100&&h<=220&&p>=25&&p<=200)){o.innerHTML='<div class="card tip">Inserisci altezza (100-220 cm) e peso (25-200 kg) per calcolare i materiali.</div>';return}
+// area scalata sulla superficie del corpo: 180 cm e 60 kg = 0,9 m²
+var area=0.9*Math.sqrt(h*p/3600)/Math.sqrt(3);
+var limite=p*0.1,altro=0.9+0.6*area/0.9+0.65,max=limite-altro;
+var sp=2.7*area<=max?1:0.8,metallo=area;
+if(2.7*sp*area>max)metallo=Math.max(0,max/(2.7*sp));
+var kg=2.7*sp*metallo,r='';
+function riga(a,b){r+='<tr><td>'+a+'</td><td><b>'+b+'</b></td></tr>'}
+riga('Superficie armatura',n(area,2)+' m²');
+riga('Alluminio 1050 o 3003',sp===1?'1 mm':'0,8 mm');
+riga('Alluminio da comprare (+30%)',n(metallo*1.3,2)+' m², circa '+n(kg*1.3,1)+' kg');
+riga('Metallo addosso',n(kg,1)+' kg');
+riga('Cartone per le sagome',n(area*1.5,1)+' m²');
+riga('EVA per imbottiture',n(area*1.3,1)+' m²');
+riga('Peso totale stimato',n(kg+altro,1)+' kg');
+riga('Peso massimo (10% del tuo)',n(limite,1)+' kg');
+o.innerHTML='<div class="card"><h2>Quanto materiale ti serve</h2><table>'+r+'</table>'+(metallo<area-0.001?'<p class="r">Tutta in metallo peserebbe troppo: usa l\'alluminio solo per '+n(metallo,2)+' m² e fai il resto in EVA.</p>':'')+'<p class="sub">È una stima: controlla le misure con il modello in cartone prima di tagliare.</p></div>';
+}
+function aspetto(v){scrivi('armaturatema',v);document.documentElement.classList.toggle('light',v==='chiaro');mostra(3)}
+function installaApp(){installa.prompt();installa=null;mostra(3)}
+
 function mostra(t){
 tab=t;salva();
-g('top').innerHTML='<a href="progresso.html">📈 Progresso</a><span>🔥 '+S.giorni+'</span><span>Liv. '+liv()+'</span><span style="color:#ffd54f">⚡ '+punti()+'</span><a href="glossario.html">📚 Glossario</a>';
-g('tabs').innerHTML=['📖<br>Studia','✏️<br>Esercizio','💶<br>Prezzi','🧪<br>Laboratorio'].map(function(x,i){return '<button class="'+(i===t?'on':'')+'" onclick="mostra('+i+')">'+x+'</button>'}).join('');
+g('tabs').innerHTML=['📖<br>Studia','✏️<br>Esercizio','🧪<br>Laboratorio','👤<br>Profilo'].map(function(x,i){return '<button class="'+(i===t?'on':'')+'" onclick="mostra('+i+')">'+x+'</button>'}).join('');
 var h='';
-if(t===0){h='<p class="sub">Spiegazioni capitolo per capitolo. Gli esercizi sono nella scheda Esercizio.</p>'+capitoli('leggi')+'<h4>Costruire l\'armatura</h4>'+EX.map(function(x){return '<details class="card"><summary>'+x[0]+'</summary>'+links(x[1])+'</details>'}).join('')}
-if(t===1){h='<button class="it hero" onclick="oggi()"><span class="x"><b>🔥 Allenamento di oggi</b><small>8 domande, prima quelle che ti mancano</small></span></button>'+capitoli('esercita')}
-if(t===2){h=prezzi()}
-if(t===3){h='<h4>Laboratorio</h4>'+LAB.map(function(x){return pagina(x[0],x[1],x[1]==='quiz'?'Mettiti alla prova':'Prova e sperimenta',x[2])}).join('')+'<h4>Calcolatori</h4>'+pagina('🧮','calcolatori','LED, batteria, lamiera, servo','Calcolatori')+'<h4>Glossario</h4>'+pagina('📚','glossario','Le parole nuove in ordine alfabetico','Glossario')}
+if(t===0)h='<p class="sub">Spiegazioni capitolo per capitolo. Gli esercizi sono nella scheda Esercizio.</p>'+capitoli('leggi')+'<h4>Costruire l\'armatura</h4>'+EX.map(function(x){return '<details class="card"><summary>'+x[0]+'</summary>'+links(x[1])+'</details>'}).join('');
+if(t===1)h='<button class="it hero" onclick="oggi()"><span class="x"><b>🔥 Allenamento di oggi</b><small>8 domande, prima quelle che ti mancano</small></span></button>'+pagina('❓','quiz','Mettiti alla prova','Quiz')+capitoli('esercita');
+if(t===2)h='<h4>Laboratorio</h4>'+LAB.map(function(x){return pagina(x[0],x[1],'Prova e sperimenta',x[2])}).join('')+'<h4>Calcolatori</h4>'+pagina('🧮','calcolatori','LED, batteria, lamiera, servo','Calcolatori')+'<h4>Glossario</h4>'+pagina('📚','glossario','Le parole nuove in ordine alfabetico','Glossario');
+if(t===3)h=profilo();
 g('v').innerHTML=h;
-if(t===2)totale();
+if(t===3)materiali();
 scrollTo(0,0);
 }
 function oggi(){var l=mix(dom(0,C.length));l.sort(function(a,b){return (S.ok[a.join('.')]?1:0)-(S.ok[b.join('.')]?1:0)});gioca(l.slice(0,8),'Allenamento')}
 function esercita(i){gioca(dom(i,i+1),C[i][0])}
-function giorno(){var d=new Date(),o=d.toDateString();if(S.ultimo===o)return;d.setDate(d.getDate()-1);S.giorni=S.ultimo===d.toDateString()?S.giorni+1:1;S.ultimo=o}
 function gioca(l,nome){
-var n=0,giuste=0;
+var num=0,giuste=0;
 function passo(){
-if(n>=l.length){g('v').innerHTML='<div class="card"><h2>'+nome+'</h2><p class="big">'+giuste+' su '+l.length+'</p><button class="p" onclick="mostra(tab)">Continua</button></div>';return}
-var id=l[n],d=C[id[0]][2+id[1]],fatto=false;
-g('v').innerHTML='<button onclick="mostra(tab)">Esci</button><div class="bar"><i style="width:'+(n/l.length*100)+'%"></i></div><p class="sub">'+nome+', domanda '+(n+1)+' di '+l.length+'</p><h2>'+d[0]+'</h2><div id="op"></div><div id="fb" aria-live="polite"></div>';
+if(num>=l.length){g('v').innerHTML='<div class="card"><h2>'+nome+'</h2><p class="big">'+giuste+' su '+l.length+'</p><button class="p" onclick="mostra(tab)">Continua</button></div>';return}
+var id=l[num],d=C[id[0]][2+id[1]],fatto=false;
+g('v').innerHTML='<button onclick="mostra(tab)">Esci</button><div class="bar"><i style="width:'+(num/l.length*100)+'%"></i></div><p class="sub">'+nome+', domanda '+(num+1)+' di '+l.length+'</p><h2>'+d[0]+'</h2><div id="op"></div><div id="fb" aria-live="polite"></div>';
 mix([1,2,3]).forEach(function(k){
 var b=document.createElement('button');b.className='ans';b.textContent=d[k];
 b.onclick=function(){
 if(fatto)return;fatto=true;
-var ok=k===1;giorno();
+var ok=k===1;
 if(ok){giuste++;S.ok[id.join('.')]=1}
 salva();
 b.className='ans '+(ok?'ok':'bad');
 g('fb').innerHTML='<div class="res">'+(ok?'<span class="g">Giusto!</span> ':'<span class="r">La risposta è: '+d[1]+'.</span> ')+d[4]+'</div><button class="p">Avanti</button>';
-g('fb').lastChild.onclick=function(){n++;passo()};
+g('fb').lastChild.onclick=function(){num++;passo()};
 };
 g('op').appendChild(b);
 });
 }
 passo();
 }
-mostra(tab);
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();installa=e;if(tab===3&&g('mat'))mostra(3)});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+mostra(tab>3?0:tab);
 </script></body></html>
