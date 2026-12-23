@@ -1,0 +1,14 @@
+{
+  "name": "Laboratorio Armatura",
+  "short_name": "Armatura",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#202327",
+  "theme_color": "#202327",
+  "icons": [
+    { "src": "icona.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icona.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
