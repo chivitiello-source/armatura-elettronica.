@@ -33,6 +33,40 @@ svg,canvas{display:block;width:100%;height:auto;background:var(--svg);border-rad
 .nav{display:flex;gap:10px;margin-top:22px}
 .nav a{flex:1;text-align:center;padding:12px;border-radius:16px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;color:var(--acc);font-weight:900;text-decoration:none}
 .nav a:not([href="index.html"]){display:none}
+/* Indietro e Avanti solo nei capitoli di teoria */
+.nav a[href="elettricita.html"]:has(+a[href="index.html"]),
+.nav a[href="grandezze.html"]:has(+a[href="index.html"]),
+.nav a[href="ohm.html"]:has(+a[href="index.html"]),
+.nav a[href="potenza.html"]:has(+a[href="index.html"]),
+.nav a[href="circuiti.html"]:has(+a[href="index.html"]),
+.nav a[href="elettrostatica.html"]:has(+a[href="index.html"]),
+.nav a[href="componenti.html"]:has(+a[href="index.html"]),
+.nav a[href="led.html"]:has(+a[href="index.html"]),
+.nav a[href="condensatori.html"]:has(+a[href="index.html"]),
+.nav a[href="transistor.html"]:has(+a[href="index.html"]),
+.nav a[href="attuatori.html"]:has(+a[href="index.html"]),
+.nav a[href="batteria.html"]:has(+a[href="index.html"]),
+.nav a[href="digitale.html"]:has(+a[href="index.html"]),
+.nav a[href="cervello.html"]:has(+a[href="index.html"]),
+.nav a[href="protocolli.html"]:has(+a[href="index.html"]),
+.nav a[href="schemi.html"]:has(+a[href="index.html"]),
+.nav a[href="index.html"]+a[href="grandezze.html"],
+.nav a[href="index.html"]+a[href="ohm.html"],
+.nav a[href="index.html"]+a[href="potenza.html"],
+.nav a[href="index.html"]+a[href="circuiti.html"],
+.nav a[href="index.html"]+a[href="elettrostatica.html"],
+.nav a[href="index.html"]+a[href="componenti.html"],
+.nav a[href="index.html"]+a[href="led.html"],
+.nav a[href="index.html"]+a[href="condensatori.html"],
+.nav a[href="index.html"]+a[href="transistor.html"],
+.nav a[href="index.html"]+a[href="attuatori.html"],
+.nav a[href="index.html"]+a[href="batteria.html"],
+.nav a[href="index.html"]+a[href="digitale.html"],
+.nav a[href="index.html"]+a[href="cervello.html"],
+.nav a[href="index.html"]+a[href="protocolli.html"],
+.nav a[href="index.html"]+a[href="schemi.html"],
+.nav a[href="index.html"]+a[href="saldatura.html"]{display:block}
+.nav:has(a[href^="casa-"]) a:not([href="index.html"]){display:none}
 input,select{width:100%;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:var(--txt);font:inherit;margin:4px 0 8px}
 input[type=range]{padding:0;height:28px;border:0;background:transparent}
 input[type=checkbox]{width:auto;margin:0 8px 0 0}
