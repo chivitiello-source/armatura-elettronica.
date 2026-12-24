@@ -11,8 +11,6 @@ h4{color:var(--acc);margin:22px 0 6px}
 .it .x{flex:1}.it small{display:block;color:var(--muted)}
 details.card summary{font-weight:900;cursor:pointer}
 details a,a.lk{display:block;color:var(--txt);text-decoration:none;padding:9px 0;border-top:1px solid var(--line)}
-.it.hero{background:#4fc3f7;border-color:#2b8fbb;color:#102027;padding:18px}
-.it.hero small{color:#102027}
 #tabs{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px 4px;background:var(--card);border-top:2px solid var(--line)}
 #tabs button{margin:0;padding:10px 0;background:none;border:0;color:var(--muted);font-size:.8rem}
 #tabs button.on{background:var(--tip);color:var(--acc)}
@@ -95,14 +93,13 @@ tab=t;salva();
 g('tabs').innerHTML=['📖<br>Studia','✏️<br>Esercizio','🧪<br>Laboratorio','👤<br>Profilo'].map(function(x,i){return '<button class="'+(i===t?'on':'')+'" onclick="mostra('+i+')">'+x+'</button>'}).join('');
 var h='';
 if(t===0)h='<p class="sub">Spiegazioni capitolo per capitolo. Gli esercizi sono nella scheda Esercizio.</p>'+capitoli('leggi')+'<h4>Costruire l\'armatura</h4>'+EX.map(function(x){return '<details class="card"><summary>'+x[0]+'</summary>'+links(x[1])+'</details>'}).join('');
-if(t===1)h='<button class="it hero" onclick="oggi()"><span class="x"><b>🔥 Allenamento di oggi</b><small>8 domande, prima quelle che ti mancano</small></span></button>'+pagina('❓','quiz','Mettiti alla prova','Quiz')+capitoli('esercita');
+if(t===1)h=pagina('❓','quiz','Mettiti alla prova','Quiz')+capitoli('esercita');
 if(t===2)h='<h4>Laboratorio</h4>'+LAB.map(function(x){return pagina(x[0],x[1],'Prova e sperimenta',x[2])}).join('')+'<h4>Calcolatori</h4>'+pagina('🧮','calcolatori','LED, batteria, lamiera, servo','Calcolatori')+'<h4>Glossario</h4>'+pagina('📚','glossario','Le parole nuove in ordine alfabetico','Glossario');
 if(t===3)h=profilo();
 g('v').innerHTML=h;
 if(t===3)materiali();
 scrollTo(0,0);
 }
-function oggi(){var l=mix(dom(0,C.length));l.sort(function(a,b){return (S.ok[a.join('.')]?1:0)-(S.ok[b.join('.')]?1:0)});gioca(l.slice(0,8),'Allenamento')}
 function esercita(i){gioca(dom(i,i+1),C[i][0])}
 function gioca(l,nome){
 var num=0,giuste=0;
